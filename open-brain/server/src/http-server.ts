@@ -2,7 +2,7 @@ import "dotenv/config";
 import cors from "cors";
 import express from "express";
 import { handleMcpRequest } from "./route-handlers.js";
-import { shutdown as shutdownDb } from "./db.js";
+import { query, shutdown as shutdownDb } from "./db.js";
 
 const app = express();
 const PORT = parseInt(process.env.PORT || "3100");
@@ -42,6 +42,15 @@ app.delete("/mcp", (_req, res) => {
     error: { code: -32000, message: "Sessions not supported" },
     id: null,
   });
+});
+
+app.get("/health", async (_req, res) => {
+  try {
+    await query("SELECT 1");
+    res.json({ status: "ok", service: "open-brain-mcp" });
+  } catch (err) {
+    res.status(503).json({ status: "unhealthy", error: String(err) });
+  }
 });
 
 const server = app.listen(PORT, "0.0.0.0", () => {

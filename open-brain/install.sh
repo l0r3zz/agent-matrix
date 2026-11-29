@@ -112,6 +112,15 @@ as_root() {
   fi
 }
 
+own_dir() {
+  local dir="$1"
+  if [[ -d "${dir}" && -w "${dir}" ]]; then
+    return 0
+  fi
+  as_root mkdir -p "${dir}"
+  as_root chown "$(id -u):$(id -g)" "${dir}"
+}
+
 env_get() {
   local key="$1"
   local file="$2"
@@ -169,10 +178,8 @@ mac_for() {
 
 write_manifest() {
   local file tmp
-  if ! mkdir -p "${TARGET}" 2>/dev/null; then
-    as_root mkdir -p "${TARGET}"
-    as_root chown "$(id -u):$(id -g)" "${TARGET}"
-  fi
+  own_dir "${BASE_DIR}"
+  own_dir "${TARGET}"
   file="$(manifest_path)"
   tmp="$(mktemp)"
   cat > "${tmp}" << EOF
@@ -237,6 +244,7 @@ choose_layout() {
     ROUTE_CIDR="${saved_route}"
     EXTRA_ROUTES_TEXT="$(manifest_get extra_routes)"
     INSTANCE_NUM="$(manifest_get agent_instance)"
+    ensure_agent_routes
     log "Using addresses from $(manifest_path)"
     return
   fi
@@ -272,6 +280,26 @@ choose_layout() {
   if answers "172.23.88.${INSTANCE_NUM}" || answers "172.23.89.${INSTANCE_NUM}"; then
     die "172.23.88.${INSTANCE_NUM} or 172.23.89.${INSTANCE_NUM} already answers"
   fi
+  ensure_agent_routes
+}
+
+ensure_agent_routes() {
+  local agent_route homeserver_route
+  [[ -n "${INSTANCE_NUM:-}" ]] || return 0
+  if [[ "${EXTRA_ROUTES_TEXT:-}" == *"172.23.88.0/24"* && "${EXTRA_ROUTES_TEXT}" == *"172.23.89.0/24"* ]]; then
+    return 0
+  fi
+  agent_route="172.23.88.${INSTANCE_NUM}/32"
+  homeserver_route="172.23.89.${INSTANCE_NUM}/32"
+  case " ${EXTRA_ROUTES_TEXT:-} " in
+    *" ${agent_route} "*) ;;
+    *) EXTRA_ROUTES_TEXT="${EXTRA_ROUTES_TEXT:-} ${agent_route}" ;;
+  esac
+  case " ${EXTRA_ROUTES_TEXT} " in
+    *" ${homeserver_route} "*) ;;
+    *) EXTRA_ROUTES_TEXT="${EXTRA_ROUTES_TEXT} ${homeserver_route}" ;;
+  esac
+  EXTRA_ROUTES_TEXT="${EXTRA_ROUTES_TEXT# }"
 }
 
 print_layout() {
@@ -477,8 +505,16 @@ EOF
     CREATED_UNIT=yes
     return
   fi
-  if ! grep -q "${ROUTE_CIDR}" "${UNIT_PATH}"; then
-    as_root sed -i "s|ip link set mac0 up|ip link set mac0 up; ip route replace ${ROUTE_CIDR} dev mac0|" "${UNIT_PATH}"
+  local cidr changed=no
+  for cidr in ${ROUTE_CIDR} ${EXTRA_ROUTES_TEXT:-}; do
+    [[ -z "${cidr}" ]] && continue
+    if grep -q "ip route replace ${cidr} dev mac0" "${UNIT_PATH}"; then
+      continue
+    fi
+    as_root sed -i "s|dev mac0'|dev mac0; ip route replace ${cidr} dev mac0'|" "${UNIT_PATH}"
+    changed=yes
+  done
+  if [[ "${changed}" == "yes" ]]; then
     as_root systemctl daemon-reload
     APPENDED_ROUTE=yes
   fi
@@ -508,10 +544,8 @@ add_forward_rules() {
 copy_tree() {
   local src dest
   src="$(readlink -f "${SOURCE}")"
-  if ! mkdir -p "${TARGET}" 2>/dev/null; then
-    as_root mkdir -p "${TARGET}"
-    as_root chown "$(id -u):$(id -g)" "${TARGET}"
-  fi
+  own_dir "${BASE_DIR}"
+  own_dir "${TARGET}"
   dest="$(readlink -f "${TARGET}")"
   if [[ "${src}" == "${dest}" ]]; then
     return
@@ -766,28 +800,53 @@ start_stack() {
   tools_list host
 }
 
-create_agent() {
-  local create rc
-  AGENT_NAME="agent0-${INSTANCE_NUM}"
-  if [[ -d "${BASE_DIR}/${AGENT_NAME}" ]]; then
-    return
-  fi
-  create="${REPO}/multi-instance-deploy/create-instance.sh"
-  [[ -x "${create}" ]] || die "missing ${create}"
-  export MCP_ACCESS_KEY
-  export BRAIN_MCP_IP="${MCP_IP}"
-  log "Creating ${AGENT_NAME}"
+homeserver_answers() {
+  curl -sf --max-time 3 "http://172.23.89.${INSTANCE_NUM}:8008/_matrix/client/versions" >/dev/null
+}
+
+run_provision() {
+  local err rc
+  err="$(mktemp)"
   set +e
-  "${create}" --profile agent0 --base-dir "${BASE_DIR}" "${INSTANCE_NUM}"
+  "${create}" "$@" --profile agent0 --base-dir "${BASE_DIR}" "${INSTANCE_NUM}" 2> >(tee "${err}" >&2)
   rc=$?
   set -e
-  if [[ "${rc}" -ne 0 ]]; then
-    if "${DOCKER[@]}" ps --format '{{.Names}}' | grep -qx "${AGENT_NAME}"; then
+  if [[ "${rc}" -eq 0 ]]; then
+    rm -f "${err}"
+    return 0
+  fi
+  if "${DOCKER[@]}" ps --format '{{.Names}}' | grep -qx "${AGENT_NAME}"; then
+    if grep -q "fleet_ops" "${err}"; then
       log "${AGENT_NAME} is running. The fleet registry insert failed because fleet_ops is not on this Postgres. The brain test continues."
     else
-      die "create-instance.sh failed for ${AGENT_NAME}"
+      log "${AGENT_NAME} is running. Provisioning stopped before the fleet registry. The brain test continues."
     fi
+    rm -f "${err}"
+    return 0
   fi
+  rm -f "${err}"
+  die "create-instance.sh failed for ${AGENT_NAME}"
+}
+
+create_agent() {
+  local create
+  AGENT_NAME="agent0-${INSTANCE_NUM}"
+  create="${REPO}/multi-instance-deploy/create-instance.sh"
+  [[ -x "${create}" ]] || die "missing ${create}"
+  own_dir "${BASE_DIR}"
+  export MCP_ACCESS_KEY
+  export BRAIN_MCP_IP="${MCP_IP}"
+  if [[ -d "${BASE_DIR}/${AGENT_NAME}" ]]; then
+    if homeserver_answers; then
+      log "${AGENT_NAME} already exists at 172.23.88.${INSTANCE_NUM}."
+      return
+    fi
+    log "Finishing ${AGENT_NAME}. Its homeserver is 172.23.89.${INSTANCE_NUM}."
+    run_provision --plug-only
+    return
+  fi
+  log "Creating ${AGENT_NAME} at 172.23.88.${INSTANCE_NUM}"
+  run_provision
 }
 
 brain_test() {
@@ -850,13 +909,21 @@ uninstall() {
     as_root ip link del mac0 || true
   elif [[ -n "${ROUTE_CIDR}" ]]; then
     as_root ip route del "${ROUTE_CIDR}" dev mac0 || true
+    for cidr in ${EXTRA_ROUTES_TEXT:-}; do
+      [[ -z "${cidr}" ]] && continue
+      as_root ip route del "${cidr}" dev mac0 || true
+    done
   fi
   if [[ "${CREATED_UNIT}" == "yes" && -n "${UNIT_PATH}" && -f "${UNIT_PATH}" ]]; then
     as_root systemctl disable --now mac0-macvlan.service || true
     as_root rm -f "${UNIT_PATH}"
     as_root systemctl daemon-reload
-  elif [[ "${APPENDED_ROUTE}" == "yes" && -n "${ROUTE_CIDR}" && -f "${UNIT_PATH}" ]]; then
+  elif [[ "${APPENDED_ROUTE}" == "yes" && -f "${UNIT_PATH}" ]]; then
     as_root sed -i "s|; ip route replace ${ROUTE_CIDR} dev mac0||" "${UNIT_PATH}"
+    for cidr in ${EXTRA_ROUTES_TEXT:-}; do
+      [[ -z "${cidr}" ]] && continue
+      as_root sed -i "s|; ip route replace ${cidr} dev mac0||" "${UNIT_PATH}"
+    done
     as_root systemctl daemon-reload
   fi
   local spec
@@ -924,5 +991,9 @@ brain_test
 AGENT_NAME="agent0-${INSTANCE_NUM}"
 write_manifest
 lan_ip="$(ip -4 -o addr show "${NIC}" | awk '{print $4}' | cut -d/ -f1 | head -n 1)"
-log "On kama: ip route add ${ROUTE_CIDR} via ${lan_ip}"
+web_port="$((50000 + INSTANCE_NUM))"
+log "Open Brain install succeeded."
+log "agent0-${INSTANCE_NUM} is at 172.23.88.${INSTANCE_NUM}. Its homeserver is at 172.23.89.${INSTANCE_NUM}."
+log "Open the Agent Zero console in a browser: http://127.0.0.1:${web_port}/ or http://${lan_ip}:${web_port}/"
 log "Open Brain is at http://${MCP_IP}:3100/mcp"
+log "On kama: ip route add ${ROUTE_CIDR} via ${lan_ip}"

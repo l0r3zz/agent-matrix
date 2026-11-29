@@ -11,7 +11,7 @@ Cursor (`~/.cursor/mcp.json`) and Devin (`~/.config/devin/mcp_config.json`) alre
 Before choosing addresses, probe the LAN:
 
 - If `172.23.90.2` does not answer, use the empty-host layout: database `172.23.90.1`, MCP `172.23.90.2`, mac0 `172.23.88.254`, agent instance `1`.
-- If `172.23.90.2` answers, this host is on the live fleet LAN. Use `172.23.91.1`, `172.23.91.2`, and mac0 `172.23.91.254`. That `/24` did not answer. The agent instance is the lowest number at or above `7` whose `172.23.88.N` and `172.23.89.N` do not answer. On tarnover today that is `7`.
+- If `172.23.90.2` answers, this host is on the live fleet LAN. Use `172.23.91.1`, `172.23.91.2`, and mac0 `172.23.91.254`. That `/24` did not answer. The agent instance is the lowest number at or above `7` whose `172.23.88.N` and `172.23.89.N` do not answer. On tarnover today that is `7`. Add `172.23.88.N/32` and `172.23.89.N/32` on `mac0` for that instance only. Do not add `172.23.88.0/24` or `172.23.89.0/24` here. Those would steal `agent0-1` through `agent0-6` from g2s. The provisioner checks `http://172.23.89.N:8008/_matrix/client/versions` from the host. Without the `/32`, that check follows `172.23.0.0/16 dev enp36s0` and never reaches the local container. A longer timeout does not fix that.
 
 A `/24` route on `mac0` is required so tarnover reaches its own containers. The host already has `172.23.0.0/16 dev enp36s0`. Without the more specific route, packets for `172.23.91.2` leave on the LAN toward g2s and miss the local container. Uninstall deletes that `/24` route and leaves the `/16` alone.
 
@@ -86,7 +86,7 @@ The test runs from inside the new agent container. The health URL is this instal
 3. `capture_thought` with a fixed sentence that names this install.
 4. `search_thoughts` for that sentence, and require the new thought in the result.
 
-If that instance directory already exists, skip create and run the same test. A failed search exits non-zero. Do not create `agent0-1` on tarnover. Its addresses are the live fleet.
+If that instance directory already exists and the homeserver answers, skip create and run the same test. If the directory exists and the homeserver does not answer, run `create-instance.sh --plug-only` after the `/32` routes are in place. A failed search exits non-zero. When the search succeeds, print `Open Brain install succeeded`, the agent address `172.23.88.N`, and tell the operator to open the Agent Zero console in a browser at `http://127.0.0.1:50000+N/` or `http://<this-host-lan-ip>:50000+N/`. Do not create `agent0-1` on tarnover. Its addresses are the live fleet. A homeserver timeout is not a `fleet_ops` failure. Say `fleet_ops` only when the provisioner output names that database.
 
 ## First agent settings
 
