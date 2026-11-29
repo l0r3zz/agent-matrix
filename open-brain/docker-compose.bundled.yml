@@ -1,0 +1,6 @@
+# Included with --profile bundled-db so the MCP server waits for the new database.
+services:
+  open-brain-mcp:
+    depends_on:
+      postgres:
+        condition: service_healthy

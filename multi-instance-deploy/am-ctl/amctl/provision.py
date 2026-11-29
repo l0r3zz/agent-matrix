@@ -264,6 +264,27 @@ def plugged_settings(template_text: str) -> str:
     return json.dumps(data, indent=4) + "\n"
 
 
+def open_brain_settings(template_text: str, environ: dict[str, str], base_dir: Path) -> str:
+    """Fill the Open Brain URL and access key, then apply plugged_settings."""
+    key = environ.get("MCP_ACCESS_KEY", "").strip()
+    host = environ.get("BRAIN_MCP_IP", "").strip()
+    env_file = base_dir / "open-brain" / ".env"
+    if env_file.is_file():
+        saved = parse_env(env_file.read_text())
+        if not key:
+            key = saved.get("MCP_ACCESS_KEY", "").strip()
+        if not host:
+            host = saved.get("BRAIN_MCP_IP", "").strip()
+    if not host:
+        host = "172.23.90.2"
+    if not key:
+        raise ProvisionError("run open-brain/install.sh first")
+    if any(char in key for char in "\"\\\n\r"):
+        raise ProvisionError("MCP_ACCESS_KEY has characters the settings file cannot store")
+    text = template_text.replace("__MCP_ACCESS_KEY__", key).replace("__BRAIN_MCP_IP__", host)
+    return plugged_settings(text)
+
+
 def _ignore_build_debris(_directory: str, names: list[str]) -> set[str]:
     skipped = {"__pycache__", "target", ".git"}
     return {name for name in names if name in skipped or name.endswith(".pyc")}
@@ -364,7 +385,9 @@ def render_instance(
     settings_template = template_dir / "settings.json.template"
     settings_path = instance_dir / "usr" / "settings.json"
     if settings_template.is_file():
-        settings_path.write_text(plugged_settings(settings_template.read_text()))
+        settings_path.write_text(
+            open_brain_settings(settings_template.read_text(), environ, base_dir)
+        )
     return instance_dir
 
 
@@ -392,8 +415,15 @@ def _write_instance_env(
     ]
     if "MATRIX_ACCESS_TOKEN" in existing and not existing["MATRIX_ACCESS_TOKEN"].startswith("PENDING_"):
         extra.append(f"MATRIX_ACCESS_TOKEN={existing['MATRIX_ACCESS_TOKEN']}")
+    model_keys = {
+        "A0_SET_chat_model_provider",
+        "A0_SET_chat_model_name",
+        "A0_SET_chat_model_api_base",
+        "A0_SET_utility_model_provider",
+        "A0_SET_utility_model_name",
+    }
     for key, value in environ.items():
-        if key.startswith("API_KEY_") and value:
+        if value and (key.startswith("API_KEY_") or key in model_keys):
             extra.append(f"{key}={value}")
     text = text.rstrip() + "\n" + "\n".join(extra) + "\n"
     if "A0_API_KEY=" in text:

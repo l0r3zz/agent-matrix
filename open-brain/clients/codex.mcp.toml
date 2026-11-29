@@ -1,0 +1,13 @@
+[mcp_servers.open-brain]
+url = "__BRAIN_URL__"
+
+[mcp_servers.open-brain.http_headers]
+x-brain-key = "__MCP_ACCESS_KEY__"
+
+# stdio fallback when this Codex build has no HTTP header table
+# [mcp_servers.open-brain]
+# command = "npx"
+# args = ["-y", "mcp-remote", "__BRAIN_URL__", "--header", "x-brain-key:${BRAIN_KEY}"]
+#
+# [mcp_servers.open-brain.env]
+# BRAIN_KEY = "__MCP_ACCESS_KEY__"

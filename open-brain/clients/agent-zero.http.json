@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "open-brain": {
+      "url": "__BRAIN_URL__",
+      "headers": {
+        "x-brain-key": "__MCP_ACCESS_KEY__"
+      }
+    }
+  }
+}

@@ -87,7 +87,12 @@ def test_render_writes_a_plugged_tree(tmp_path: Path):
         base_dir=tmp_path,
         template_dir=TEMPLATE_DIR,
         render_only=True,
-        environ={"API_KEY_OPENROUTER": "sk-test", "AMCTL_API_KEY": "amctl-test"},
+        environ={
+            "API_KEY_OPENROUTER": "sk-test",
+            "AMCTL_API_KEY": "amctl-test",
+            "MCP_ACCESS_KEY": "test-brain-key",
+            "BRAIN_MCP_IP": "172.23.91.2",
+        },
     )
     compose = (instance / "docker-compose.yml").read_text()
     assert "172.23.88.6" in compose
@@ -121,7 +126,9 @@ def test_render_writes_a_plugged_tree(tmp_path: Path):
         "type": "streamable-http",
         "url": "http://localhost:3000/mcp",
     }
-    assert "open-brain" in servers["mcpServers"]
+    brain = servers["mcpServers"]["open-brain"]
+    assert brain["args"][-1] == "http://172.23.91.2:3100/mcp?key=test-brain-key"
+    assert "__MCP_ACCESS_KEY__" not in settings["mcp_servers"]
     assert "matrix_access_token" not in settings["mcp_servers"]
 
     assert (instance / "usr/workdir/startup-services.sh").is_file()
@@ -133,9 +140,9 @@ def test_render_writes_a_plugged_tree(tmp_path: Path):
 
 
 def test_render_refuses_an_existing_directory(tmp_path: Path):
-    provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={})
+    provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={"MCP_ACCESS_KEY": "test-brain-key"})
     try:
-        provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={})
+        provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={"MCP_ACCESS_KEY": "test-brain-key"})
     except ProvisionError as exc:
         assert "already exists" in str(exc)
         return
@@ -143,7 +150,7 @@ def test_render_refuses_an_existing_directory(tmp_path: Path):
 
 
 def test_force_keeps_password_and_homeserver_data(tmp_path: Path):
-    instance = provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={})
+    instance = provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={"MCP_ACCESS_KEY": "test-brain-key"})
     password = parse_env((instance / ".env").read_text())["MATRIX_PASSWORD"]
     marker = instance / "mhs/continuwuity-data/keep-me"
     marker.write_text("identity")
@@ -153,7 +160,7 @@ def test_force_keeps_password_and_homeserver_data(tmp_path: Path):
         template_dir=TEMPLATE_DIR,
         render_only=True,
         force=True,
-        environ={},
+        environ={"MCP_ACCESS_KEY": "test-brain-key"},
     )
     again = parse_env((instance / ".env").read_text())
     assert again["MATRIX_PASSWORD"] == password
@@ -212,7 +219,7 @@ class FakeHost:
 
 
 def test_bring_up_installs_the_gateway_and_leaves_the_bot_stopped(tmp_path: Path):
-    instance = provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={})
+    instance = provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={"MCP_ACCESS_KEY": "test-brain-key"})
     host = FakeHost(instance / "usr/workdir/matrix-mcp-server/.env")
     provision_agent(
         6,
@@ -222,7 +229,7 @@ def test_bring_up_installs_the_gateway_and_leaves_the_bot_stopped(tmp_path: Path
         host=host,
         timeouts=FAST,
         sleep=lambda _seconds: None,
-        environ={},
+        environ={"MCP_ACCESS_KEY": "test-brain-key"},
     )
     flat = [" ".join(call) for call in host.calls]
     assert any(call[:3] == ["docker", "compose", "up"] for call in host.calls)
@@ -236,7 +243,7 @@ def test_bring_up_installs_the_gateway_and_leaves_the_bot_stopped(tmp_path: Path
 
 
 def test_bring_up_reports_the_supervisorctl_exit_when_the_daemon_is_down(tmp_path: Path):
-    instance = provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={})
+    instance = provision_agent(6, base_dir=tmp_path, template_dir=TEMPLATE_DIR, render_only=True, environ={"MCP_ACCESS_KEY": "test-brain-key"})
 
     class Unreachable(FakeHost):
         def run(self, args, cwd=None, check=True, env=None):
@@ -255,7 +262,7 @@ def test_bring_up_reports_the_supervisorctl_exit_when_the_daemon_is_down(tmp_pat
             host=host,
             timeouts=FAST,
             sleep=lambda _seconds: None,
-            environ={},
+            environ={"MCP_ACCESS_KEY": "test-brain-key"},
         )
     except ProvisionError as exc:
         assert "supervisorctl exit 4" in str(exc)
@@ -264,13 +271,30 @@ def test_bring_up_reports_the_supervisorctl_exit_when_the_daemon_is_down(tmp_pat
     raise AssertionError("unreachable supervisord was treated as ready")
 
 
-def test_module_cli_render_only(tmp_path: Path):
+def test_render_requires_the_open_brain_key(tmp_path: Path):
+    try:
+        provision_agent(
+            6,
+            base_dir=tmp_path,
+            template_dir=TEMPLATE_DIR,
+            render_only=True,
+            environ={},
+        )
+    except ProvisionError as exc:
+        assert "install.sh" in str(exc)
+        return
+    raise AssertionError("missing Open Brain key was accepted")
+
+
+def test_module_cli_render_only(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("MCP_ACCESS_KEY", "test-brain-key")
     code = main(["6", "--render-only", "--base-dir", str(tmp_path)])
     assert code == 0
     assert (tmp_path / "agent0-6" / "docker-compose.yml").is_file()
 
 
-def test_am_ctl_create_render_only(tmp_path: Path):
+def test_am_ctl_create_render_only(tmp_path: Path, monkeypatch):
+    monkeypatch.setenv("MCP_ACCESS_KEY", "test-brain-key")
     result = CliRunner().invoke(
         cli_main,
         ["create", "6", "--render-only", "--base-dir", str(tmp_path)],

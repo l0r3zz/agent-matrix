@@ -188,7 +188,7 @@ def test_successful_create_records_the_eight_stages_and_a_certificate_warning(tm
         host=host,
         timeouts=FAST,
         sleep=lambda _seconds: None,
-        environ={},
+        environ={"MCP_ACCESS_KEY": "test-brain-key"},
     )
     finished = _finish_names(events)
     for name in (
@@ -228,7 +228,7 @@ def test_failed_compose_passes_exit_status_and_both_tails(tmp_path, monkeypatch)
             host=host,
             timeouts=FAST,
             sleep=lambda _seconds: None,
-            environ={},
+            environ={"MCP_ACCESS_KEY": "test-brain-key"},
         )
     failed = [item[1] for item in events if item[0] == "stage" and item[1]["phase"] == "finish"][-1]
     assert failed["stage"] == "containers_started"
@@ -257,7 +257,7 @@ def test_failed_registration_names_that_stage(tmp_path, monkeypatch):
             host=host,
             timeouts=FAST,
             sleep=lambda _seconds: None,
-            environ={},
+            environ={"MCP_ACCESS_KEY": "test-brain-key"},
         )
     failed = [item[1] for item in events if item[0] == "stage" and item[1]["severity"] == "ERROR"][-1]
     assert failed["stage"] == "matrix_identity_registered"
@@ -284,7 +284,7 @@ def test_wait_stores_the_stage_the_limit_and_the_last_result(tmp_path, monkeypat
             host=host,
             timeouts=FAST,
             sleep=lambda _seconds: None,
-            environ={},
+            environ={"MCP_ACCESS_KEY": "test-brain-key"},
         )
     failed = [item[1] for item in events if item[0] == "stage" and item[1]["severity"] == "ERROR"][-1]
     assert failed["stage"] == "supervisord_ready"

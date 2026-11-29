@@ -54,6 +54,10 @@ networking/                   -- Router/OpenVPN/DNS docs, DD-WRT config
 ./multi-instance-deploy/create-instance.sh <instance-number>
 am-ctl create <instance-number>
 
+# Open Brain on a new host. Does not edit Cursor or Devin MCP config.
+open-brain/install.sh
+open-brain/install.sh --uninstall
+
 # MCP server (inside templates/matrix-mcp-server/)
 npm install && npm run build
 npm run dev                    # Dev with hot reload

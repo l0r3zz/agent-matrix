@@ -1,13 +1,18 @@
 name: open-brain
 
+# postgres is profile bundled-db so a host that already has Postgres can start
+# only the MCP server. The bundled path is:
+#   docker compose --profile bundled-db -f docker-compose.yml -f docker-compose.bundled.yml up -d
+
 services:
   # --- POSTGRESQL + PGVECTOR ---
   postgres:
+    profiles: ["bundled-db"]
     user: "1000:1000"
     image: pgvector/pgvector:pg16
     container_name: open-brain-db
     hostname: open-brain-db
-    mac_address: "02:42:AC:17:5A:01"
+    mac_address: ${BRAIN_DB_MAC:-02:42:AC:17:5A:01}
     restart: unless-stopped
     environment:
       POSTGRES_DB: open_brain
@@ -19,7 +24,7 @@ services:
       - ./pg-conf/pg_hba_custom.conf:/etc/postgresql/pg_hba_custom.conf:ro
     networks:
       macvlan-172-23:
-        ipv4_address: 172.23.90.1
+        ipv4_address: ${BRAIN_DB_IP:-172.23.90.1}
       brain-net:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U openbrain -d open_brain"]
@@ -34,20 +39,23 @@ services:
       dockerfile: Dockerfile
     container_name: open-brain-mcp
     hostname: open-brain-mcp
-    mac_address: "02:42:AC:17:5A:02"
+    mac_address: ${BRAIN_MCP_MAC:-02:42:AC:17:5A:02}
     restart: unless-stopped
     environment:
-      DATABASE_URL: postgres://openbrain:${POSTGRES_PASSWORD}@open-brain-db:5432/open_brain
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY}
+      DATABASE_URL: ${DATABASE_URL:-postgres://openbrain:${POSTGRES_PASSWORD}@open-brain-db:5432/open_brain}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://openrouter.ai/api/v1}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-openai/text-embedding-3-small}
+      METADATA_BASE_URL: ${METADATA_BASE_URL:-}
+      METADATA_API_KEY: ${METADATA_API_KEY:-}
+      METADATA_MODEL: ${METADATA_MODEL:-openai/gpt-4o-mini}
       MCP_ACCESS_KEY: ${MCP_ACCESS_KEY}
       PORT: "3100"
     networks:
       macvlan-172-23:
-        ipv4_address: 172.23.90.2
+        ipv4_address: ${BRAIN_MCP_IP:-172.23.90.2}
       brain-net:
-    depends_on:
-      postgres:
-        condition: service_healthy
 
 networks:
   brain-net:

@@ -135,6 +135,20 @@ export API_KEY_GOOGLE="..."
 
 ---
 
+## 1.5 Install Open Brain
+
+Run this once, after the Docker and macvlan prerequisites, before the first agent on an empty host. On a machine that can already reach the live brain at `172.23.90.2`, the script picks a free services segment and a free agent instance instead of reusing those addresses.
+
+```bash
+open-brain/install.sh
+open-brain/install.sh --print-layout
+open-brain/install.sh --uninstall
+```
+
+`--uninstall` removes the containers, `mac0`, routes, and `macvlan-172-23` recorded in that install's manifest. It does not drop databases, delete `pgdata`, or edit Cursor or Devin MCP settings. The full procedure is [open-brain/docs/open-brain-installer-plan.md](../open-brain/docs/open-brain-installer-plan.md).
+
+---
+
 ## 2. Creating a New Agent
 
 Agent creation uses the `create-instance.sh` script, which generates a complete Agent Zero + Continuwuity homeserver pair from templates.

@@ -1,5 +1,9 @@
 # Open Brain (OB1) -- Self-Hosted PostgreSQL Guide for Agent Matrix
 
+## Greenfield install
+
+On a new host, `open-brain/install.sh` checks Docker, any Postgres already listening, and `macvlan-172-23`, then starts the MCP server and one Agent Zero. `--print-layout` only prints the addresses it would use. `--uninstall` unplugs the containers and the macvlan this install created, and leaves databases and `pgdata` in place. The plan is [open-brain-installer-plan.md](open-brain-installer-plan.md). The steps below are the manual version of the same stack.
+
 ## Overview
 
 This guide replaces every Supabase dependency in the [OB1 Open Brain](https://github.com/NateBJones-Projects/OB1) project with self-hosted equivalents running on **g2s** within the agent-matrix infrastructure. The result is a fully local knowledge-base MCP server backed by PostgreSQL + pgvector, accessible to all agent instances and external MCP clients.
