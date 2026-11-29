@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "open-brain": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "supergateway",
+        "--streamableHttp",
+        "__BRAIN_URL__?key=__MCP_ACCESS_KEY__"
+      ]
+    }
+  }
+}

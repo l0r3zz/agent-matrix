@@ -1,5 +1,7 @@
 # Secrets
 .env
+.install-manifest
+clients/rendered/
 
 # PostgreSQL runtime data (auto-created by PostgreSQL on first run)
 pgdata/

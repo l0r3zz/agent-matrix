@@ -127,6 +127,37 @@ def agents_show(ctx, name, live, cmd_output):
         print_agent_status(data)
 
 
+@main.command("runs")
+@click.argument("run_id", required=False)
+@click.option("--target", default=None, help="Instance name, for example agent0-6")
+@click.option("--action", default=None, help="Action name, for example create")
+@click.option("--limit", default=20, show_default=True, type=int, help="How many runs to list")
+@click.option("--output", "cmd_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def runs_cmd(ctx, run_id, target, action, limit, cmd_output):
+    """List operational runs, or show one run and its stages."""
+    client = get_client(ctx)
+    fmt = cmd_output or ctx.obj["output_format"]
+    try:
+        if run_id:
+            data = client.get_run(run_id)
+        else:
+            data = client.list_runs(target=target, action=action, limit=limit)
+    except httpx.ConnectError:
+        console.print("[red]Cannot connect to am-ctl server[/red]")
+        sys.exit(1)
+    except httpx.HTTPStatusError as exc:
+        console.print(exc.response.text)
+        sys.exit(exc.response.status_code)
+    if fmt == "json" or run_id:
+        print_json(data)
+        return
+    for row in data:
+        console.print(
+            f"{row.get('run_id')}  {row.get('action')}  {row.get('target') or '-'}  {row.get('outcome') or 'open'}"
+        )
+
+
 @main.command("health")
 @click.argument("agent_name", required=False)
 @click.option("--check", "run_check", is_flag=True, help="Trigger an immediate live health check")
@@ -787,6 +818,42 @@ def models_diagnose_cmd(ctx, cmd_output):
         print_json(data)
     else:
         print_models_diagnose(data)
+
+
+@main.command("create")
+@click.argument("instance_num", type=int)
+@click.option(
+    "-p",
+    "--profile",
+    default="agent0",
+    type=click.Choice(["agent0", "hacker", "researcher", "developer"]),
+    show_default=True,
+)
+@click.option("--render-only", is_flag=True, help="Write files and do not start Docker")
+@click.option("--plug-only", is_flag=True, help="Install the gateway into an existing instance directory")
+@click.option("--base-dir", default="/opt/agent-zero", show_default=True, help="Directory that holds agent0-N folders")
+@click.option("--force", is_flag=True, help="Rewrite generated files. Keep Continuwuity data and an existing password.")
+@click.option("--mms-tag", default="0.4.0", show_default=True, help="matrix-mcp-server-r2 image tag")
+def create_cmd(instance_num, profile, render_only, plug_only, base_dir, force, mms_tag):
+    """Provision a plugged agent0-N on this Docker host."""
+    from pathlib import Path
+
+    from amctl.provision import ProvisionError, provision_agent, register_in_fleet
+
+    try:
+        provision_agent(
+            instance_num,
+            profile=profile,
+            base_dir=Path(base_dir),
+            render_only=render_only,
+            plug_only=plug_only,
+            force=force,
+            tag=mms_tag,
+            register=None if render_only else register_in_fleet,
+        )
+    except ProvisionError as exc:
+        console.print(f"[red]{exc}[/red]")
+        sys.exit(1)
 
 
 if __name__ == "__main__":
