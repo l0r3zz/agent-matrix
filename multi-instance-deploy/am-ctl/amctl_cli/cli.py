@@ -1,5 +1,6 @@
 """am-ctl CLI -- thin client for the am-ctl API."""
 
+import secrets
 import sys
 
 import click
@@ -26,6 +27,8 @@ from amctl_cli.output import (
     print_fleet_health_matrix,
     print_fleet_models_table,
     print_fleet_summary,
+    print_hub_user,
+    print_hub_users_table,
     print_json,
     print_models_diagnose,
     print_reconcile_apply,
@@ -818,6 +821,193 @@ def models_diagnose_cmd(ctx, cmd_output):
         print_json(data)
     else:
         print_models_diagnose(data)
+
+
+def _users():
+    from amctl.services import hub_users
+
+    return hub_users
+
+
+def _user_call(action):
+    try:
+        return action()
+    except _users().HubUserError as exc:
+        console.print(f"[red]{exc}[/red]")
+        sys.exit(1)
+
+
+def _password_for(password: str | None, generate: bool) -> tuple[str | None, bool]:
+    """Return (password, generated). Prompt when the operator supplied neither."""
+    if generate and password:
+        console.print("[red]Pass only one of --password and --generate[/red]")
+        sys.exit(1)
+    if generate:
+        return secrets.token_urlsafe(24), True
+    if password:
+        return password, False
+    return click.prompt("Password", hide_input=True, confirmation_prompt=True), False
+
+
+@main.group("user")
+@click.option("--output", "grp_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def user_group(ctx, grp_output):
+    """Hub accounts on v-site.net. Run this on g2s."""
+    if grp_output:
+        ctx.obj["output_format"] = grp_output
+
+
+@user_group.command("list")
+@click.option("--name", default=None, help="Match a localpart or display name")
+@click.option("--deactivated", is_flag=True, help="Include deactivated accounts")
+@click.option("--output", "cmd_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def user_list_cmd(ctx, name, deactivated, cmd_output):
+    """List hub accounts."""
+    data = _user_call(lambda: _users().list_users(name=name, include_deactivated=deactivated))
+    fmt = cmd_output or ctx.obj["output_format"]
+    if fmt == "json":
+        print_json(data)
+    else:
+        print_hub_users_table(data)
+
+
+@user_group.command("show")
+@click.argument("user_id")
+@click.option("--output", "cmd_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def user_show_cmd(ctx, user_id, cmd_output):
+    """Show one hub account."""
+    data = _user_call(lambda: _users().show_user(user_id))
+    fmt = cmd_output or ctx.obj["output_format"]
+    if fmt == "json":
+        print_json(data)
+    else:
+        print_hub_user(data)
+
+
+@user_group.command("create")
+@click.argument("user_id")
+@click.option("--password", default=None, help="Password. Prompted when omitted.")
+@click.option("--generate", is_flag=True, help="Generate a password and print it once")
+@click.option("--displayname", default=None, help="Display name")
+@click.option("--admin", is_flag=True, help="Grant server admin. Default is a normal account.")
+@click.option("--user-type", type=click.Choice(["bot", "support"]), default=None, help="Synapse user type")
+@click.option("--avatar-url", default=None, help="Avatar MXC or HTTP URL")
+@click.option("--email", default=None, help="Email threepid")
+@click.option("--locked", is_flag=True, help="Create the account locked")
+@click.option("--suspended", is_flag=True, help="Create the account suspended")
+@click.option("--allow-fleet-admin", is_flag=True, help="Allow creating @admin:v-site.net")
+@click.option("--output", "cmd_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def user_create_cmd(ctx, user_id, password, generate, displayname, admin, user_type, avatar_url, email, locked, suspended, allow_fleet_admin, cmd_output):
+    """Create a hub account a Matrix client can sign in to."""
+    password, generated = _password_for(password, generate)
+    data = _user_call(lambda: _users().create_user(
+        user_id,
+        password=password,
+        displayname=displayname,
+        admin=admin,
+        user_type=user_type,
+        avatar_url=avatar_url,
+        email=email,
+        locked=locked,
+        suspended=suspended,
+        allow_fleet_admin=allow_fleet_admin,
+    ))
+    fmt = cmd_output or ctx.obj["output_format"]
+    if fmt == "json":
+        payload = {"user": data}
+        if generated:
+            payload["password"] = password
+        print_json(payload)
+    else:
+        print_hub_user(data)
+        if generated:
+            console.print(f"Password: {password}")
+
+
+@user_group.command("modify")
+@click.argument("user_id")
+@click.option("--password", default=None, help="New password")
+@click.option("--generate", is_flag=True, help="Generate a password and print it once")
+@click.option("--displayname", default=None, help="Display name")
+@click.option("--admin/--no-admin", "admin", default=None, help="Set or clear server admin")
+@click.option("--user-type", type=click.Choice(["bot", "support", "none"]), default=None, help="Synapse user type")
+@click.option("--avatar-url", default=None, help="Avatar MXC or HTTP URL")
+@click.option("--email", default=None, help="Replace threepids with this email")
+@click.option("--clear-emails", is_flag=True, help="Remove threepids")
+@click.option("--locked/--unlock", "locked", default=None, help="Lock or unlock the account")
+@click.option("--suspended/--unsuspend", "suspended", default=None, help="Suspend or unsuspend the account")
+@click.option("--deactivate/--reactivate", "deactivated", default=None, help="Deactivate, or reactivate with a new password")
+@click.option("--logout-devices", is_flag=True, help="Log out other devices when the password changes")
+@click.option("--shadow-ban/--unshadow-ban", "shadow_ban", default=None, help="Shadow-ban or lift it")
+@click.option("--allow-fleet-admin", is_flag=True, help="Allow a harmful change to @admin:v-site.net")
+@click.option("--output", "cmd_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def user_modify_cmd(
+    ctx, user_id, password, generate, displayname, admin, user_type, avatar_url, email,
+    clear_emails, locked, suspended, deactivated, logout_devices, shadow_ban,
+    allow_fleet_admin, cmd_output,
+):
+    """Change hub account attributes."""
+    if clear_emails and email:
+        console.print("[red]Pass only one of --email and --clear-emails[/red]")
+        sys.exit(1)
+    password, generated = _password_for(password, generate) if (password or generate) else (None, False)
+    emails = [] if clear_emails else ([email] if email else None)
+    data = _user_call(lambda: _users().modify_user(
+        user_id,
+        password=password,
+        displayname=displayname,
+        admin=admin,
+        user_type=user_type,
+        avatar_url=avatar_url,
+        emails=emails,
+        locked=locked,
+        suspended=suspended,
+        deactivated=deactivated,
+        logout_devices=True if logout_devices else None,
+        shadow_ban=shadow_ban,
+        allow_fleet_admin=allow_fleet_admin,
+    ))
+    fmt = cmd_output or ctx.obj["output_format"]
+    if fmt == "json":
+        payload = {"user": data}
+        if generated:
+            payload["password"] = password
+        print_json(payload)
+    else:
+        print_hub_user(data)
+        if generated:
+            console.print(f"Password: {password}")
+
+
+@user_group.command("delete")
+@click.argument("user_id")
+@click.option("--erase", is_flag=True, help="Irreversible erase. Requires --yes.")
+@click.option("--yes", "-y", is_flag=True, help="Skip the deactivate prompt. Required with --erase.")
+@click.option("--allow-fleet-admin", is_flag=True, help="Allow deactivating @admin:v-site.net")
+@click.option("--output", "cmd_output", type=click.Choice(["table", "json"]), default=None, help="Output format")
+@click.pass_context
+def user_delete_cmd(ctx, user_id, erase, yes, allow_fleet_admin, cmd_output):
+    """Deactivate a hub account."""
+    if erase and not yes:
+        console.print("[red]--erase requires --yes[/red]")
+        sys.exit(1)
+    if not yes and not click.confirm(f"Deactivate {user_id} on v-site.net?"):
+        console.print("[yellow]Aborted.[/yellow]")
+        sys.exit(1)
+    data = _user_call(lambda: _users().delete_user(
+        user_id, erase=erase, allow_fleet_admin=allow_fleet_admin,
+    ))
+    fmt = cmd_output or ctx.obj["output_format"]
+    if fmt == "json":
+        print_json(data)
+    else:
+        action = "Erased" if data["erased"] else "Deactivated"
+        console.print(f"[green]{action} {data['name']}[/green]")
 
 
 @main.command("create")

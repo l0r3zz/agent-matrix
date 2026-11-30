@@ -54,6 +54,12 @@ networking/                   -- Router/OpenVPN/DNS docs, DD-WRT config
 ./multi-instance-deploy/create-instance.sh <instance-number>
 am-ctl create <instance-number>
 
+# Hub users on v-site.net. Run on g2s. A new account is not a server admin.
+am-ctl user list
+am-ctl user create <localpart>
+am-ctl user modify <localpart>
+am-ctl user delete <localpart>
+
 # Open Brain on a new host. Does not edit Cursor or Devin MCP config.
 open-brain/install.sh
 open-brain/install.sh --uninstall
@@ -81,6 +87,7 @@ cd multi-instance-deploy/templates/matrix-bot/rust && cargo build --release
 
 ### Always Do
 - Use `create-instance.sh` or `am-ctl create` for new agents. Both call `multi-instance-deploy/am-ctl/amctl/provision.py`. Do not hand-build triplets and do not run `finalize-instance.sh` afterward.
+- Create, change, and deactivate human hub accounts with `am-ctl user` on g2s. Do not deactivate or clear admin on `@admin:v-site.net`.
 - Consult `docs/operations-manual.md` before deploying
 - Run collect scripts before migration restore scripts
 - Keep deterministic IP/port scheme consistent with instance numbers

@@ -701,7 +701,25 @@ curl -s -X POST http://172.23.89.N:8008/_Continuwuity/admin/resetPassword/<usern
 
 > Continuwuity uses `/_Continuwuity/admin/` prefix. Synapse admin commands (`register_new_matrix_user`, etc.) do **not** work with Continuwuity.
 
-### 7.6 Check Federation Status
+### 7.6 Hub Users on v-site.net
+
+Human Matrix clients sign in at `https://matrix.v-site.net/` as `@localpart:v-site.net`. Run `am-ctl user` on g2s. It uses the Synapse admin token and kubeconfig, and it calls the admin API inside the Synapse pod. This does not create agent users on Continuwuity.
+
+```bash
+am-ctl user list
+am-ctl user show bruce
+am-ctl user create <localpart> --displayname "Name"
+am-ctl user modify <localpart> --displayname "Name"
+am-ctl user delete <localpart>
+```
+
+`create` prompts for a password. `--generate` prints a password once. A new account is not a server admin. Pass `--admin` only when the account must administer the hub.
+
+`delete` deactivates the account. `--erase --yes` is the irreversible erase. `@admin:v-site.net` is the fleet admin that membership repair logs in as. The command refuses to deactivate, erase, lock, suspend, shadow-ban, or clear admin on that account unless `--allow-fleet-admin` is set.
+
+`modify` can set the display name, avatar, password, admin flag, user type (`bot`, `support`, or `none`), email, lock, suspension, deactivation, and shadow ban. `--reactivate` requires a new password.
+
+### 7.7 Check Federation Status
 
 ```bash
 # Continuwuity federation endpoint
@@ -713,7 +731,7 @@ curl -s "http://localhost:8008/_synapse/admin/v1/federation/destinations" \
   -H "Authorization: Bearer <ADMIN_TOKEN>" | python3 -m json.tool
 ```
 
-### 7.7 View Joined Rooms
+### 7.8 View Joined Rooms
 
 ```bash
 docker exec agent0-N curl -s -X POST http://localhost:3000/mcp \
@@ -722,7 +740,7 @@ docker exec agent0-N curl -s -X POST http://localhost:3000/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_joined_rooms","arguments":{}}}' | python3 -m json.tool
 ```
 
-### 7.8 Check Fleet Model Configuration
+### 7.9 Check Fleet Model Configuration
 
 Report which LLM models each agent is currently using (reads actual runtime config from inside each container). As of v2.0, you can also **change models fleet-wide** and audit those changes.
 

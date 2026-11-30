@@ -546,6 +546,65 @@ def print_agent_model_detail(data: dict):
     console.print(f"  Vision Enabled:    {data.get('vision')}\n")
 
 
+def print_hub_users_table(users: list[dict]):
+    """Print hub accounts as a table."""
+    table = Table(title="Hub users (v-site.net)")
+    table.add_column("User", style="cyan")
+    table.add_column("Display name")
+    table.add_column("Admin")
+    table.add_column("Deactivated")
+    table.add_column("Locked")
+    table.add_column("Suspended")
+    table.add_column("Type")
+    for user in users:
+        table.add_row(
+            user.get("name") or "",
+            user.get("displayname") or "",
+            _yes_no(user.get("admin")),
+            _yes_no(user.get("deactivated")),
+            _yes_no(user.get("locked")),
+            _yes_no(user.get("suspended")),
+            user.get("user_type") or "",
+        )
+    console.print(table)
+
+
+def print_hub_user(user: dict):
+    """Print one hub account. The admin API does not return the password."""
+    console.print(f"\n[bold cyan]{user.get('name', '')}[/bold cyan]")
+    for key in (
+        "displayname",
+        "admin",
+        "deactivated",
+        "locked",
+        "suspended",
+        "shadow_banned",
+        "erased",
+        "user_type",
+        "avatar_url",
+        "creation_ts",
+        "last_seen_ts",
+        "is_guest",
+    ):
+        if key in user:
+            console.print(f"  {key}: {user.get(key)}")
+    threepids = user.get("threepids") or []
+    if threepids:
+        for item in threepids:
+            console.print(f"  threepid: {item.get('medium')} {item.get('address')}")
+    else:
+        console.print("  threepids: none")
+    console.print()
+
+
+def _yes_no(value) -> str:
+    if value is True:
+        return "yes"
+    if value is False:
+        return "no"
+    return ""
+
+
 def print_models_diagnose(data: dict):
     """Print model diagnostics table."""
     console.print(f"\n[bold]Fleet Model Diagnostics[/bold]  Overall: {_fmt_status(data['overall_status'])}\n")

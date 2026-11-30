@@ -263,7 +263,7 @@ By default, LAN hosts cannot reach VPN clients (172.23.200.0/24) due to:
 - `server_name: v-site.net` (user IDs: `@user:v-site.net`)
 - `public_baseurl: https://matrix.v-site.net/`
 - Config generated at startup: `/tmp/synapse.yaml` (merged from ConfigMap + PG creds). NOT `/data/homeserver.yaml`.
-- Admin user registration: `register_new_matrix_user -c /tmp/synapse.yaml -u admin -p <pw> -a http://localhost:8008`
+- Hub users: `am-ctl user` on g2s. `@admin:v-site.net` stays a server admin; membership repair logs in as that user.
 - Admin API not exposed publicly -- use `kubectl port-forward svc/matrix-synapse 8008:80` + `synadm`
 
 ### 3.3 TLS and Ingress
