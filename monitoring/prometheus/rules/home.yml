@@ -1,0 +1,43 @@
+groups:
+  - name: g2s-home
+    rules:
+      - alert: G2sDiskFilling
+        expr: (node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}) < 0.20
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "g2s root LV under 20% free"
+          description: "98G LV. Prometheus is capped at 8GB / 15d, but Docker images and pgvector will eat the rest."
+
+      - alert: G2sDiskCritical
+        expr: (node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"}) < 0.10
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "g2s root LV under 10% free"
+
+      - alert: TargetDown
+        expr: up{job!~"am-ctl"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.job }} / {{ $labels.instance }} is down"
+
+      - alert: PostgresExporterDown
+        expr: up{job="postgres"} == 0
+        for: 3m
+        labels:
+          severity: critical
+        annotations:
+          summary: "cannot scrape open-brain-db"
+
+      - alert: ContainerRestarting
+        expr: increase(container_start_time_seconds[15m]) > 2
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $labels.name }} restarted more than twice in 15m"

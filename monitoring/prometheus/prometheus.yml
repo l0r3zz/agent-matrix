@@ -1,0 +1,64 @@
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+  external_labels:
+    site: g2s
+    plane: home
+
+rule_files:
+  - /etc/prometheus/rules/*.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: node
+    static_configs:
+      - targets: ["172.23.100.121:9100"]
+        labels:
+          instance: g2s
+
+  - job_name: cadvisor
+    static_configs:
+      - targets: ["172.23.100.121:8088"]
+        labels:
+          instance: g2s
+
+  - job_name: postgres
+    static_configs:
+      - targets: ["postgres_exporter:9187"]
+        labels:
+          database: open_brain
+
+  - job_name: am-ctl
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["172.23.90.1:8077"]
+        labels:
+          service: am-ctl
+    # am-ctl v1 does not export Prometheus metrics. This job will be DOWN
+    # until you add a /metrics route. Leave it. A down target is a reminder,
+    # not an incident. See section 7.
+
+  - job_name: blackbox-http
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets:
+          - http://172.23.90.2:3100/health    # open-brain-mcp, verified 200
+          - http://172.23.100.121:8077/api/v1/health # am-ctl, should now be 200
+          - http://172.23.88.1:80/            # agent0-1 UI, macvlan verified
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: blackbox:9115
