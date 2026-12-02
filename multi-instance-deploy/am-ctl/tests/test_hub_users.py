@@ -125,6 +125,17 @@ def test_fleet_admin_is_protected_before_any_call(monkeypatch, kwargs):
         hub_users.modify_user("@admin:v-site.net", **kwargs)
 
 
+def test_delete_refuses_the_account_that_owns_the_admin_token(monkeypatch):
+    monkeypatch.setattr(hub_users, "_token_account_ids", lambda: {"@keeper:v-site.net"})
+
+    def run(*_args, **_kwargs):
+        raise AssertionError("kubectl should not run")
+
+    monkeypatch.setattr(hub_users.subprocess, "run", run)
+    with pytest.raises(HubUserError, match="admin token"):
+        hub_users.delete_user("keeper")
+
+
 def test_fleet_admin_delete_is_protected_before_any_call(monkeypatch):
     def run(*_args, **_kwargs):
         raise AssertionError("kubectl should not run")

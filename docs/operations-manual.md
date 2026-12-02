@@ -715,7 +715,7 @@ am-ctl user delete <localpart>
 
 `create` prompts for a password. `--generate` prints a password once. A new account is not a server admin. Pass `--admin` only when the account must administer the hub.
 
-`delete` deactivates the account. `--erase --yes` is the irreversible erase. `@admin:v-site.net` is the fleet admin that membership repair logs in as. The command refuses to deactivate, erase, lock, suspend, shadow-ban, or clear admin on that account unless `--allow-fleet-admin` is set.
+`delete` deactivates the account. `--erase --yes` is the irreversible erase. `@admin:v-site.net` is the fleet admin that membership repair logs in as. The command also refuses to deactivate, erase, lock, suspend, shadow-ban, or clear admin on the account that owns the am-ctl admin token. Deactivating that account invalidates the token and the admin API calls start returning 401. `--allow-fleet-admin` overrides the refusal.
 
 `modify` can set the display name, avatar, password, admin flag, user type (`bot`, `support`, or `none`), email, lock, suspension, deactivation, and shadow ban. `--reactivate` requires a new password.
 

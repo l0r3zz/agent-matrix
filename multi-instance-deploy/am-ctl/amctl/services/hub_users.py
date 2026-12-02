@@ -5,6 +5,7 @@ not on the public ingress. Calls run inside the Synapse pod with the fleet
 admin token. Passwords travel on stdin, not on the kubectl argument list.
 """
 
+import base64
 import json
 import subprocess
 import urllib.parse
@@ -208,6 +209,105 @@ def _user_type_value(user_type: str):
     return user_type
 
 
+def _token_account_ids() -> set[str]:
+    """Accounts whose deactivation would invalidate the admin token.
+
+    A puppet token's syt_ prefix is the target user. The row owner is the
+    account Synapse deletes the token from. Both have to stay.
+    """
+    path = SYNAPSE_ADMIN_TOKEN_FILE
+    if not path.is_file():
+        return set()
+    token = path.read_text().strip()
+    found: set[str] = set()
+    local = _syt_localpart(token)
+    if local:
+        found.add(f"@{local}:{SERVER_NAME}")
+    owner = _token_row_owner(token)
+    if owner:
+        found.add(owner)
+    return found
+
+
+def _syt_localpart(token: str) -> str | None:
+    parts = token.split("_")
+    if len(parts) < 2 or parts[0] != "syt":
+        return None
+    blob = parts[1]
+    pad = "=" * ((4 - len(blob) % 4) % 4)
+    try:
+        local = base64.b64decode(blob + pad).decode()
+    except (ValueError, UnicodeDecodeError):
+        return None
+    if not _localpart_ok(local):
+        return None
+    return local
+
+
+def _token_row_owner(token: str) -> str | None:
+    """Return access_tokens.user_id for this token. Empty when the row is gone."""
+    try:
+        pod, _token = pod_and_token()
+    except HubUserError:
+        return None
+    proc = subprocess.run(
+        [
+            "kubectl", "exec", "-i", "-n", "matrix", pod, "-c", "matrix", "--",
+            "python3", "-c", _TOKEN_OWNER_PY,
+        ],
+        input=token,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return None
+    owner = proc.stdout.strip()
+    if owner.startswith("@") and owner.endswith(f":{SERVER_NAME}"):
+        return owner
+    return None
+
+
+_TOKEN_OWNER_PY = r"""
+import sys
+from pathlib import Path
+import psycopg2
+token = sys.stdin.read().strip()
+db = {}
+in_args = False
+in_db = False
+for line in Path("/tmp/synapse.yaml").read_text().splitlines():
+    if line.startswith("database:"):
+        in_db = True
+        continue
+    if not in_db:
+        continue
+    if line and not line.startswith(" "):
+        break
+    indent = len(line) - len(line.lstrip(" "))
+    key, sep, val = line.strip().partition(":")
+    if not sep:
+        continue
+    if key == "args":
+        in_args = True
+        continue
+    if in_args and indent >= 4:
+        db[key] = val.strip().strip("'\"")
+conn = psycopg2.connect(
+    host=db["host"],
+    port=int(db.get("port") or 5432),
+    dbname=db["dbname"],
+    user=db["user"],
+    password=db["password"],
+)
+cur = conn.cursor()
+cur.execute("SELECT user_id FROM access_tokens WHERE token = %s", (token,))
+row = cur.fetchone()
+conn.close()
+sys.stdout.write(row[0] if row else "")
+"""
+
+
 def _guard_fleet_admin(
     mxid: str,
     *,
@@ -219,7 +319,12 @@ def _guard_fleet_admin(
     shadow_ban: bool,
     allow_fleet_admin: bool,
 ) -> None:
-    if mxid != FLEET_ADMIN or allow_fleet_admin:
+    if allow_fleet_admin:
+        return
+    protected = {FLEET_ADMIN}
+    if mxid != FLEET_ADMIN:
+        protected.update(_token_account_ids())
+    if mxid not in protected:
         return
     hits = [
         label
@@ -234,8 +339,12 @@ def _guard_fleet_admin(
         if flagged
     ]
     if hits:
+        if mxid == FLEET_ADMIN:
+            why = "the fleet admin membership repair logs in as"
+        else:
+            why = "an account that owns the am-ctl admin token"
         raise HubUserError(
-            f"refusing to {', '.join(hits)} {FLEET_ADMIN}; pass --allow-fleet-admin"
+            f"refusing to {', '.join(hits)} {mxid}; {why}; pass --allow-fleet-admin"
         )
 
 
