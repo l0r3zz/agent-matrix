@@ -22,6 +22,8 @@ The script pulls that image, stops `run_mcp`, copies the binary, and starts `run
 
 `scripts/upgrade-v0.92-to-v0.93.sh` still passes `MMS_R2_TAG=0.3.1`. A v0.92 upgrade does not jump to 0.4.0.
 
+New deploys use image tag `0.4.0.1`. That tag is a patch of `0.4.0`. `/health` still reports `0.4.0`. This upgrade script still installs `0.4.0`, and it leaves an agent alone when the installed binary is the `0.4.0.1` patch.
+
 ## Rules
 
 - Do not run `switch-mcp-server.sh rust` or `rust-restart`. A second opener of the crypto store fails with `KeyStoreUnavailableError`.

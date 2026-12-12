@@ -29,7 +29,7 @@ from pathlib import Path
 
 import httpx
 
-DEFAULT_TAG = "0.4.0"
+DEFAULT_TAG = "0.4.0.1"
 DEFAULT_IMAGE = "ghcr.io/l0r3zz/matrix-mcp-server-r2"
 PROFILES = ("agent0", "hacker", "researcher", "developer")
 PENDING_TOKEN = "PENDING_REGISTRATION"
@@ -178,10 +178,22 @@ def extract_bootstrap_token(logs: str) -> str | None:
     return match.group(1) if match else None
 
 
+def reported_version(tag: str) -> str:
+    """Version string baked into the binary for an image tag.
+
+    Cargo versions have three numbers. A fourth number is a patch image on
+    that release, so tag 0.4.0.1 reports 0.4.0.
+    """
+    parts = tag.split(".")
+    if len(parts) == 4 and all(part.isdigit() for part in parts):
+        return ".".join(parts[:3])
+    return tag
+
+
 def health_is_plugged(body: dict, tag: str) -> bool:
-    """True when /health shows this gateway tag, E2EE, the bot, and cross-signing."""
+    """True when /health shows this gateway release, E2EE, the bot, and cross-signing."""
     return (
-        body.get("version") == tag
+        body.get("version") == reported_version(tag)
         and body.get("e2ee") is True
         and body.get("botEnabled") is True
         and body.get("crossSigned") is True
@@ -916,7 +928,7 @@ def bring_up(
             "--version",
         ]
     )
-    expected = f"matrix-mcp-server-r2 {tag}"
+    expected = f"matrix-mcp-server-r2 {reported_version(tag)}"
     if expected not in version.stdout:
         error = ProvisionError(f"gateway --version was not {expected}")
         _mark(run_id, "gateway_installed", error)
@@ -963,7 +975,7 @@ def bring_up(
 
     print(f"{address.name} is plugged.")
     print(f"  run_mcp reports {expected}")
-    print(f"  /health version={tag} e2ee=true botEnabled=true crossSigned=true")
+    print(f"  /health version={reported_version(tag)} e2ee=true botEnabled=true crossSigned=true")
     print("  run_bot is stopped")
     print(f"Invite {address.matrix_user_id} to Fleet HQ Clean.")
 
@@ -1046,7 +1058,7 @@ def provision_agent(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.0.",
+        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.0.1.",
     )
     parser.add_argument("instance_num", type=int, help="Instance number, for example 6")
     parser.add_argument("-p", "--profile", default="agent0", choices=PROFILES)

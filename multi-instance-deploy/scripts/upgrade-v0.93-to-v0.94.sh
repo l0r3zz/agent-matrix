@@ -16,6 +16,10 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 IMAGE="ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0"
 TAG="0.4.0"
 EXPECTED_SHA="4e3c5bc89ddacd72b782d9230f6bedf18a352b8774640f74e18e9237ac899dc5"
+# Patch image on the same release. /health still reports 0.4.0.
+# This upgrade must not replace that binary with the 0.4.0 image.
+PATCH_TAG="0.4.0.1"
+PATCH_SHA=""
 DEPLOY="${SCRIPT_DIR}/../templates/scripts/deploy-mms-r2-to-agent.sh"
 AMCTL_URL="${AMCTL_URL:-http://127.0.0.1:8077}"
 AMCTL_ENV_FILE="${AMCTL_ENV_FILE:-/opt/agent-zero/multi-instance-deploy/am-ctl/.env}"
@@ -146,7 +150,7 @@ ok = data.get("status") == "healthy" and data.get("version") == "0.4.0"
 sys.exit(0 if ok else 1)
 ' <<<"$raw" || return 1
     got="$(docker exec "$name" sha256sum "$BINARY" 2>/dev/null | awk '{print $1}' || true)"
-    [[ "$got" == "$EXPECTED_SHA" ]]
+    [[ "$got" == "$EXPECTED_SHA" || ( -n "$PATCH_SHA" && "$got" == "$PATCH_SHA" ) ]]
 }
 
 upgrade_one() {
@@ -158,7 +162,7 @@ upgrade_one() {
     [[ "$count" == "0" ]] || die "${name} has ${count} matrix-bot-rust processes. Finish the v0.93 upgrade first."
 
     if already_published "$name"; then
-        log "${name} already runs the published 0.4.0 binary"
+        log "${name} already runs the published 0.4.0 binary or the ${PATCH_TAG} patch"
         return
     fi
     require_source_health "$name"
