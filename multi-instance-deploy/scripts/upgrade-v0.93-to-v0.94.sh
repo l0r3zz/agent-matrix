@@ -18,8 +18,10 @@ TAG="0.4.0"
 EXPECTED_SHA="4e3c5bc89ddacd72b782d9230f6bedf18a352b8774640f74e18e9237ac899dc5"
 # Patch image on the same release. /health still reports 0.4.0.
 # This upgrade must not replace that binary with the 0.4.0 image.
+# PATCH_SHA is sha256 of /usr/local/bin/matrix-mcp-server-r2 in
+# ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0.1.
 PATCH_TAG="0.4.0.1"
-PATCH_SHA=""
+PATCH_SHA="b8cabd0060ae716f1233a9016879e7870bbf87f6fc280942be4ffa7586d21780"
 DEPLOY="${SCRIPT_DIR}/../templates/scripts/deploy-mms-r2-to-agent.sh"
 AMCTL_URL="${AMCTL_URL:-http://127.0.0.1:8077}"
 AMCTL_ENV_FILE="${AMCTL_ENV_FILE:-/opt/agent-zero/multi-instance-deploy/am-ctl/.env}"

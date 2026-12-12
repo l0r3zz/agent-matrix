@@ -4,6 +4,8 @@
 **Branch**: `release/v0.94` (from `origin/main` at `7e05404`)
 **Target image**: `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0`
 **Binary sha256**: `4e3c5bc89ddacd72b782d9230f6bedf18a352b8774640f74e18e9237ac899dc5`
+**Patch image**: `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0.1`
+**Patch binary sha256**: `b8cabd0060ae716f1233a9016879e7870bbf87f6fc280942be4ffa7586d21780`
 
 v0.94 keeps the v0.93 Matrix client. That client is still `run_mcp` (`matrix-mcp-server-r2`) with `BOT_ENABLED=true`. `run_bot` stays installed and stays stopped. The binary changes from 0.3.x to 0.4.0. The device id, crypto store, recovery key, and Matrix access token stay the same.
 
@@ -13,16 +15,16 @@ This document is the plan. The script does not run until someone passes instance
 
 ## What the install path uses
 
-Both copies of `deploy-mms-r2-to-agent.sh` default to image tag `0.4.0`:
+Both copies of `deploy-mms-r2-to-agent.sh` default to image tag `0.4.0.1`:
 
 - `multi-instance-deploy/templates/scripts/deploy-mms-r2-to-agent.sh`
 - `multi-instance-deploy/scripts/deploy-mms-r2-to-agent.sh`
 
-The script pulls that image, stops `run_mcp`, copies the binary, and starts `run_mcp` only. It does not start `run_bot` and it does not restart the agent container.
+That tag is a patch of `0.4.0`. `/health` still reports `0.4.0`. The script pulls that image, stops `run_mcp`, copies the binary, and starts `run_mcp` only. It does not start `run_bot` and it does not restart the agent container.
 
 `scripts/upgrade-v0.92-to-v0.93.sh` still passes `MMS_R2_TAG=0.3.1`. A v0.92 upgrade does not jump to 0.4.0.
 
-New deploys use image tag `0.4.0.1`. That tag is a patch of `0.4.0`. `/health` still reports `0.4.0`. This upgrade script still installs `0.4.0`, and it leaves an agent alone when the installed binary is the `0.4.0.1` patch.
+`scripts/upgrade-v0.93-to-v0.94.sh` still installs `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0`. It leaves an agent alone when the installed binary matches the 0.4.0 sha256 above or the 0.4.0.1 sha256 above. Any other binary that reports version 0.4.0 is replaced with the 0.4.0 image.
 
 ## Rules
 
@@ -46,7 +48,7 @@ multi-instance-deploy/scripts/upgrade-v0.93-to-v0.94.sh 5
 The script refuses to start when `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0` is missing. For each instance it:
 
 1. Requires `run_bot` to already be stopped. It does not start `run_bot` in order to stop it.
-2. Requires `/health` to report a healthy 0.3.0, 0.3.1, or 0.4.0 with `e2ee`, `crossSigned`, and `botEnabled` true. An agent that already runs the published 0.4.0 binary is left as it is. A 0.4.0 binary with a different sha256 is replaced.
+2. Requires `/health` to report a healthy 0.3.0, 0.3.1, or 0.4.0 with `e2ee`, `crossSigned`, and `botEnabled` true. An agent that already runs the published 0.4.0 binary, or the 0.4.0.1 patch binary, is left as it is. A 0.4.0 binary with any other sha256 is replaced with the 0.4.0 image.
 3. Sets am-ctl status to `maintenance`.
 4. Backs up the binary, then runs the deploy script with `MMS_R2_TAG=0.4.0`.
 5. Requires `--version` to print `matrix-mcp-server-r2 0.4.0` and the sha256 above.
