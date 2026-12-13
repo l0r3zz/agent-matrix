@@ -35,6 +35,7 @@ PROFILES = ("agent0", "hacker", "researcher", "developer")
 PENDING_TOKEN = "PENDING_REGISTRATION"
 CONTAINER_SCRIPTS = (
     "startup-services.sh",
+    "enforce-run-mcp-logging.py",
     "watchdog.sh",
     "preflight-check.sh",
     "derive-a0-token.sh",

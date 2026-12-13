@@ -85,10 +85,12 @@ command=/a0/usr/workdir/matrix-mcp-server/run-mcp-wrapper.sh
 environment=
 user=root
 stopwaitsecs=10
-stdout_logfile=/dev/stdout
-stdout_logfile_maxbytes=0
-stderr_logfile=/dev/stderr
-stderr_logfile_maxbytes=0
+stdout_logfile=/a0/usr/workdir/matrix-mcp-server/logs/run_mcp.log
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=5
+stderr_logfile=/a0/usr/workdir/matrix-mcp-server/logs/run_mcp.err.log
+stderr_logfile_maxbytes=10MB
+stderr_logfile_backups=5
 autorestart=true
 startretries=10
 exitcodes=0,2,241
@@ -113,6 +115,21 @@ SUPEREOF
     supervisorctl update 2>/dev/null || true
 else
     log "Phase 5: Supervisord config already has run_mcp"
+fi
+
+# File logs for run_mcp. External Python, not a heredoc: a previous inline
+# block lost its backslash-n literals and would have aborted boot under set -e.
+# No-op when the block already points at the file logs. Do not start run_bot.
+RUN_MCP_LOG_ENFORCER="/a0/usr/workdir/enforce-run-mcp-logging.py"
+if [ -f "$SUPERVISORD_CONF" ] && [ -f "$RUN_MCP_LOG_ENFORCER" ]; then
+    RUN_MCP_LOG_STATUS="$(python3 "$RUN_MCP_LOG_ENFORCER" "$SUPERVISORD_CONF")"
+    log "Phase 5: run_mcp logging enforcer: $RUN_MCP_LOG_STATUS"
+    if [ "$RUN_MCP_LOG_STATUS" = "updated" ]; then
+        supervisorctl reread 2>/dev/null || true
+        supervisorctl update 2>/dev/null || true
+    fi
+else
+    log "Phase 5: WARNING — run_mcp logging enforcer or supervisord conf missing"
 fi
 
 # Correct an existing run_bot block. A container restart must not start it.
