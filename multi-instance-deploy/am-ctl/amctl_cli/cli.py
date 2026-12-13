@@ -1066,7 +1066,7 @@ def user_delete_cmd(ctx, user_id, erase, yes, allow_fleet_admin, cmd_output):
 @click.option("--plug-only", is_flag=True, help="Install the gateway into an existing instance directory")
 @click.option("--base-dir", default="/opt/agent-zero", show_default=True, help="Directory that holds agent0-N folders")
 @click.option("--force", is_flag=True, help="Rewrite generated files. Keep Continuwuity data and an existing password.")
-@click.option("--mms-tag", default="0.4.0.1", show_default=True, help="matrix-mcp-server-r2 image tag")
+@click.option("--mms-tag", default="0.4.0.2", show_default=True, help="matrix-mcp-server-r2 image tag")
 def create_cmd(instance_num, profile, render_only, plug_only, base_dir, force, mms_tag):
     """Provision a plugged agent0-N on this Docker host."""
     from pathlib import Path
