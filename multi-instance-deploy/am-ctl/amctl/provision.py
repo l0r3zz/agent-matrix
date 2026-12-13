@@ -230,6 +230,58 @@ def parse_env(text: str) -> dict[str, str]:
     return values
 
 
+DISPLAY_NAME_KEYS = ("BOT_DISPLAY_NAME", "AGENT_IDENTITY")
+_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ._'()-]{0,62}$")
+
+
+def validate_display_name(name: str) -> str:
+    if any(ord(char) < 32 or ord(char) == 127 for char in name):
+        raise ProvisionError("display name cannot contain control characters")
+    cleaned = " ".join(name.split())
+    if not _NAME_RE.fullmatch(cleaned):
+        raise ProvisionError(
+            "display name must be 1-63 characters: letters, digits, space, and ._'-()"
+        )
+    return cleaned
+
+
+def display_name_paths(instance: Path) -> tuple[Path, Path]:
+    """The running gateway reads the MCP env. The bot env is kept in lockstep."""
+    return (
+        instance / "usr" / "workdir" / "matrix-mcp-server" / ".env",
+        instance / "usr" / "workdir" / "matrix-bot" / ".env",
+    )
+
+
+def rewrite_display_name(instance: Path, name: str) -> dict[str, object]:
+    """Rewrite BOT_DISPLAY_NAME and AGENT_IDENTITY. Do not log the env contents."""
+    cleaned = validate_display_name(name)
+    written: list[str] = []
+    missing: list[str] = []
+    for path in display_name_paths(instance):
+        if not path.is_file():
+            missing.append(str(path))
+            continue
+        for key in DISPLAY_NAME_KEYS:
+            set_env_key(path, key, cleaned)
+        written.append(str(path))
+    if not written:
+        raise ProvisionError("no Matrix env files found")
+    return {"display_name": cleaned, "files": written, "missing": missing}
+
+
+def restart_gateway(instance_name: str, host=None) -> CmdResult:
+    """Restart run_mcp only. run_bot stays stopped."""
+    if not re.fullmatch(r"agent0-[0-9]+", instance_name):
+        raise ProvisionError("refusing to restart a non-agent container")
+    command = [
+        "docker", "exec", instance_name,
+        "supervisorctl", "restart", "run_mcp",
+    ]
+    runner = host if host is not None else LocalHost()
+    return runner.run(command, check=False)
+
+
 def set_env_key(path: Path, key: str, value: str) -> None:
     """Replace or append one env line. Callers must not log value."""
     lines = path.read_text().splitlines() if path.exists() else []

@@ -100,6 +100,49 @@ def agents_list(ctx, cmd_output):
         print_agents_table(data)
 
 
+@agents_group.command("rename")
+@click.argument("name")
+@click.argument("display_name")
+@click.option("--base-dir", default="/opt/agent-zero", show_default=True, help="Directory that holds agent0-N folders")
+@click.option("--no-restart", is_flag=True, help="Rewrite the env files and do not restart the gateway")
+def agents_rename(name, display_name, base_dir, no_restart):
+    """Set a fleet bot display name and restart its gateway."""
+    from pathlib import Path
+
+    from amctl.provision import ProvisionError, restart_gateway, rewrite_display_name
+
+    if not name.startswith("agent0-") or not name.removeprefix("agent0-").isdigit():
+        console.print("[red]name must be agent0-N[/red]")
+        sys.exit(1)
+    instance = Path(base_dir) / name
+    if not instance.is_dir():
+        console.print(f"[red]instance directory not found: {instance}[/red]")
+        sys.exit(1)
+    try:
+        result = rewrite_display_name(instance, display_name)
+    except ProvisionError as exc:
+        console.print(f"[red]{exc}[/red]")
+        sys.exit(1)
+    console.print(f"[green]{name} display name set to {result['display_name']}[/green]")
+    for path in result["files"]:
+        console.print(f"  wrote {path}")
+    for path in result["missing"]:
+        console.print(f"[yellow]  missing {path}[/yellow]")
+    if no_restart:
+        console.print("[yellow]gateway not restarted[/yellow]")
+        return
+    try:
+        restarted = restart_gateway(name)
+    except ProvisionError as exc:
+        console.print(f"[red]{exc}[/red]")
+        sys.exit(1)
+    if restarted.returncode != 0:
+        tail = (restarted.stderr or restarted.stdout or "").strip()
+        console.print(f"[red]gateway restart failed: {tail[:240]}[/red]")
+        sys.exit(1)
+    console.print("[green]restarted run_mcp[/green]")
+
+
 @agents_group.command("show")
 @click.argument("name")
 @click.option("--live/--no-live", default=True, help="Include live status from Docker/Matrix")
