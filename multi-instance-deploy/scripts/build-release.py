@@ -27,6 +27,7 @@ ARTIFACTS = [
     ("preflight-check.sh", REPO_DIR / "templates/scripts/preflight-check.sh", 0o755),
     ("watchdog.sh", REPO_DIR / "templates/scripts/watchdog.sh", 0o755),
     ("startup-services.sh", REPO_DIR / "templates/scripts/startup-services.sh", 0o755),
+    ("enforce-run-mcp-logging.py", REPO_DIR / "templates/scripts/enforce-run-mcp-logging.py", 0o755),
 ]
 
 SECRET_PATTERNS = [

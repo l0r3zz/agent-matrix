@@ -72,6 +72,10 @@ TRACKED_ARTIFACTS = {
         TEMPLATE_BASE / "scripts" / "startup-services.sh",
         "usr/workdir/startup-services.sh",
     ),
+    "enforce-run-mcp-logging.py": (
+        TEMPLATE_BASE / "scripts" / "enforce-run-mcp-logging.py",
+        "usr/workdir/enforce-run-mcp-logging.py",
+    ),
 }
 
 

@@ -35,6 +35,7 @@ def _setup_fake_filesystem(tmp_path: Path, monkeypatch) -> tuple[Path, Path, Pat
         "preflight-check.sh": (tpl_base / "scripts" / "preflight-check.sh", "usr/workdir/preflight-check.sh"),
         "watchdog.sh": (tpl_base / "scripts" / "watchdog.sh", "usr/workdir/watchdog.sh"),
         "startup-services.sh": (tpl_base / "scripts" / "startup-services.sh", "usr/workdir/startup-services.sh"),
+        "enforce-run-mcp-logging.py": (tpl_base / "scripts" / "enforce-run-mcp-logging.py", "usr/workdir/enforce-run-mcp-logging.py"),
     }
 
     for label, (src, _) in tracked.items():
