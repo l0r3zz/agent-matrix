@@ -29,7 +29,7 @@ from pathlib import Path
 
 import httpx
 
-DEFAULT_TAG = "0.4.0.2"
+DEFAULT_TAG = "0.4.0.3"
 DEFAULT_IMAGE = "ghcr.io/l0r3zz/matrix-mcp-server-r2"
 PROFILES = ("agent0", "hacker", "researcher", "developer")
 PENDING_TOKEN = "PENDING_REGISTRATION"
@@ -183,7 +183,7 @@ def reported_version(tag: str) -> str:
     """Version string baked into the binary for an image tag.
 
     Cargo versions have three numbers. A fourth number is a patch image on
-    that release, so tag 0.4.0.2 reports 0.4.0.
+    that release, so tag 0.4.0.3 reports 0.4.0.
     """
     parts = tag.split(".")
     if len(parts) == 4 and all(part.isdigit() for part in parts):
@@ -1111,7 +1111,7 @@ def provision_agent(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.0.2.",
+        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.0.3.",
     )
     parser.add_argument("instance_num", type=int, help="Instance number, for example 6")
     parser.add_argument("-p", "--profile", default="agent0", choices=PROFILES)
