@@ -90,7 +90,7 @@ jobs:
             Full project release of **Agent-Matrix** — the decentralized, federated AI agent platform (Caddy TLS + Continuwuity Matrix homeserver + Agent Zero runtime triplet), `am-ctl` v1 fleet control plane, Open Brain (`OB1`) shared vector memory, and hardened Rust Matrix Bot.
 
             ### Published Release Assets
-            - `am-release-${{ steps.tag.outputs.tag }}.tar.gz` — Deterministic, reproducible `am-ctl` fleet release bundle (`matrix-bot-rust`, `run-bot-wrapper.sh`, `run-matrix-bot.sh`, `derive-a0-token.sh`, `preflight-check.sh`, `watchdog.sh`, `startup-services.sh`, `MANIFEST.json`, `SHA256SUMS`)
+            - `am-release-${{ steps.tag.outputs.tag }}.tar.gz` — Deterministic, reproducible `am-ctl` fleet release bundle (`matrix-bot-rust`, `run-bot-wrapper.sh`, `run-matrix-bot.sh`, `derive-a0-token.sh`, `preflight-check.sh`, `watchdog.sh`, `startup-services.sh`, `enforce-run-mcp-logging.py`, `MANIFEST.json`, `SHA256SUMS`)
             - `matrix-bot-rust` — Pre-built Linux/amd64 Rust Matrix Bot binary
             - `set-display-name-rust` — Pre-built Linux/amd64 display-name utility
             - `SHA256SUMS.txt` — SHA-256 checksums for all release assets
