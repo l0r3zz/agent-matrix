@@ -25,6 +25,7 @@ docs/                         -- Operator and design docs (peer of multi-instanc
   operations-manual.md        -- Step-by-step deploy procedures
   upgrade-to-v0.93.md         -- v0.92 to v0.93 plan for matrix-mcp-server-r2 0.3.1
   upgrade-to-v0.94.md         -- v0.93 to v0.94 plan for matrix-mcp-server-r2 0.4.0
+  upgrade-to-v0.95.md         -- v0.94 to v0.95 plan for matrix-mcp-server-r2 0.4.0.3
   agent-matrix-design.md      -- Living architecture doc
   theory-of-operations.md     -- Deeper ops theory
   legacy-docs/                -- Retired Synapse-era material
@@ -107,5 +108,6 @@ cd multi-instance-deploy/templates/matrix-bot/rust && cargo build --release
 - `docs/operations-manual.md` -- Deploy procedures
 - `docs/upgrade-to-v0.93.md` -- v0.92 to v0.93 upgrade plan
 - `docs/upgrade-to-v0.94.md` -- v0.93 to v0.94 upgrade plan (matrix-mcp-server-r2 0.4.0)
+- `docs/upgrade-to-v0.95.md` -- v0.94 to v0.95 upgrade plan (matrix-mcp-server-r2 0.4.0.3)
 - `docs/theory-of-operations.md` -- Ops theory
 - `migration/tarnover-refresh/RUNBOOK.md` -- Host refresh runbook
