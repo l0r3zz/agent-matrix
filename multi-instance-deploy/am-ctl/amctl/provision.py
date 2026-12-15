@@ -29,7 +29,7 @@ from pathlib import Path
 
 import httpx
 
-DEFAULT_TAG = "0.4.0.3"
+DEFAULT_TAG = "0.4.1"
 DEFAULT_IMAGE = "ghcr.io/l0r3zz/matrix-mcp-server-r2"
 PROFILES = ("agent0", "hacker", "researcher", "developer")
 PENDING_TOKEN = "PENDING_REGISTRATION"
@@ -1111,7 +1111,7 @@ def provision_agent(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.0.3.",
+        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.1.",
     )
     parser.add_argument("instance_num", type=int, help="Instance number, for example 6")
     parser.add_argument("-p", "--profile", default="agent0", choices=PROFILES)
