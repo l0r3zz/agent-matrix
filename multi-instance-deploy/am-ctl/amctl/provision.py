@@ -439,6 +439,17 @@ def render_instance(
     key = mhs_dir / "server.key"
     if not crt.exists() or not key.exists():
         _self_signed_cert(crt, key, address.homeserver_fqdn)
+    ca_bundle = mhs_dir / "ca-bundle.crt"
+    if not ca_bundle.exists():
+        sys_ca = Path("/etc/ssl/certs/ca-certificates.crt")
+        step_ca = Path.home() / ".step" / "certs" / "root_ca.crt"
+        parts = []
+        if sys_ca.is_file():
+            parts.append(sys_ca.read_text())
+        if step_ca.is_file():
+            parts.append(step_ca.read_text())
+        if parts:
+            ca_bundle.write_text("\n".join(p.rstrip("\n") for p in parts) + "\n")
 
     _write_instance_env(instance_dir / ".env", address, template_dir, mapping, profile, environ)
     _write_mcp_tree(workdir, template_dir, address, environ, amctl_dir)
