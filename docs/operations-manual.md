@@ -924,7 +924,7 @@ curl -s http://localhost:3000/health
 
 ## 7.7 One Matrix device (v0.94)
 
-v0.94 runs `matrix-mcp-server-r2` 0.4.0 as the only Matrix client. `run_bot` stays installed and stays stopped. `BOT_ENABLED=true` in `matrix-mcp-server/.env` makes that process answer triggers and trusted invites. A v0.93 agent moves to this binary with `docs/upgrade-to-v0.94.md` and `multi-instance-deploy/scripts/upgrade-v0.93-to-v0.94.sh`. The v0.92 to v0.93 plan stays at `docs/upgrade-to-v0.93.md` and `multi-instance-deploy/scripts/upgrade-v0.92-to-v0.93.sh`. The deploy scripts default to image tag `0.4.0.3`. That image is the 0.4.0 client on release/v0.95. `/health` and `--version` report `0.4.0`.
+v0.94 runs `matrix-mcp-server-r2` 0.4.0 as the only Matrix client. `run_bot` stays installed and stays stopped. `BOT_ENABLED=true` in `matrix-mcp-server/.env` makes that process answer triggers and trusted invites. A v0.93 agent moves to this binary with `docs/upgrade-to-v0.94.md` and `multi-instance-deploy/scripts/upgrade-v0.93-to-v0.94.sh`. The v0.92 to v0.93 plan stays at `docs/upgrade-to-v0.93.md` and `multi-instance-deploy/scripts/upgrade-v0.92-to-v0.93.sh`. The deploy scripts default to image tag `0.4.1`. That image is the Matrix client on release/v0.96. `0.4.1` is a three-part release: `/health` and `--version` report `0.4.1`.
 
 `matrix-bot-rust` does not read encrypted rooms. Do not start it beside `run_mcp` while `BOT_ENABLED=true`.
 

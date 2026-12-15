@@ -16,14 +16,15 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 IMAGE="ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0"
 TAG="0.4.0"
 EXPECTED_SHA="4e3c5bc89ddacd72b782d9230f6bedf18a352b8774640f74e18e9237ac899dc5"
-# Patch images on the same release. /health and --version still report 0.4.0.
-# release/v0.95 deploys 0.4.0.3 as that client.
+# Patch images sit on the 0.4.0 release; release/v0.96 pins 0.4.1, a three-part release.
+# release/v0.95 deploys 0.4.0.3; release/v0.96 pins 0.4.1. /health reports the tag.
 # This upgrade must not replace any of the patch binaries with the 0.4.0 image.
 # SHA values are sha256 of /usr/local/bin/matrix-mcp-server-r2 in the named image.
-PATCH_TAG="0.4.0.3"
+PATCH_TAG="0.4.1"
 SHA_0401="b8cabd0060ae716f1233a9016879e7870bbf87f6fc280942be4ffa7586d21780"
 SHA_0402="2d01ecd9170c306620d00d5f6b560f755ffc8bb4c57a198f22683a23824f8d80"
 SHA_0403="fc315689ce2c6d705cd133459deda5256802b716ee48285536f7c4910aea3697"
+SHA_041="0fe87725384da269dcab49793162bc94e7d440b043dd94ff53c9d2e9389af49a"
 DEPLOY="${SCRIPT_DIR}/../templates/scripts/deploy-mms-r2-to-agent.sh"
 AMCTL_URL="${AMCTL_URL:-http://127.0.0.1:8077}"
 AMCTL_ENV_FILE="${AMCTL_ENV_FILE:-/opt/agent-zero/multi-instance-deploy/am-ctl/.env}"
@@ -106,7 +107,7 @@ data = json.load(sys.stdin)
 version = data.get("version")
 ok = (
     data.get("status") == "healthy"
-    and version in ("0.3.0", "0.3.1", "0.4.0")
+    and version in ("0.3.0", "0.3.1", "0.4.0", "0.4.1")
     and data.get("e2ee") is True
     and data.get("crossSigned") is True
     and data.get("botEnabled") is True
@@ -150,11 +151,11 @@ already_published() {
     python3 -c '
 import json, sys
 data = json.load(sys.stdin)
-ok = data.get("status") == "healthy" and data.get("version") == "0.4.0"
+ok = data.get("status") == "healthy" and data.get("version") in ("0.4.0", "0.4.1")
 sys.exit(0 if ok else 1)
 ' <<<"$raw" || return 1
     got="$(docker exec "$name" sha256sum "$BINARY" 2>/dev/null | awk '{print $1}' || true)"
-    [[ "$got" == "$EXPECTED_SHA" || "$got" == "$SHA_0401" || "$got" == "$SHA_0402" || "$got" == "$SHA_0403" ]]
+    [[ "$got" == "$EXPECTED_SHA" || "$got" == "$SHA_0401" || "$got" == "$SHA_0402" || "$got" == "$SHA_0403" || "$got" == "$SHA_041" ]]
 }
 
 upgrade_one() {
@@ -166,7 +167,7 @@ upgrade_one() {
     [[ "$count" == "0" ]] || die "${name} has ${count} matrix-bot-rust processes. Finish the v0.93 upgrade first."
 
     if already_published "$name"; then
-        log "${name} already runs a published 0.4.0 binary, including ${PATCH_TAG}"
+        log "${name} already runs a published binary, including ${PATCH_TAG}"
         return
     fi
     require_source_health "$name"

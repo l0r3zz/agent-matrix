@@ -8,8 +8,8 @@
 #
 # Environment (optional):
 #   GHCR_IMAGE  -- image name without tag (default: ghcr.io/l0r3zz/matrix-mcp-server-r2)
-#   MMS_R2_TAG  -- image tag (default: 0.4.0.3). 0.4.0.3 is the 0.4.0
-#                  client on release/v0.95. /health and --version report 0.4.0. It answers
+#   MMS_R2_TAG  -- image tag (default: 0.4.1). 0.4.1 is the Matrix
+#                  client on release/v0.96. /health and --version report 0.4.1. It answers
 #                  Matrix triggers when BOT_ENABLED=true. See
 #                  docs/upgrade-to-v0.94.md in this repo.
 #
@@ -33,7 +33,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 GHCR_IMAGE="${GHCR_IMAGE:-ghcr.io/l0r3zz/matrix-mcp-server-r2}"
-MMS_R2_TAG="${MMS_R2_TAG:-0.4.0.3}"
+MMS_R2_TAG="${MMS_R2_TAG:-0.4.1}"
 FULL_IMAGE="${GHCR_IMAGE}:${MMS_R2_TAG}"
 BINARY_NAME="matrix-mcp-server-r2"
 EXTRACT_NAME="mcp-extract-$$"
