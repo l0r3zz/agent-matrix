@@ -1,0 +1,220 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matrix-synapse
+  namespace: matrix
+  labels:
+    app.kubernetes.io/instance: matrix-synapse
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: matrix
+    app.kubernetes.io/version: 1.147.1
+    helm.sh/chart: matrix-2.9.14
+  annotations:
+    meta.helm.sh/release-name: matrix-synapse
+    meta.helm.sh/release-namespace: matrix
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: matrix-synapse
+      app.kubernetes.io/name: matrix
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: matrix-synapse
+        app.kubernetes.io/name: matrix
+    spec:
+      containers:
+      - args:
+        - apk add --no-cache openvpn && mkdir -p /dev/net && [ -c /dev/net/tun ] ||
+          mknod /dev/net/tun c 10 200 && exec openvpn --config /vpn/client.ovpn
+        command:
+        - sh
+        - -c
+        image: alpine:3.19
+        imagePullPolicy: IfNotPresent
+        name: openvpn
+        resources:
+          limits:
+            cpu: 100m
+            memory: 64Mi
+          requests:
+            cpu: 10m
+            memory: 32Mi
+        securityContext:
+          capabilities:
+            add:
+            - NET_ADMIN
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /vpn
+          name: vpn-config
+          readOnly: true
+      - command:
+        - sh
+        - -c
+        - 'printf ''%s'' "$1" | python - || exit 1
+
+
+          # Run synapse
+
+          exec python -m synapse.app.homeserver --config-path /tmp/synapse.yaml
+
+          '
+        - --
+        - "import os\nimport yaml\n\n# Load configuration from configmap\nwith open(\"\
+          /etc/synapse/config/homeserver.yaml\") as fp:\n    config = yaml.safe_load(fp)\n\
+          \n# Set default config\nwith open(\"/etc/synapse/config/homeserver-defaults.yaml\"\
+          ) as fp:\n    defaults = yaml.safe_load(fp)\nfor k, v in defaults.items():\n\
+          \    if k not in config:\n        config[k] = defaults[k]\n# Set postgresql\
+          \ config\nassert config[\"database\"][\"name\"] == \"psycopg2\"\nconfig[\"\
+          database\"][\"args\"][\"user\"] = os.environ[\"PG_USER\"]\nwith open(\"\
+          /etc/synapse/postgresql-password\") as fp:\n    config[\"database\"][\"\
+          args\"][\"password\"] = fp.read().strip()\nconfig[\"database\"][\"args\"\
+          ][\"dbname\"] = os.environ[\"PG_DB\"]\nconfig[\"database\"][\"args\"][\"\
+          host\"] = os.environ[\"PG_HOST\"]\n\ndef setConfig(config, key, data):\n\
+          \    components = key.split('.')\n    for component in components[:-1]:\n\
+          \        if isinstance(config, list):\n            component = int(component,\
+          \ 10)\n        config = config[component]\n    config[components[-1]] =\
+          \ data\n\n# Write final config\nos.umask(0o077)\nwith open(\"/tmp/synapse.yaml\"\
+          , \"w\") as fp:\n    yaml.dump(config, fp)\n"
+        env:
+        - name: PG_USER
+          value: matrix
+        - name: PG_DB
+          value: matrix
+        - name: PG_HOST
+          value: matrix-synapse-postgresql
+        image: ghcr.io/element-hq/synapse:v1.164.2
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 4
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 300
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: matrix
+        ports:
+        - containerPort: 8008
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 4
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 991
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/synapse/certs
+          name: internal-ca
+          readOnly: true
+        - mountPath: /data
+          name: data
+        - mountPath: /etc/synapse/config
+          name: config
+        - mountPath: /etc/synapse/secret
+          name: secret
+        - mountPath: /etc/synapse/postgresql-password
+          name: postgresql-password
+          readOnly: true
+          subPath: password
+      dnsPolicy: ClusterFirst
+      hostAliases:
+      - hostnames:
+        - agent0-1-mhs.cybertribe.com
+        ip: 172.23.89.1
+      - hostnames:
+        - agent0-2-mhs.cybertribe.com
+        ip: 172.23.89.2
+      - hostnames:
+        - agent0-3-mhs.cybertribe.com
+        ip: 172.23.89.3
+      - hostnames:
+        - agent0-4-mhs.cybertribe.com
+        ip: 172.23.89.4
+      - hostnames:
+        - agent0-5-mhs.cybertribe.com
+        ip: 172.23.89.5
+      - hostnames:
+        - agent0-6-mhs.cybertribe.com
+        ip: 172.23.89.6
+      - hostnames:
+        - agent0-7-mhs.cybertribe.com
+        ip: 172.23.89.7
+      - hostnames:
+        - agent0-8-mhs.cybertribe.com
+        ip: 172.23.89.8
+      - hostnames:
+        - agent0-9-mhs.cybertribe.com
+        ip: 172.23.89.9
+      - hostnames:
+        - agent0-10-mhs.cybertribe.com
+        ip: 172.23.89.10
+      - hostnames:
+        - agent0-11-mhs.cybertribe.com
+        ip: 172.23.89.11
+      - hostnames:
+        - agent0-12-mhs.cybertribe.com
+        ip: 172.23.89.12
+      - hostnames:
+        - agent0-13-mhs.cybertribe.com
+        ip: 172.23.89.13
+      - hostnames:
+        - agent0-14-mhs.cybertribe.com
+        ip: 172.23.89.14
+      - hostnames:
+        - agent0-15-mhs.cybertribe.com
+        ip: 172.23.89.15
+      - hostnames:
+        - lab-mhs.cybertribe.com
+        ip: 172.23.101.1
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        fsGroup: 2000
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: internal-ca
+        secret:
+          defaultMode: 420
+          secretName: home-lab-ca
+      - name: vpn-config
+        secret:
+          defaultMode: 420
+          secretName: openvpn-client-config
+      - name: data
+        persistentVolumeClaim:
+          claimName: matrix-synapse
+      - configMap:
+          defaultMode: 420
+          name: matrix-synapse
+        name: config
+      - name: secret
+        secret:
+          defaultMode: 420
+          secretName: matrix-synapse
+      - name: postgresql-password
+        secret:
+          defaultMode: 420
+          items:
+          - key: password
+            path: password
+          secretName: matrix-synapse-postgresql
