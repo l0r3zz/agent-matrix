@@ -54,7 +54,7 @@ fi
 INSTANCES=()
 for arg in "$@"; do
     if [ "$arg" = "all" ]; then
-        INSTANCES=(1 2 3 4 5)
+        INSTANCES=(1 2 3 4 5 6)
         break
     else
         INSTANCES+=("$arg")
@@ -112,7 +112,12 @@ for N in "${INSTANCES[@]}"; do
     docker exec "$CONTAINER" chmod +x "/a0/usr/workdir/switch-mcp-server.sh"
 
     docker exec "$CONTAINER" supervisorctl start run_mcp >/dev/null
-    log "$CONTAINER: ${FULL_IMAGE} installed. run_mcp started. run_bot was not started."
+    if [ -f "$SCRIPT_DIR/reload-a0-mcp.py" ]; then
+        docker cp "$SCRIPT_DIR/reload-a0-mcp.py" "${CONTAINER}:/a0/usr/workdir/reload-a0-mcp.py"
+        docker exec "$CONTAINER" chmod +x "/a0/usr/workdir/reload-a0-mcp.py"
+        docker exec "$CONTAINER" /opt/venv-a0/bin/python /a0/usr/workdir/reload-a0-mcp.py || log "WARNING: $CONTAINER MCPConfig hot-reload returned non-zero"
+    fi
+    log "$CONTAINER: ${FULL_IMAGE} installed. run_mcp started and MCPConfig hot-reloaded. run_bot was not started."
 done
 
 log "Done. Restarted run_mcp only."

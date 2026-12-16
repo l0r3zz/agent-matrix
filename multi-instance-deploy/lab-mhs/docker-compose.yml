@@ -23,6 +23,17 @@ services:
     networks:
       bridge-local:
 
+  cinny:
+    image: ghcr.io/cinnyapp/cinny:latest
+    container_name: lab-mhs-cinny
+    hostname: lab-mhs-cinny
+    restart: unless-stopped
+    volumes:
+      - ./mhs/cinny-config.json:/usr/share/nginx/html/config.json:ro
+      - ./mhs/cinny-config.json:/app/config.json:ro
+    networks:
+      bridge-local:
+
   caddy:
     image: caddy:2-alpine
     container_name: lab-mhs
@@ -39,6 +50,7 @@ services:
     mac_address: "02:42:AC:17:65:01"
     depends_on:
       - continuwuity
+      - cinny
 
 networks:
   macvlan-172-23:
