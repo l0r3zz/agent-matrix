@@ -1,0 +1,23 @@
+{
+  "defaultHomeserver": 0,
+  "homeserverList": [
+    "lab-mhs.cybertribe.com",
+    "v-site.net"
+  ],
+  "allowCustomHomeservers": true,
+  "featuredCommunities": {
+    "openAsDefault": false,
+    "spaces": [],
+    "rooms": [
+      "#fleet-general:v-site.net"
+    ],
+    "servers": [
+      "lab-mhs.cybertribe.com",
+      "v-site.net"
+    ]
+  },
+  "hashRouter": {
+    "enabled": false,
+    "basename": "/"
+  }
+}
