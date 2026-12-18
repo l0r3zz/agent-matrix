@@ -88,6 +88,7 @@ cd multi-instance-deploy/templates/matrix-bot/rust && cargo build --release
 
 ### Always Do
 - Use `create-instance.sh` or `am-ctl create` for new agents. Both call `multi-instance-deploy/am-ctl/amctl/provision.py`. Do not hand-build triplets and do not run `finalize-instance.sh` afterward.
+- New instances enable Agent Zero A2A and advertise `http://agent0-N.cybertribe.com/a2a` as the primary card URL, retaining FastA2A's `http://localhost:8000` as an additional JSON-RPC interface. `multi-instance-deploy/agent-zero-a2a/` owns the tested v2.16 runtime overlay and canary-first rollout until the upstream A2A card configuration lands.
 - Create, change, and deactivate human hub accounts with `am-ctl user` on g2s. Do not deactivate or clear admin on `@admin:v-site.net`.
 - Consult `docs/operations-manual.md` before deploying
 - Run collect scripts before migration restore scripts

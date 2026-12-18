@@ -1,3 +1,4 @@
 {
+    "a2a_server_enabled": true,
     "mcp_servers": "{\n    \"mcpServers\": {\n        \"matrix\": {\n            \"type\": \"streamable-http\",\n            \"url\": \"http://localhost:3000/mcp\",\n            \"headers\": {\n                \"matrix_user_id\": \"@agent0-__INSTANCE_NUM__:agent0-__INSTANCE_NUM__-mhs.cybertribe.com\",\n                \"matrix_access_token\": \"__MATRIX_ACCESS_TOKEN__\",\n                \"matrix_homeserver_url\": \"http://172.23.89.__INSTANCE_NUM__:8008\"\n            }\n        },\n        \"open-brain\": {\n            \"command\": \"npx\",\n            \"args\": [\n                \"-y\",\n                \"supergateway\",\n                \"--streamableHttp\",\n                \"http://__BRAIN_MCP_IP__:3100/mcp?key=__MCP_ACCESS_KEY__\"\n            ]\n        }\n    }\n}"
 }
