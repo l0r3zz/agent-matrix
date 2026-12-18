@@ -4,9 +4,9 @@
 
 | Node | Role          | Internal IP       | Status | K8s Version |
 |------|---------------|-------------------|--------|-------------|
-| k8-0 | control-plane | 144.126.131.105   | Ready  | v1.35.1     |
-| k8-1 | worker        | 207.244.225.169   | Ready  | v1.35.1     |
-| k8-2 | worker        | 207.244.237.219   | Ready  | v1.35.1     |
+| k8-0 | control-plane | 203.0.113.10   | Ready  | v1.35.1     |
+| k8-1 | worker        | 203.0.113.11   | Ready  | v1.35.1     |
+| k8-2 | worker        | 203.0.113.12   | Ready  | v1.35.1     |
 
 - **CNI:** Cilium (agent 1/1 Ready on all 3 nodes)
 - **kube-proxy:** Running on all 3 nodes (still installed alongside Cilium)
@@ -75,7 +75,7 @@ Corefile looks standard — no misconfigurations apparent.
 |--------------|-------------------------------|
 | Status       | **Running** (Ready 1/1)       |
 | Pod IP       | 10.200.0.175                  |
-| Host IP      | 144.126.131.105 (k8-0)       |
+| Host IP      | 203.0.113.10 (k8-0)       |
 | Restarts     | 0                             |
 | Image        | coredns/coredns:v1.13.1       |
 | Started      | 2026-02-14T03:50:27Z          |
@@ -86,7 +86,7 @@ Corefile looks standard — no misconfigurations apparent.
 |--------------|-------------------------------|
 | Status       | **Running** (Ready 1/1)       |
 | Pod IP       | 10.200.0.201                  |
-| Host IP      | 144.126.131.105 (k8-0)       |
+| Host IP      | 203.0.113.10 (k8-0)       |
 | Restarts     | 0                             |
 | Image        | coredns/coredns:v1.13.1       |
 | Started      | 2026-02-14T03:50:27Z          |

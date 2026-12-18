@@ -1,0 +1,59 @@
+services:
+  continuwuity:
+    image: ghcr.io/continuwuity/continuwuity:latest
+    container_name: lab-mhs-continuwuity
+    hostname: lab-mhs-continuwuity
+    restart: unless-stopped
+    environment:
+      CONTINUWUITY_SERVER_NAME: "lab-mhs.cybertribe.com"
+      CONTINUWUITY_DATABASE_PATH: "/var/lib/continuwuity"
+      CONTINUWUITY_PORT: "6167"
+      CONTINUWUITY_ADDRESS: "0.0.0.0"
+      CONTINUWUITY_ALLOW_REGISTRATION: "false"
+      CONTINUWUITY_ALLOW_FEDERATION: "true"
+      CONTINUWUITY_MAX_REQUEST_SIZE: "20000000"
+      CONTINUWUITY_TRUSTED_SERVERS: '["v-site.net"]'
+      CONTINUWUITY_LOG: "info"
+      CONTINUWUITY_QUERY_TRUSTED_KEY_SERVERS_FIRST: "false"
+      CONTINUWUITY_IP_RANGE_DENYLIST: '["127.0.0.0/8","10.0.0.0/8","192.168.0.0/16","169.254.0.0/16","::1/128","fe80::/10"]'
+      TZ: America/Los_Angeles
+    volumes:
+      - ./mhs/continuwuity-data:/var/lib/continuwuity
+      - ./mhs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    networks:
+      bridge-local:
+
+  cinny:
+    image: ghcr.io/cinnyapp/cinny:latest
+    container_name: lab-mhs-cinny
+    hostname: lab-mhs-cinny
+    restart: unless-stopped
+    volumes:
+      - ./mhs/cinny-config.json:/usr/share/nginx/html/config.json:ro
+      - ./mhs/cinny-config.json:/app/config.json:ro
+    networks:
+      bridge-local:
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: lab-mhs
+    hostname: lab-mhs
+    restart: unless-stopped
+    volumes:
+      - ./mhs/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./mhs/server.crt:/etc/caddy/server.crt:ro
+      - ./mhs/server.key:/etc/caddy/server.key:ro
+    networks:
+      macvlan-172-23:
+        ipv4_address: 172.23.101.1
+      bridge-local:
+    mac_address: "02:42:AC:17:65:01"
+    depends_on:
+      - continuwuity
+      - cinny
+
+networks:
+  macvlan-172-23:
+    external: true
+  bridge-local:
+    driver: bridge

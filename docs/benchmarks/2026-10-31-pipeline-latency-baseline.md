@@ -12,7 +12,7 @@ Agent-Matrix message pipeline.
 
 | Component | Identity / Version |
 | --- | --- |
-| Federation gateway | Synapse on K8s (`v-site-cluster`, Contabo), pod `matrix-synapse-8699bf6b8f-5zv6h`, container `matrix` |
+| Federation gateway | Synapse on K8s (`v-site-cluster`, Cloud VPS), pod `matrix-synapse-8699bf6b8f-5zv6h`, container `matrix` |
 | Agent homeserver | conduwuite `0.5.8+b9989f1` (`agent0-1-mhs.cybertribe.com`) |
 | Agent bot | `matrix-bot-rust` instrumented build, md5 `29bab066a5945aa6e590c99d19def325` (trace.jsonl v1) |
 | Agent | agent0-1 "Gandalf" (`@agent0-1:agent0-1-mhs.cybertribe.com`) |
@@ -231,7 +231,7 @@ Derived figures:
 4. **Streaming or interim replies** to mask LLM latency in UX (typing
    notifications already in place).
 5. **NTP discipline audit** on all hosts before trusting sub-100 ms
-   cross-host legs (`chronyc tracking` on g2s + Contabo node).
+   cross-host legs (`chronyc tracking` on g2s + Cloud VPS node).
 6. **Instrument the final hop** (gateway→Element sync delivery) to complete
    the true end-to-end figure.
 

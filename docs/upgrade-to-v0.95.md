@@ -2,11 +2,12 @@
 
 **Date**: 2026-12-13
 **Branch**: `release/v0.95` (from `origin/main` at `4cc3fbe`, the v0.94 release commit)
-**Gateway image**: `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0.3`
+**Gateway image**: `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.1`
+**Gateway binary sha256**: `0fe87725384da269dcab49793162bc94e7d440b043dd94ff53c9d2e9389af49a`
 **Gateway binary sha256**: `fc315689ce2c6d705cd133459deda5256802b716ee48285536f7c4910aea3697`
-**`/health` and `--version`**: still report `0.4.0`. `0.4.0.3` is a four-part patch on the 0.4.0 release. `Cargo.toml` stays `0.4.0`. The `:0.4.0` and `:latest` image tags do not move.
+**`/health` and `--version`**: report `0.4.1`. `0.4.1` is a three-part release, not a four-part patch: `Cargo.toml` moves to `0.4.1` and `:latest` moves to this build. The `:0.4.0` tag does not move.
 
-v0.95 keeps the v0.94 Matrix client model. That client is still `run_mcp` (`matrix-mcp-server-r2`) with `BOT_ENABLED=true`. `run_bot` stays installed and stays stopped. The gateway binary moves to the `0.4.0.3` patch image, which carries two fixes from the sibling repo:
+v0.95 keeps the v0.94 Matrix client model. That client is still `run_mcp` (`matrix-mcp-server-r2`) with `BOT_ENABLED=true`. `run_bot` stays installed and stays stopped. The gateway binary moves to the `0.4.1` image, which carries three changes from the sibling repo:
 
 - **Claim the event after the reply** (matrix-mcp-server-r2 PR #3). A timed-out or unsent Agent Zero turn is no longer stored in `processed_event_ids.json`, so it is not a permanent duplicate. The Agent Zero HTTP client timeout rises from 300s to 900s; the observed dropped turn was 403s.
 - **Answer one encrypted message once** (matrix-mcp-server-r2 PR #4). An encrypted room can deliver the same text as `m.room.encrypted` and as the decrypted `m.room.message`, with different event ids. The dispatcher now claims one logical message under every id it can appear as, and the plaintext handler is skipped in encrypted rooms.
@@ -17,16 +18,16 @@ This document is the plan. There is no new upgrade script in v0.95; the deploy s
 
 ## What the install path uses
 
-Both copies of `deploy-mms-r2-to-agent.sh` default to image tag `0.4.0.3`:
+Both copies of `deploy-mms-r2-to-agent.sh` default to image tag `0.4.1`:
 
 - `multi-instance-deploy/templates/scripts/deploy-mms-r2-to-agent.sh`
 - `multi-instance-deploy/scripts/deploy-mms-r2-to-agent.sh`
 
 The script pulls that image, extracts the binary, stops `run_mcp`, copies the binary, and starts `run_mcp` only. It does not start `run_bot` and it does not restart the agent container. It does not back up the old binary; back it up first for rollback.
 
-New agents provision with the same tag. `am-ctl create` and `create-instance.sh` pass `DEFAULT_TAG` from `amctl/provision.py`, which is `0.4.0.3`. The `--mms-tag` option overrides it.
+New agents provision with the same tag. `am-ctl create` and `create-instance.sh` pass `DEFAULT_TAG` from `amctl/provision.py`, which is `0.4.1`. The `--mms-tag` option overrides it.
 
-`scripts/upgrade-v0.93-to-v0.94.sh` still installs `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0`. It leaves an agent alone when the installed binary matches the published 0.4.0 sha256, the 0.4.0.1 sha256, the 0.4.0.2 sha256, or the 0.4.0.3 sha256. Any other binary that reports version 0.4.0 is replaced with the 0.4.0 image.
+`scripts/upgrade-v0.93-to-v0.94.sh` still installs `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0`. It leaves an agent alone when the installed binary matches the published 0.4.0 sha256, a 0.4.0.x sha256, or the 0.4.1 sha256. Any other binary that reports version 0.4.0 is replaced with the 0.4.0 image.
 
 The logging enforcer reaches an existing agent through provision, reconcile, or a manual copy of the two files:
 
@@ -58,7 +59,7 @@ multi-instance-deploy/scripts/deploy-mms-r2-to-agent.sh 5
 
 For each instance the script:
 
-1. Pulls `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.0.3` and extracts the binary.
+1. Pulls `ghcr.io/l0r3zz/matrix-mcp-server-r2:0.4.1` and extracts the binary.
 2. Requires `run_mcp` to stop cleanly. It does not start `run_bot`.
 3. Copies the binary and starts `run_mcp` only.
 
@@ -88,7 +89,7 @@ The enforcer prints `unchanged` and does nothing when the block already points a
 
 ## Rollback
 
-Stop `run_mcp`, copy the `.bak-v095` binary back, and start `run_mcp`. The device id must still match. `/health` reports `0.4.0` either way, so verify the sha256 of the running binary to confirm which build is live:
+Stop `run_mcp`, copy the `.bak-v095` binary back, and start `run_mcp`. The device id must still match. `/health` reports `0.4.1` on 0.4.1 and `0.4.0` on 0.4.0.x, so verify the sha256 of the running binary to confirm which build is live:
 
 ```bash
 docker exec agent0-5 sha256sum /a0/usr/workdir/matrix-mcp-server/matrix-mcp-server-r2
@@ -96,7 +97,7 @@ docker exec agent0-5 sha256sum /a0/usr/workdir/matrix-mcp-server/matrix-mcp-serv
 
 ## Out of scope
 
-- Creating a new agent. `am-ctl create` installs `0.4.0.3` directly.
+- Creating a new agent. `am-ctl create` installs `0.4.1` directly.
 - Bot-managed room context capping. The gateway still reuses a room's `context_id` without limit. That is open work for a `0.4.1` behavior release.
 - Resetting an oversized DM context. That is an operator decision per room.
 - Upgrading Synapse, Continuwuity, Caddy, or Agent Zero.

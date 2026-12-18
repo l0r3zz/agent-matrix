@@ -17,7 +17,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 124
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -37,10 +37,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 07:21:58 2026 from 73.222.150.26
+Last login: Thu Feb 12 07:21:58 2026 from 192.0.2.26
 ?2004hroot@k8-0:[2026-02-12 07:36:03]-#Bm#control plane node
 ?2004hroot@k8-0:[2026-02-12 07:36:13]-#Bm# open ports
 ?2004hroot@k8-0:[2026-02-12 07:36:27]-#Bm7msudo ufw allow 6443/tcp27m
@@ -104,7 +104,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 123
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
 
@@ -124,10 +124,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 07:23:31 2026 from 73.222.150.26
+Last login: Thu Feb 12 07:23:31 2026 from 192.0.2.26
 Command 'kubectl' not found, but can be installed with:
 snap install kubectl
 ?2004hroot@k8-1:[2026-02-12 07:37:38]-#Bm# worker node
@@ -175,7 +175,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 125
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
 
@@ -195,10 +195,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 07:28:38 2026 from 73.222.150.26
+Last login: Thu Feb 12 07:28:38 2026 from 192.0.2.26
 Command 'kubectl' not found, but can be installed with:
 snap install kubectl
 ?2004hroot@k8-2:[2026-02-12 07:38:52]-#Bm# worker node
@@ -269,7 +269,7 @@ l0r3zz@tarnover:[2026-02-12-00:36:24]-$Bmssh-keygenh-fe"/home/l0r3zz/.ssh/known_
 /home/l0r3zz/.ssh/known_hosts updated.
 Original contents retained as /home/l0r3zz/.ssh/known_hosts.old
 ?2004hl0r3zz@tarnover:[2026-02-12 00:36:47]-$Bmssh-copy-id root@k8-0.v-site.net
-The0authenticity of host 'k8-0.v-site.net (144.126.131.105)' can't be established.
+The0authenticity of host 'k8-0.v-site.net (203.0.113.10)' can't be established.
 ED25519 key fingerprint is SHA256:l23oXm758VoHi4No0CZ6rvxOzd3yz5k29IDaQem3N+o.
 This key is not known by any other names
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
@@ -298,7 +298,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 1
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -319,10 +319,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:30:55 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:30:55 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# exit
 logout
 Connection to k8-0.v-site.net closed.
@@ -348,7 +348,7 @@ l0r3zz@tarnover:[2026-02-12-00:38:49]-$Bmssh-keygenh-fe"/home/l0r3zz/.ssh/known_
 Original contents retained as /home/l0r3zz/.ssh/known_hosts.old
 l0r3zz@tarnover:[2026-02-12-00:39:07]-$BmCCC32Psroot@k8-1.v-site.netl0r3zz/.ssh/known_hosts" -R "k8-1.v-site.net"A
 KACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
-The0authenticity of host 'k8-1.v-site.net (207.244.225.169)' can't be established.
+The0authenticity of host 'k8-1.v-site.net (203.0.113.11)' can't be established.
 ED25519 key fingerprint is SHA256:gdNwtTbTOius/hACcHN1sAugLB79u/63lWikjlY0NLE.
 This key is not known by any other names
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
@@ -368,7 +368,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 123
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
 Expanded Security Maintenance for Applications is not enabled.
@@ -396,8 +396,8 @@ applicable law.
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
 ?2004h0;root@vmi1146819: ~root@vmi1146819:~# exit
 logout
@@ -428,7 +428,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 128
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
 
@@ -449,10 +449,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:39:39 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:39:39 2026 from 192.0.2.26
 ?2004h0;root@vmi1146819: ~root@vmi1146819:~# exit
 logout
 Connection to k8-1.v-site.net closed.
@@ -481,7 +481,7 @@ l0r3zz@tarnover:[2026-02-12-00:41:06]-$Bmssh-keygenh-fe"/home/l0r3zz/.ssh/known_
 Original contents retained as /home/l0r3zz/.ssh/known_hosts.old
 l0r3zz@tarnover:[2026-02-12-00:41:23]-$BmCCCC24Pcopy-ideroot@k8-2.v-site.netssh/known_hosts" -R "k8-2.v-site.net"A
 KACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
-The0authenticity of host 'k8-2.v-site.net (207.244.237.219)' can't be established.
+The0authenticity of host 'k8-2.v-site.net (203.0.113.12)' can't be established.
 ED25519 key fingerprint is SHA256:QiYYwilvBNTJ9ZRkRIrK6h00NzoFNnxl71cdI9Jt6HA.
 This key is not known by any other names
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
@@ -511,7 +511,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 125
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
 
@@ -532,8 +532,8 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
 ?2004h0;root@vmi1159519: ~root@vmi1159519:~# exit
 logout
@@ -553,7 +553,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 1
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -574,10 +574,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:38:24 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:38:24 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# exit
 logout
 Connection to k8-0.v-site.net closed.
@@ -596,7 +596,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
 
@@ -617,10 +617,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:40:46 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:40:46 2026 from 192.0.2.26
 ?2004h0;root@vmi1146819: ~root@vmi1146819:~# hodtnamectlKostnamectl k8-1
 0;1;31mUnknown command verb 'k8-1', did you mean 'help'?0m
 ?2004h0;root@vmi1146819: ~root@vmi1146819:~# hostnamectlCset-hostnamekk8-1
@@ -632,7 +632,7 @@ k8-14l
 # b.) change or remove the value of 'manage_etc_hosts' in
 #     /etc/cloud/cloud.cfg or cloud-config from user-data
 #m
-127.0.1.1 vmi1146819.contaboserver.net vmi1146819
+127.0.1.1 vmi1146819.cloud-vpsserver.net vmi1146819
 127.0.0.1 localhost
 
 34m# The following lines are desirable for IPv6 capable hostsm
@@ -647,7 +647,7 @@ ff02::2 ip6-allrouters
 # b.) change or remove the value of 'manage_etc_hosts' in
 #     /etc/cloud/cloud.cfg or cloud-config from user-data
 #m
-127.0.1.1 vmi1146819.contaboserver.net vmi1146819
+127.0.1.1 vmi1146819.cloud-vpsserver.net vmi1146819
 127.0.0.1 localhost
 
 96m# The following lines are desirable for IPv6 capable hostsm
@@ -655,7 +655,7 @@ ff02::2 ip6-allrouters
 ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
 
-23;2t23;1t>4;m"/etc/hosts"?15L,2546B;written;1H50;68H	2;1H50;78H22;1H?25h?25l50;68H~@k2;1H50;68H17;3;1H50;78H33;1H?25h?25l50;68H~@k3;1H50;68H	  4;1H50;78H44;1H?25h?25l50;68H~@k4;1H50;68H   5;1H50;78H55;1H?25h?25l50;68H~@k5;1H50;68H   6;1H50;78H66;1H?25h?25l50;68H~@k6;1H50;68H	 7;1H50;78H77;1H?25h?25l50;68H~@k7;1H50;68H   8;1H50;78H88;1H?25h?25l50;68H~@k8;1H50;68H   8;2H50;80H28;2H?25h?25l50;68H~@k8;2H50;68H	8;3H50;80H38;3H?25h?25l50;68H~@k8;3H50;68H   8;4H50;80H48;4H?25h?25l50;68H~@k8;4H50;68H~  8;5H50;80H58;5H?25h?25l50;68H~@k8;5H50;68H   8;6H50;80H68;6H?25h?25l50;68H~@k8;6H50;68H   8;7H50;80H78;7H?25h?25l50;68H~@k8;7H50;68H	 8;8H50;80H88;8H?25h?25l50;68H~@k8;8H50;68H   8;9H50;80H98;9H?25h?25l50;68H~@k8;9H50;68H   8;10H50;80H108;10H?25h?25l50;68H~@k8;10H50;68H   8;11H50;81H18;11H?25h?25l50;68Hc8;11H?25h?25l50;69Hw8;11H50;68H  8;11H50;1H1m-- INSERT --m50;14HK50;78H8,1110CAll8;11H.contaboserver.net vmi11468198;40HK8;11H?25h?25lk.contaboserver.net vmi114681950;81H28;12H?25h?25l8.contaboserver.net vmi114681950;81H38;13H?25h?25l-.contaboserver.net vmi114681950;81H48;14H?25h?25l1.contaboserver.net vmi114681950;81H58;15H?25h50;1HK8;14H?25l50;68H^[8;14H50;68H  8;15H50;78H8,1410CAll8;14H?25h?25l50;68H~@k8;14H50;68H   8;15H50;81H58;15H?25h?25l50;68H~@k8;15H50;68H   8;16H50;81H68;16H?25h?25l50;68H~@k8;16H50;68H   8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H   8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H   8;19H50;81H98;19H?25h?25l50;68H~@k8;19H50;68H   8;20H50;80H208;20H?25h?25l50;68H~@k8;20H50;68H   8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H   8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H   8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H   8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H   8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H   8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H   8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H   8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H   8;29H50;81H98;29H?25h?25l50;68H~@k8;29H50;68H   8;30H50;80H308;30H?25h?25l50;68H~@k8;30H50;68HH~ 8;31H50;81H18;31H?25h?25l50;68H~@k8;31H50;68H   8;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H37;8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68H   8;34H50;81H48;34H?25h?25l50;68H.8;34H50;68H 8;34H50;1H1m-- INSERT --m50;78HK50;78H8,3410CAll50;1HK8;34Hk8-8;38HK50;78H8,3710CAll8;37H?25h?25l50;68H~@k8;37H50;68H	 8;36H50;81H68;36H?25h?25l50;68H~@k8;36H50;68H	 8;35H50;81H58;35H?25h?25l50;68H~@k8;35H50;68H	 8;34H50;81H48;34H?25h?25l50;68H~@k8;34H50;68H	 8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68HH~ 8;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H	 8;31H50;81H18;31H?25h?25l50;68H~@k8;31H50;68H42;8;30H50;81H08;30H?25h?25l50;68H~@k8;30H50;68H	 8;29H50;80H298;29H?25h?25l50;68H~@k8;29H50;68H	  8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H	  8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H	  8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H	  8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H	  8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H	  8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H	  8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H	  8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H	  8;20H50;81H08;20H?25h?25l50;68H~@k8;20H50;68H	  8;19H50;80H198;19H?25h?25l50;68H~@k8;19H50;68H   8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H   8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H   8;16H50;81H68;16H?25h?25l50;68Hc8;16H?25h?25l50;69Hw8;16H50;68H  8;16H50;1H1m-- INSERT --m50;78HK50;78H8,1610CAll8;16H.net k8-18;25HK8;16H?25h?25lv.net k8-150;81H78;17H?25h?25l-.net k8-150;81H88;18H?25h?25ls.net k8-150;81H98;19H?25h?25li.net k8-150;80H208;20H?25h?25lt.net k8-150;81H18;21H?25h?25le.net k8-150;81H28;22H?25h50;1HK8;21H?25l50;68H^[8;21H50;68H  8;22H50;78H8,2110CAll8;21H?25h?25l50;68H^[8;21H50;68H	 8;21H50;68H^[8;21H50;68H  8;21H?25h?25l50;68H:8;21H50;68HK50;1H:?25hwq
+23;2t23;1t>4;m"/etc/hosts"?15L,2546B;written;1H50;68H	2;1H50;78H22;1H?25h?25l50;68H~@k2;1H50;68H17;3;1H50;78H33;1H?25h?25l50;68H~@k3;1H50;68H	  4;1H50;78H44;1H?25h?25l50;68H~@k4;1H50;68H   5;1H50;78H55;1H?25h?25l50;68H~@k5;1H50;68H   6;1H50;78H66;1H?25h?25l50;68H~@k6;1H50;68H	 7;1H50;78H77;1H?25h?25l50;68H~@k7;1H50;68H   8;1H50;78H88;1H?25h?25l50;68H~@k8;1H50;68H   8;2H50;80H28;2H?25h?25l50;68H~@k8;2H50;68H	8;3H50;80H38;3H?25h?25l50;68H~@k8;3H50;68H   8;4H50;80H48;4H?25h?25l50;68H~@k8;4H50;68H~  8;5H50;80H58;5H?25h?25l50;68H~@k8;5H50;68H   8;6H50;80H68;6H?25h?25l50;68H~@k8;6H50;68H   8;7H50;80H78;7H?25h?25l50;68H~@k8;7H50;68H	 8;8H50;80H88;8H?25h?25l50;68H~@k8;8H50;68H   8;9H50;80H98;9H?25h?25l50;68H~@k8;9H50;68H   8;10H50;80H108;10H?25h?25l50;68H~@k8;10H50;68H   8;11H50;81H18;11H?25h?25l50;68Hc8;11H?25h?25l50;69Hw8;11H50;68H  8;11H50;1H1m-- INSERT --m50;14HK50;78H8,1110CAll8;11H.cloud-vpsserver.net vmi11468198;40HK8;11H?25h?25lk.cloud-vpsserver.net vmi114681950;81H28;12H?25h?25l8.cloud-vpsserver.net vmi114681950;81H38;13H?25h?25l-.cloud-vpsserver.net vmi114681950;81H48;14H?25h?25l1.cloud-vpsserver.net vmi114681950;81H58;15H?25h50;1HK8;14H?25l50;68H^[8;14H50;68H  8;15H50;78H8,1410CAll8;14H?25h?25l50;68H~@k8;14H50;68H   8;15H50;81H58;15H?25h?25l50;68H~@k8;15H50;68H   8;16H50;81H68;16H?25h?25l50;68H~@k8;16H50;68H   8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H   8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H   8;19H50;81H98;19H?25h?25l50;68H~@k8;19H50;68H   8;20H50;80H208;20H?25h?25l50;68H~@k8;20H50;68H   8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H   8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H   8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H   8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H   8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H   8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H   8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H   8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H   8;29H50;81H98;29H?25h?25l50;68H~@k8;29H50;68H   8;30H50;80H308;30H?25h?25l50;68H~@k8;30H50;68HH~ 8;31H50;81H18;31H?25h?25l50;68H~@k8;31H50;68H   8;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H37;8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68H   8;34H50;81H48;34H?25h?25l50;68H.8;34H50;68H 8;34H50;1H1m-- INSERT --m50;78HK50;78H8,3410CAll50;1HK8;34Hk8-8;38HK50;78H8,3710CAll8;37H?25h?25l50;68H~@k8;37H50;68H	 8;36H50;81H68;36H?25h?25l50;68H~@k8;36H50;68H	 8;35H50;81H58;35H?25h?25l50;68H~@k8;35H50;68H	 8;34H50;81H48;34H?25h?25l50;68H~@k8;34H50;68H	 8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68HH~ 8;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H	 8;31H50;81H18;31H?25h?25l50;68H~@k8;31H50;68H42;8;30H50;81H08;30H?25h?25l50;68H~@k8;30H50;68H	 8;29H50;80H298;29H?25h?25l50;68H~@k8;29H50;68H	  8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H	  8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H	  8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H	  8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H	  8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H	  8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H	  8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H	  8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H	  8;20H50;81H08;20H?25h?25l50;68H~@k8;20H50;68H	  8;19H50;80H198;19H?25h?25l50;68H~@k8;19H50;68H   8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H   8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H   8;16H50;81H68;16H?25h?25l50;68Hc8;16H?25h?25l50;69Hw8;16H50;68H  8;16H50;1H1m-- INSERT --m50;78HK50;78H8,1610CAll8;16H.net k8-18;25HK8;16H?25h?25lv.net k8-150;81H78;17H?25h?25l-.net k8-150;81H88;18H?25h?25ls.net k8-150;81H98;19H?25h?25li.net k8-150;80H208;20H?25h?25lt.net k8-150;81H18;21H?25h?25le.net k8-150;81H28;22H?25h50;1HK8;21H?25l50;68H^[8;21H50;68H  8;22H50;78H8,2110CAll8;21H?25h?25l50;68H^[8;21H50;68H	 8;21H50;68H^[8;21H50;68H  8;21H?25h?25l50;68H:8;21H50;68HK50;1H:?25hwq
 ?1004l?2004l?1l?1049l23;0;0t?25h>4;m?2004h0;root@vmi1146819: ~root@vmi1146819:~# hostname
 k8-14l
 ?2004h0;root@vmi1146819: ~root@vmi1146819:~# 7msudo ufw allow 10250/tcp27m
@@ -741,7 +741,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 1
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -762,10 +762,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:42:28 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:42:28 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# ufw status numbered
 Status: active
 
@@ -806,7 +806,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 133
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
 
@@ -826,10 +826,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:42:45 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:42:45 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# ufw sKtatus numbered
 Status: active
 
@@ -860,7 +860,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
 
@@ -881,17 +881,17 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:42:09 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:42:09 2026 from 192.0.2.26
 ?2004h0;root@vmi1159519: ~root@vmi1159519:~# vi /etc/hosts
 ?1049h22;0;0t>4;2m?1h?2004h?1004h1;50r?12h?12l22;2t22;1t27m23m29mmH2J?25l50;1H"/etc/hosts" 15L, 565B2;1H▽6n2;1H	 3;1Hzz0%m6n3;1H	   1;1H>c10;?11;?1;1H34m# Your system has configured 'manage_etc_hosts' as True.
 # As a result, if you wish for changes to this file to persistm2;63HK3;1H34m# then you will need to eitherm3;31HK4;1H34m# a.) make changes to the master file in /etc/cloud/templates/hosts.debian.tmpl
 # b.) change or remove the value of 'manage_etc_hosts' in
 #     /etc/cloud/cloud.cfg or cloud-config from user-data
 #m
-127.0.1.1 vmi1159519.contaboserver.net vmi1159519
+127.0.1.1 vmi1159519.cloud-vpsserver.net vmi1159519
 127.0.0.1 localhost
 
 34m# The following lines are desirable for IPv6 capable hostsm
@@ -906,7 +906,7 @@ ff02::2 ip6-allrouters
 # b.) change or remove the value of 'manage_etc_hosts' in
 #     /etc/cloud/cloud.cfg or cloud-config from user-data
 #m
-127.0.1.1 vmi1159519.contaboserver.net vmi1159519
+127.0.1.1 vmi1159519.cloud-vpsserver.net vmi1159519
 127.0.0.1 localhost
 
 96m# The following lines are desirable for IPv6 capable hostsm
@@ -914,7 +914,7 @@ ff02::2 ip6-allrouters
 ff02::1 ip6-allnodes
 ff02::2 ip6-allrouters
 
-23;2t23;1t>4;m"/etc/hosts"?15L,2546B;written;1H50;68H	2;1H50;78H22;1H?25h?25l50;68H~@k2;1H50;68H17;3;1H50;78H33;1H?25h?25l50;68H~@k3;1H50;68H	  4;1H50;78H44;1H?25h?25l50;68H~@k4;1H50;68H   5;1H50;78H55;1H?25h?25l50;68H~@k5;1H50;68H   6;1H50;78H66;1H?25h?25l50;68H~@k6;1H50;68H	 7;1H50;78H77;1H?25h?25l50;68H~@k7;1H50;68H   8;1H50;78H88;1H?25h?25l50;68H~@k8;1H50;68H   8;2H50;80H28;2H?25h?25l50;68H~@k8;2H50;68H	8;3H50;80H38;3H?25h?25l50;68H~@k8;3H50;68H   8;4H50;80H48;4H?25h?25l50;68H~@k8;4H50;68H~  8;5H50;80H58;5H?25h?25l50;68H~@k8;5H50;68H   8;6H50;80H68;6H?25h?25l50;68H~@k8;6H50;68H   8;7H50;80H78;7H?25h?25l50;68H~@k8;7H50;68H	 8;8H50;80H88;8H?25h?25l50;68H~@k8;8H50;68H   8;9H50;80H98;9H?25h?25l50;68H~@k8;9H50;68H   8;10H50;80H108;10H?25h?25l50;68H~@k8;10H50;68H   8;11H50;81H18;11H?25h?25l50;68H~@k8;11H50;68H   8;12H50;81H28;12H?25h?25l50;68H~@k8;12H50;68H   8;11H50;81H18;11H?25h?25l50;68Hc8;11H?25h?25l50;69Hw8;11H50;68H  8;11H50;1H1m-- INSERT --m50;14HK50;78H8,1110CAll8;11H.contaboserver.net vmi11595198;40HK8;11H?25h?25lk.contaboserver.net vmi115951950;81H28;12H?25h?25l8.contaboserver.net vmi115951950;81H38;13H?25h?25l-.contaboserver.net vmi115951950;81H48;14H?25h?25l2.contaboserver.net vmi115951950;81H58;15H?25h50;1HK8;14H?25l50;68H^[8;14H50;68H  8;15H50;78H8,1410CAll8;14H?25h?25l50;68H~@k8;14H50;68H   8;15H50;81H58;15H?25h?25l50;68H~@k8;15H50;68H   8;16H50;81H68;16H?25h?25l50;68H~@k8;16H50;68H   8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H   8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H   8;19H50;81H98;19H?25h?25l50;68H~@k8;19H50;68H   8;20H50;80H208;20H?25h?25l50;68H~@k8;20H50;68H   8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H   8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H   8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H   8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H   8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H   8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H   8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H   8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H1H~8;29H50;81H98;29H?25h?25l50;68H~@k8;29H50;68H   8;30H50;80H308;30H?25h?25l50;68H~@k8;30H50;68H37;8;31H50;81H18;31H?25h?25l50;68H~@k8;31H50;68H   8;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H   8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68H   8;34H50;81H48;34H?25h?25l50;68H.8;34H50;68H 8;34H50;1H1m--~INSERT --m50;78HK50;78H8,3410CAll50;1HK8;34Hk8-28;38HK50;78H8,3710CAll8;37H?25h?25l50;68H~@k8;37H50;68H	  8;36H50;81H68;36H?25h?25l50;68H~@k8;36H50;68H	  8;35H50;81H58;35H?25h?25l50;68H~@k8;35H50;68H~  8;34H50;81H48;34H?25h?25l50;68H~@k8;34H50;68H	  8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68H2;18;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H	  8;31H50;81H18;31H?25h?25l50;81H08;30H?25h?25l50;68H~@k8;30H50;68H   8;29H50;80H298;29H?25h?25l50;68H~@k8;29H50;68H   8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H   8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H   8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H   8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H   8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H   8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H   8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H;1H8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H   8;20H50;81H08;20H?25h?25l50;68H~@k8;20H50;68H  48;19H50;80H198;19H?25h?25l50;68H~@k8;19H50;68H	8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H	8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H	8;16H50;81H68;16H?25h?25l50;68Hc8;16H?25h?25l50;69Hw8;16H50;68H118;16H50;1H1m-- INSERT --m50;78HK50;78H8,1610CAll8;16H.net k8-28;25HK8;16H?25h?25lv.net k8-250;81H78;17H?25h?25l-.net k8-250;81H88;18H?25h?25ls.net k8-250;81H98;19H?25h?25li.net k8-250;80H208;20H?25h?25lt.net k8-250;81H18;21H?25h?25le.net k8-250;81H28;22H?25h50;1HK8;21H?25l50;68H^[8;21H50;68H  8;22H50;78H8,2110CAll8;21H?25h?25l50;68H:8;21H50;68HK50;1H:?25hwq
+23;2t23;1t>4;m"/etc/hosts"?15L,2546B;written;1H50;68H	2;1H50;78H22;1H?25h?25l50;68H~@k2;1H50;68H17;3;1H50;78H33;1H?25h?25l50;68H~@k3;1H50;68H	  4;1H50;78H44;1H?25h?25l50;68H~@k4;1H50;68H   5;1H50;78H55;1H?25h?25l50;68H~@k5;1H50;68H   6;1H50;78H66;1H?25h?25l50;68H~@k6;1H50;68H	 7;1H50;78H77;1H?25h?25l50;68H~@k7;1H50;68H   8;1H50;78H88;1H?25h?25l50;68H~@k8;1H50;68H   8;2H50;80H28;2H?25h?25l50;68H~@k8;2H50;68H	8;3H50;80H38;3H?25h?25l50;68H~@k8;3H50;68H   8;4H50;80H48;4H?25h?25l50;68H~@k8;4H50;68H~  8;5H50;80H58;5H?25h?25l50;68H~@k8;5H50;68H   8;6H50;80H68;6H?25h?25l50;68H~@k8;6H50;68H   8;7H50;80H78;7H?25h?25l50;68H~@k8;7H50;68H	 8;8H50;80H88;8H?25h?25l50;68H~@k8;8H50;68H   8;9H50;80H98;9H?25h?25l50;68H~@k8;9H50;68H   8;10H50;80H108;10H?25h?25l50;68H~@k8;10H50;68H   8;11H50;81H18;11H?25h?25l50;68H~@k8;11H50;68H   8;12H50;81H28;12H?25h?25l50;68H~@k8;12H50;68H   8;11H50;81H18;11H?25h?25l50;68Hc8;11H?25h?25l50;69Hw8;11H50;68H  8;11H50;1H1m-- INSERT --m50;14HK50;78H8,1110CAll8;11H.cloud-vpsserver.net vmi11595198;40HK8;11H?25h?25lk.cloud-vpsserver.net vmi115951950;81H28;12H?25h?25l8.cloud-vpsserver.net vmi115951950;81H38;13H?25h?25l-.cloud-vpsserver.net vmi115951950;81H48;14H?25h?25l2.cloud-vpsserver.net vmi115951950;81H58;15H?25h50;1HK8;14H?25l50;68H^[8;14H50;68H  8;15H50;78H8,1410CAll8;14H?25h?25l50;68H~@k8;14H50;68H   8;15H50;81H58;15H?25h?25l50;68H~@k8;15H50;68H   8;16H50;81H68;16H?25h?25l50;68H~@k8;16H50;68H   8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H   8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H   8;19H50;81H98;19H?25h?25l50;68H~@k8;19H50;68H   8;20H50;80H208;20H?25h?25l50;68H~@k8;20H50;68H   8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H   8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H   8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H   8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H   8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H   8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H   8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H   8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H1H~8;29H50;81H98;29H?25h?25l50;68H~@k8;29H50;68H   8;30H50;80H308;30H?25h?25l50;68H~@k8;30H50;68H37;8;31H50;81H18;31H?25h?25l50;68H~@k8;31H50;68H   8;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H   8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68H   8;34H50;81H48;34H?25h?25l50;68H.8;34H50;68H 8;34H50;1H1m--~INSERT --m50;78HK50;78H8,3410CAll50;1HK8;34Hk8-28;38HK50;78H8,3710CAll8;37H?25h?25l50;68H~@k8;37H50;68H	  8;36H50;81H68;36H?25h?25l50;68H~@k8;36H50;68H	  8;35H50;81H58;35H?25h?25l50;68H~@k8;35H50;68H~  8;34H50;81H48;34H?25h?25l50;68H~@k8;34H50;68H	  8;33H50;81H38;33H?25h?25l50;68H~@k8;33H50;68H2;18;32H50;81H28;32H?25h?25l50;68H~@k8;32H50;68H	  8;31H50;81H18;31H?25h?25l50;81H08;30H?25h?25l50;68H~@k8;30H50;68H   8;29H50;80H298;29H?25h?25l50;68H~@k8;29H50;68H   8;28H50;81H88;28H?25h?25l50;68H~@k8;28H50;68H   8;27H50;81H78;27H?25h?25l50;68H~@k8;27H50;68H   8;26H50;81H68;26H?25h?25l50;68H~@k8;26H50;68H   8;25H50;81H58;25H?25h?25l50;68H~@k8;25H50;68H   8;24H50;81H48;24H?25h?25l50;68H~@k8;24H50;68H   8;23H50;81H38;23H?25h?25l50;68H~@k8;23H50;68H   8;22H50;81H28;22H?25h?25l50;68H~@k8;22H50;68H;1H8;21H50;81H18;21H?25h?25l50;68H~@k8;21H50;68H   8;20H50;81H08;20H?25h?25l50;68H~@k8;20H50;68H  48;19H50;80H198;19H?25h?25l50;68H~@k8;19H50;68H	8;18H50;81H88;18H?25h?25l50;68H~@k8;18H50;68H	8;17H50;81H78;17H?25h?25l50;68H~@k8;17H50;68H	8;16H50;81H68;16H?25h?25l50;68Hc8;16H?25h?25l50;69Hw8;16H50;68H118;16H50;1H1m-- INSERT --m50;78HK50;78H8,1610CAll8;16H.net k8-28;25HK8;16H?25h?25lv.net k8-250;81H78;17H?25h?25l-.net k8-250;81H88;18H?25h?25ls.net k8-250;81H98;19H?25h?25li.net k8-250;80H208;20H?25h?25lt.net k8-250;81H18;21H?25h?25le.net k8-250;81H28;22H?25h50;1HK8;21H?25l50;68H^[8;21H50;68H  8;22H50;78H8,2110CAll8;21H?25h?25l50;68H:8;21H50;68HK50;1H:?25hwq
 ?1004l?2004l?1l?1049l23;0;0t?25h>4;m?2004h0;root@vmi1159519: ~root@vmi1159519:~# ufw status
 Status: inactive
 ?2004h0;root@vmi1159519: ~root@vmi1159519:~# 7msudo ufw allow 10250/tcp27m
@@ -982,7 +982,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 130
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
 
@@ -1003,10 +1003,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:51:08 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:51:08 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# reboot
 ?2004h0;root@k8-2: ~root@k8-2:~# Connection to k8-2.v-site.net closed by remote host.
 Connection to k8-2.v-site.net closed.
@@ -1025,7 +1025,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 133
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
 
@@ -1045,10 +1045,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:50:30 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:50:30 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# exit
 logout
 Connection to k8-1.v-site.net closed.
@@ -1067,7 +1067,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-90-generic x86_64)
   Swap usage:		 0%
   Processes:		 128
   Users logged in:	 1
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -1088,10 +1088,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:49:59 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:49:59 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# reboot
 ?2004h0;root@k8-0: ~root@k8-0:~# Connection to k8-0.v-site.net closed by remote host.
 Connection to k8-0.v-site.net closed.
@@ -1110,7 +1110,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
 
@@ -1130,10 +1130,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:55:14 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:55:14 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# exit
 logout
 Connection to k8-2.v-site.net closed.
@@ -1159,7 +1159,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 125
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -1179,10 +1179,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:56:04 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:56:04 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# ufw status verbose
 Status: active
 Logging: on (low)
@@ -1226,7 +1226,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -1250,10 +1250,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:55:31 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:55:31 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# ufw status verbose
 Status: active
 Logging: on (low)
@@ -1308,7 +1308,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 127
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -1332,10 +1332,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 09:56:20 2026 from 73.222.150.26
+Last login: Thu Feb 12 09:56:20 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# ufw status verbose
 Status: active
 Logging: on (low)
@@ -1389,7 +1389,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 125
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -1409,10 +1409,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 17:23:56 2026 from 73.222.150.26
+Last login: Thu Feb 12 17:23:56 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# swapon -s
 ?2004h0;root@k8-0: ~root@k8-0:~# top
 ?1h?25lH2JBmtop - 17:36:24 up  7:40,  1 user,  load average: 0.01, 0.01, 0.00Bm39;49mBm39;49mK
@@ -1636,7 +1636,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -1656,10 +1656,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 17:35:52 2026 from 73.222.150.26
+Last login: Thu Feb 12 17:35:52 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# # Install kubeadm, kubelet, kubectl
 ?2004h0;root@k8-0: ~root@k8-0:~# apt update
 Hit:1ohttp://archive.ubuntu.com/ubuntu noble InRelease
@@ -1812,7 +1812,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 125
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -1836,10 +1836,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 17:25:17 2026 from 73.222.150.26
+Last login: Thu Feb 12 17:25:17 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# 7msudo apt-get update27m
 7m# apt-transport-https may be a dummy package; if so, you can skip that package27m
 CCCCCCCCCCCCCsudosapt-get updateansport-https ca-certificates curl gpg27mAA
@@ -2005,7 +2005,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 132
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2029,10 +2029,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 17:28:07 2026 from 73.222.150.26
+Last login: Thu Feb 12 17:28:07 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# 7msudo apt-get update27m
 7m# apt-transport-https may be a dummy package; if so, you can skip that package27m
 CCCCCCCCCCCCCsudosapt-get updateansport-https ca-certificates curl gpg27mAA
@@ -2169,7 +2169,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2193,10 +2193,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 17:42:12 2026 from 73.222.150.26
+Last login: Thu Feb 12 17:42:12 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# which containerd
 ?2004h0;root@k8-0: ~root@k8-0:~# exit
 logout
@@ -2218,7 +2218,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2242,10 +2242,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 02:59:08 2026 from 73.222.150.26
+Last login: Fri Feb 13 02:59:08 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# 7m# Disable swap (Kubernetes requirement)27m
 7msudo sed -i '/ swap / s/^\(.*\)$/#\1/' /etc/fstab27m
 7msudo swapoff -a27m#ADisable swap (Kubernetes requirement)
@@ -2269,7 +2269,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2293,10 +2293,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 17:52:18 2026 from 73.222.150.26
+Last login: Thu Feb 12 17:52:18 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# 7m# Disable swap (Kubernetes requirement)27m
 7msudo sed -i '/ swap / s/^\(.*\)$/#\1/' /etc/fstab27m
 7msudo swapoff -a27m#ADisable swap (Kubernetes requirement)
@@ -2320,7 +2320,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 127
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2344,10 +2344,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Thu Feb 12 18:29:56 2026 from 73.222.150.26
+Last login: Thu Feb 12 18:29:56 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# 7m# Disable swap (Kubernetes requirement)27m
 7msudo sed -i '/ swap / s/^\(.*\)$/#\1/' /etc/fstab27m
 7msudo swapoff -a27m#ADisable swap (Kubernetes requirement)
@@ -2371,7 +2371,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2395,10 +2395,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:27:49 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:27:49 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# reboot
 ?2004h0;root@k8-1: ~root@k8-1:~# Connection to k8-1.v-site.net closed by remote host.
 Connection to k8-1.v-site.net closed.
@@ -2417,7 +2417,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 128
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2441,10 +2441,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:27:07 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:27:07 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# reboot
 ?2004h0;root@k8-0: ~root@k8-0:~# Connection to k8-0.v-site.net closed by remote host.
 Connection to k8-0.v-site.net closed.
@@ -2465,7 +2465,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 130
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2489,10 +2489,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:28:47 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:28:47 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# htop
 11d30m46m0;013070rootl?7h?1hP20l3N04987760645520h35009RB350.0m 0.1%▽0:00.04EhtopK12;7H39;49mBm1Kroot12;21H20|B0;1m90m||00B0m36m2239mBm100336m1339mBm260m36m2939mBm500BB0;1m90mSB0m0.0 39mBm;0.20m0:04.63t/sbin/init13;5H3281root13;21H19n31m3-1 36m3439mBm056336m1239mBm736m36m1139mBm604vB0;1m90mSmB00.0039mBm60.2040:00.870/usr/lib/systemd/systemd-jou14;5H3749root14;21HRTmB0;1m90m3600B0m36m6282MB2739mBm456m36m1839mBm760;B0;1m90mSm]60.0B39mBmM0.39m0:00.110/sbin/multipathdm-d0-s15;5H386mroot15;21H207B0;1m90m390]B0m36m2639mBm008B36mm739mBm916436mK539mBm1443B0;1m90mSm[30.0239mBm30.12m0:00.28B/usr/lib/systemd/systemd-ude16;5H388 root16;21H20 B0;1m90m  0 B0m36m 282M 2739mBm456 36m 839mBm760 B0;1m90mS	  0.0 39mBm 0.3	 0:00.02 32m/sbin/multipathd -d -s17;5H39mBm389 root17;21HRT B0;1m90m  0 B0m36m 282M 2739mBm456 36m 839mBm760 B0;1m90mS	  0.0 39mBm 0.3	 0:00.00 32m/sbin/multipathd -d -s18;5H39mBm390 root18;21HRT B0;1m90m  0 B0m36m 282M 2739mBm456 36m 839mBm760 B0;1m90mS	  0.0 39mBm 0.3	 0:00.00 32m/sbin/multipathd -d -s19;5H39mBm391 root19;21HRT B0;1m90m  0 B0m36m 282M 2739mBm456 36m 839mBm760 B0;1m90mS	  0.0 39mBm 0.3	 0:00.00 32m/sbin/multipathd -d -s20;5H39mBm392 root20;21HRT B0;1m90m  0 B0m36m 282M 2739mBm456 36m 839mBm760 B0;1m90mS	  0.0 39mBm 0.3	 0:00.03 32m/sbin/multipathd -d -s21;5H39mBm393 root21;21HRT B0;1m90m  0 B0m36m 282M 2739mBm456 36m 839mBm760 B0;1m90mS	  0.0 39mBm 0.3	 0:00.00 32m/sbin/multipathd -d -s22;5H39mBm695 35msystemd-re 39mBm 20 B0;1m90m	 0 B0m36m2139mBm592 36m1339mBm008 36m1039mBm708 B0;1m90mS   0.0 39mBm 0.2  0:00.19 /usr/lib/systemd/systemd-res23;5H696 35msystemd-ti 39mBm 20 B0;1m90m	 0 B0m36m9139mBm028 36m 739mBm900 36m 639mBm936 B0;1m90mS   0.0 39mBm 0.1  0:00.10 /usr/lib/systemd/systemd-tim24;5H701 35msystemd-ti 39mBm 20 B0;1m90m	 0 B0m36m9139mBm028 36m 739mBm900 36m 639mBm936 B0;1m90mS   0.0 39mBm 0.1  0:00.00 32m/usr/lib/systemd/systemd-tim25;5H39mBm718 35msystemd-ne 39mBm 20 B0;1m90m	 0 B0m36m1939mBm020 36m 939mBm536 36m 839mBm356 B0;1m90mS   0.0 39mBm 0.1  0:00.09 /usr/lib/systemd/systemd-net26;5H770 root26;21H20 B0;1m90m  0 B0m36m 739mBm224 36m 239mBm752 36m 239mBm496 B0;1m90mS	  0.0  0.0 39mBm 0:00.09 /usr/sbin/cron -f -P27;5H771 35mmessagebus 39mBm 20 B0;1m90m  0 B0m36m 939mBm776 36m 539mBm564 36m 439mBm748 B0;1m90mS	  0.0 39mBm 0.1	 0:00.26 @dbus-daemon --system --addr28;5H778 B0;1m90mpolkitd	 39mBm 20 B0;1m90m  0 B0m36m 300M  839mBm140 36m 739mBm236 B0;1m90mS   0.0 39mBm 0.1  0:00.06 /usr/lib/polkit-1/polkitd --29;5H791 root29;21H20 B0;1m90m  0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS	0.0 39mBm 0.4  0:00.10 /usr/lib/snapd/snapd30;5H794 root30;21H20 B0;1m90m  0 B0m36m1739mBm988 36m 839mBm800 36m 739mBm756 B0;1m90mS   0.0 39mBm 0.1  0:00.17 /usr/lib/systemd/systemd-log31;5H796 root31;21H20 B0;1m90m	 0 B0m36m 458M 1339mBm784 36m1139mBm556 B0;1m90mS   0.0 39mBm 0.2  0:00.08 /usr/libexec/udisks2/udisksd32;5H812 root32;21H20 B0;1m90m  0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS   0.0 39mBm 0.4  0:00.01 32m/usr/lib/snapd/snapd33;5H39mBm813 root33;21H20 B0;1m90m	0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS   0.0 39mBm 0.4  0:00.00 32m/usr/lib/snapd/snapd34;5H39mBm814 root34;21H20 B0;1m90m	 0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS   0.0 39mBm 0.4  0:00.00 32m/usr/lib/snapd/snapd35;5H39mBm815 root35;21H20 B0;1m90m  0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS	0.0 39mBm 0.4  0:00.03 32m/usr/lib/snapd/snapd36;5H39mBm816 root36;21H20 B0;1m90m  0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS	 0.0 39mBm 0.4	0:00.00 32m/usr/lib/snapd/snapd37;5H39mBm822 root37;21H20 B0;1m90m  0 B0m32m136m733M 3339mBm972 36m2339mBm016 B0;1m90mS	  0.0 39mBm 0.4	 0:00.00 32m/usr/lib/snapd/snapd38;5H39mBm825 root38;21H20 B0;1m90m  0 B0m36m 458M 1339mBm784 36m1139mBm556 B0;1m90mS	0.0 39mBm 0.2  0:00.00 32m/usr/libexec/udisks2/udisksd39;5H39mBm832 root39;21H20 B0;1m90m  0 B0m36m 458M 1339mBm784 36m1139mBm556 B0;1m90mS   0.0 39mBm 0.2  0:00.00 32m/usr/libexec/udisks2/udisksd40;5H39mBm842 root40;21H20 B0;1m90m	 0 B0m36m 458M 1339mBm784 36m1139mBm556 B0;1m90mS   0.0 39mBm 0.2  0:00.00 32m/usr/libexec/udisks2/udisksd41;5H39mBm847 B0;1m90msyslog	   39mBm 20 B0;1m90m  0 B0m36m 217M  639mBm152 36m 439mBm528 B0;1m90mS	 0.0 39mBm 0.1	0:00.05 /usr/sbin/rsyslogd -n -iNONE42;5H854 root42;21H20 B0;1m90m  0 B0m36m 639mBm148 36m 239mBm148 36m 239mBm008 B0;1m90mS   0.0  0.0 39mBm 0:00.00 /sbin/agetty -o -p -- \u --k43;5H860 root43;21H20 B0;1m90m  0 B0m36m 107M 2339mBm064 36m1339mBm604 B0;1m90mS   0.0 39mBm 0.3  0:00.10 /usr/bin/python3 /usr/share/44;5H861 B0;1m90mpolkitd    39mBm 20 B0;1m90m  0 B0m36m 300M  839mBm140 36m 739mBm236 B0;1m90mS	  0.0 39mBm 0.1	 0:00.03 32m/usr/lib/polkit-1/polkitd --45;5H39mBm862 B0;1m90mpolkitd	 39mBm 20 B0;1m90m  0 B0m36m 300M  839mBm140 36m 739mBm236 B0;1m90mS   0.0 39mBm 0.1  0:00.00 32m/usr/lib/polkit-1/polkitd --46;5H39mBm863 B0;1m90mpolkitd    39mBm 20 B0;1m90m	 0 B0m36m 300M	839mBm140 36m 739mBm236 B0;1m90mS   0.0 39mBm 0.1  0:00.00 32m/usr/lib/polkit-1/polkitd --47;5H39mBm871 root47;21H20 B0;1m90m  0 B0m36m 639mBm104 36m 239mBm036 36m 139mBm900 B0;1m90mS	  0.0  0.0 39mBm 0:00.02 /sbin/agetty -o -p -- \u --n48;5H878 root48;21H20 B0;1m90m  0 B0m36m 310M 1239mBm780 36m1039mBm716 B0;1m90mS	0.0 39mBm 0.2  0:00.12 /usr/sbin/ModemManager49;5H879 root49;21H20 B0;1m90m  0 B0m36m 458M 1339mBm784 36m1139mBm556 B0;1m90mS	0.0 39mBm 0.2  0:00.00 32m/usr/libexec/udisks2/udisksd50;1H39mBmF130m46mHelp  39;49mBmF230m46mSetup 39;49mBmF330m46mSearch39;49mBmF430m46mFilter39;49mBmF530m46mTree  39;49mBmF630m46mSortBy39;49mBmF730m46mNice -39;49mBmF830m46mNice +39;49mBmF930m46mKill  39;49mBmF1030m46mQuitK  39;49mBm12;49r12;1H1;50r2;8HB0;1m90m35X2;43H0.7%3;7HB0m31m|3;45HB0;1m90m74;7HB0m31m|4;45HB0;1m90m74;64H36m75;7HB0m31m|5;45HB0;1m90m711;36HB0m30m46m616  3560 R   1.311;66H612;4H39;49mBm1163 root12;21H20 B0;1m90m  0 B0m36m1539mBm236 36m1039mBm892 36m 839mBm768 B0;1m90mS 39mBm  0.7  0.1  0:00.09 sshd: root@pts/050;82H12;49r49;1H
 ?1l?2004h0;root@k8-0:0~root@k8-0:~#;exit45H04;7H 4;45H04;64H36m95;7H90m 5;45H011;37HB0m30m46m2011;66H849;5H39;49mBm879 root49;21H20 B0;1m90m  0 B0m36m 458M 1339mBm784 36m1139mBm556 B0;1m90mS	 0.0 39mBm 0.2	0:00.00 32m/usr/libexec/udisks2/udisksd50;82H39mBm
@@ -2514,7 +2514,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 124
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2538,10 +2538,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:32:26 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:32:26 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# 7mcat <<'EOF' | sudo tee /etc/modules-load.d/k8s.conf27m
 7mbr_netfilter27m
 7moverlay27m
@@ -2637,7 +2637,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 124
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2661,10 +2661,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:28:36 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:28:36 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# 7mcat <<'EOF' | sudo tee /etc/modules-load.d/k8s.conf27m
 7mbr_netfilter27m
 7moverlay27m
@@ -2760,7 +2760,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2784,10 +2784,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:28:06 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:28:06 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# 7mcat <<'EOF' | sudo tee /etc/modules-load.d/k8s.conf27m
 7mbr_netfilter27m
 7moverlay27m
@@ -2883,7 +2883,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 127
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -2907,10 +2907,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:45:35 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:45:35 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# 7m# Install containerd27m
 7msudo apt install -y containerd27m
 
@@ -3012,7 +3012,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 127
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3036,10 +3036,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:46:19 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:46:19 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# 7mcat <<'EOF' | sudo tee /etc/modules-load.d/k8s.conf27m
 7mbr_netfilter27m
 7moverlay27m
@@ -3217,7 +3217,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 128
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3241,10 +3241,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:46:38 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:46:38 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# 7mcat <<'EOF' | sudo tee /etc/modules-load.d/k8s.conf27m
 7mbr_netfilter27m
 7moverlay27m
@@ -3423,7 +3423,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3447,10 +3447,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:47:50 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:47:50 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# reboot
 ?2004h0;root@k8-0: ~root@k8-0:~# Connection to k8-0.v-site.net closed by remote host.
 Connection to k8-0.v-site.net closed.
@@ -3469,7 +3469,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3493,10 +3493,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:49:30 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:49:30 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# reboot
 ?2004h0;root@k8-1: ~root@k8-1:~# Connection to k8-1.v-site.net closed by remote host.
 Connection to k8-1.v-site.net closed.
@@ -3515,7 +3515,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 129
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3539,10 +3539,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:50:48 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:50:48 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# reboot
 ?2004h0;root@k8-2: ~root@k8-2:~# Connection to k8-2.v-site.net closed by remote host.
 Connection to k8-2.v-site.net closed.
@@ -3561,7 +3561,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 126
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3585,10 +3585,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:53:32 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:53:32 2026 from 192.0.2.26
 ?2004h0;root@k8-2: ~root@k8-2:~# ip addr
 1:0lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -3599,7 +3599,7 @@ Last login: Fri Feb 13 03:53:32 2026 from 73.222.150.26
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
     link/ether 00:50:56:49:93:b1 brd ff:ff:ff:ff:ff:ff
     altname enp0s18
-    inet 207.244.237.219/20 brd 207.244.239.255 scope global eth0
+    inet 203.0.113.12/20 brd 203.0.113.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 2605:a140:2115:9519::1/64 scope global
        valid_lft forever preferred_lft forever
@@ -3630,7 +3630,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 131
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3654,10 +3654,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:53:22 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:53:22 2026 from 192.0.2.26
 ?2004h0;root@k8-1: ~root@k8-1:~# ip addr
 1:0lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -3668,7 +3668,7 @@ Last login: Fri Feb 13 03:53:22 2026 from 73.222.150.26
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
     link/ether 00:50:56:49:71:aa brd ff:ff:ff:ff:ff:ff
     altname enp0s18
-    inet 207.244.225.169/20 brd 207.244.239.255 scope global eth0
+    inet 203.0.113.11/20 brd 203.0.113.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 2605:a140:2114:6819::1/64 scope global
        valid_lft forever preferred_lft forever
@@ -3699,7 +3699,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 132
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3723,10 +3723,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 03:53:12 2026 from 73.222.150.26
+Last login: Fri Feb 13 03:53:12 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# ip addr
 1:0lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -3737,7 +3737,7 @@ Last login: Fri Feb 13 03:53:12 2026 from 73.222.150.26
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
     link/ether 00:50:56:49:71:ab brd ff:ff:ff:ff:ff:ff
     altname enp0s18
-    inet 144.126.131.105/20 brd 144.126.143.255 scope global eth0
+    inet 203.0.113.10/20 brd 203.0.113.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 2605:a140:2114:6820::1/64 scope global
        valid_lft forever preferred_lft forever
@@ -3756,7 +3756,7 @@ Last login: Fri Feb 13 03:53:12 2026 from 73.222.150.26
 "kubeadm-config.yaml"?[New]1;1H?25h?25l50;68Hi1;1H50;68H21;1H50;1H1m--2INSERTH--m50;13HK50;78H0,111CAll1;1H?25h?25l1m96mapiVersionm38;5;224m:m kubeadm.k8s.io/v1beta4~												    3;1H~											       4;1H~												  5;1H~												     6;1H~												7;1H~												   8;1H~											      9;1H~												 10;1H~												     11;1H~												 12;1H~												     13;1H~												 14;1H~												     15;1H~												 16;1H~												     17;1H~												 18;1H~												     19;1H~												 20;1H~												     21;1H~												 22;1H~												     23;1H~												 24;1H~												     25;1H~												 26;1H~												     27;1H~												 28;1H~												     29;1H~												 30;1H~												     31;1H~												 32;1H~												     33;1H~												 34;1H~												     35;1H~												 36;1H~												     37;1H~												 38;1H~												     39;1H~												 40;1H~												     41;1H~												 42;1H~												     43;1H~												 44;1H~												     45;1H~												 46;1H~												     47;1H~												 48;1H~												     49;1H~												 m50;78H0,0-19CAll1;1H?25h?4m+q436f+q6b75+q6b64+q6b72+q6b6c+q2332+q2334+q2569+q2a37+q6b31$q q?12$p?25l50;68H:1;1H50;69H01;1H50;70H01;1H50;71H01;1H50;72H01;1H50;73H/1;1H50;74H01;1H50;75H01;1H50;76H01;1H50;77H01;1H50;68H	    1;1H27m23m29mmH2J2;1H94m~												   3;1H~											      4;1H~												 5;1H~												    6;1H~											       7;1H~												  8;1H~												     9;1H~												10;1H~												    11;1H~												12;1H~												    13;1H~												14;1H~												    15;1H~												16;1H~												    17;1H~												18;1H~												    19;1H~												20;1H~												    21;1H~												22;1H~												    23;1H~												24;1H~												    25;1H~												26;1H~												    27;1H~												28;1H~												    29;1H~												30;1H~												    31;1H~												32;1H~												    33;1H~												34;1H~												    35;1H~												36;1H~												    37;1H~												38;1H~												    39;1H~												40;1H~												    41;1H~												42;1H~												    43;1H~												44;1H~												    45;1H~												46;1H~												    47;1H~												48;1H~												    49;1H~												m50;78H0,0-19CAll
 1m96mkindm38;5;224m:m ClusterConfig2;20HK2;20H?25h?25luration
 1m96mkubernetesVersionm38;5;224m:m v1.35.03;27HK4;1H1m96mclusterNamem38;5;224m:m homelab-clust4;27HK4;27H?25h?25ler
-1m96mcontrolPlaneEndpointm38;5;224m:m 95m"207.244.237.219:6443"m 96m # change to ym5;60HK5;60H?25h?25l96mour chosen control-plane IP or DNSm
+1m96mcontrolPlaneEndpointm38;5;224m:m 95m"203.0.113.12:6443"m 96m # change to ym5;60HK5;60H?25h?25l96mour chosen control-plane IP or DNSm
 1m96mnetworkingm38;5;224m:m6;12HK7;1H  1m96mpodSubnetm38;5;224m:m 95m"1m7;16HK7;16H?25h?25l95m0.200.0.0/16"m
   1m96mserviceSubnetm38;5;224m:m 95m"10.96.0.0/12"m8;32HK9;1H  1m96mdnsDomainm38;5;224m:m 95m"clum9;18HK9;18H?25h?25l95mster.local"m
 1m96mcontrollerManagerm38;5;224m:m138;5;224m{}mmeoutForControlPlanem38;5;224m:m 4m0s11;31HK12;1Hcontrolle12;10HK12;10H?25h?25l
@@ -3797,7 +3797,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 125
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -3821,16 +3821,16 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 04:33:08 2026 from 73.222.150.26
+Last login: Fri Feb 13 04:33:08 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# ls
 kubeadm-config.yaml
 ?2004h0;root@k8-0: ~root@k8-0:~# vi kubeadm-config.yaml
 ?1049h22;0;0t>4;2m?1h?2004h?1004h1;50r?12h?12l22;2t22;1t27m23m29mmH2J?25l50;1H"kubeadm-config.yaml" 27L, 677B2;1H▽6n2;1H  3;1Hzz0%m6n3;1H	    1;1H>c10;?11;?1;1H36mapiVersionm35m:m kubeadm.k8s.io/v1beta4
 36mkindm35m:m ClusterConfiguration2;27HK3;1H36mkubernetesVersionm35m:m v1.35.03;27HK4;1H36mclusterNamem35m:m homelab-cluster
-36mcontrolPlaneEndpointm35m:m 31m"207.244.237.219:6443"m 34m # change to your chosen control-plane IP or DNSm
+36mcontrolPlaneEndpointm35m:m 31m"203.0.113.12:6443"m 34m # change to your chosen control-plane IP or DNSm
 36mnetworkingm35m:m
   36mpodSubnetm35m:m 31m"10.200.0.0/16"m
   36mserviceSubnetm35m:m 31m"10.96.0.0/12"m
@@ -3857,7 +3857,7 @@ kubeadm-config.yaml
 1m96mkindm38;5;224m:m ClusterConfiguration
 1m96mkubernetesVersionm38;5;224m:m v1.35.0
 1m96mclusterNamem38;5;224m:m homelab-cluster
-1m96mcontrolPlaneEndpointm38;5;224m:m 95m"207.244.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm
+1m96mcontrolPlaneEndpointm38;5;224m:m 95m"203.0.113.12:6443"m 96m # change to your chosen control-plane IP or DNSm
 1m96mnetworkingm38;5;224m:m
   1m96mpodSubnetm38;5;224m:m 95m"10.200.0.0/16"m
   1m96mserviceSubnetm38;5;224m:m 95m"10.96.0.0/12"m
@@ -3891,7 +3891,7 @@ kubeadm-config.yaml
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
     link/ether 00:50:56:49:71:ab brd ff:ff:ff:ff:ff:ff
     altname enp0s18
-    inet 144.126.131.105/20 brd 144.126.143.255 scope global eth0
+    inet 203.0.113.10/20 brd 203.0.113.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 2605:a140:2114:6820::1/64 scope global
        valid_lft forever preferred_lft forever
@@ -3907,7 +3907,7 @@ kubeadm-config.yaml
 ?2004h0;root@k8-0: ~root@k8-0:~# vi kubeadm-config.yaml
 ?1049h22;0;0t>4;2m?1h?2004h?1004h1;50r?12h?12l22;2t22;1t27m23m29mmH2J?25l50;1H"kubeadm-config.yaml" 27L, 676B2;1H▽6n2;1H  3;1Hzz0%m6n3;1H	    1;1H>c10;?11;?1;1H36mapiVersionm35m:m kubeadm.k8s.io/v1beta4
 36mkindm35m:m ClusterConfiguration2;27HK3;1H36mkubernetesVersionm35m:m v1.35.03;27HK4;1H36mclusterNamem35m:m v-site-cluster
-36mcontrolPlaneEndpointm35m:m 31m"207.244.237.219:6443"m 34m # change to your chosen control-plane IP or DNSm
+36mcontrolPlaneEndpointm35m:m 31m"203.0.113.12:6443"m 34m # change to your chosen control-plane IP or DNSm
 36mnetworkingm35m:m
   36mpodSubnetm35m:m 31m"10.200.0.0/16"m
   36mserviceSubnetm35m:m 31m"10.96.0.0/12"m
@@ -3934,7 +3934,7 @@ kubeadm-config.yaml
 1m96mkindm38;5;224m:m ClusterConfiguration
 1m96mkubernetesVersionm38;5;224m:m v1.35.0
 1m96mclusterNamem38;5;224m:m v-site-cluster
-1m96mcontrolPlaneEndpointm38;5;224m:m 95m"207.244.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm
+1m96mcontrolPlaneEndpointm38;5;224m:m 95m"203.0.113.12:6443"m 96m # change to your chosen control-plane IP or DNSm
 1m96mnetworkingm38;5;224m:m
   1m96mpodSubnetm38;5;224m:m 95m"10.200.0.0/16"m
   1m96mserviceSubnetm38;5;224m:m 95m"10.96.0.0/12"m
@@ -3957,7 +3957,7 @@ kubeadm-config.yaml
 1m96mkindm38;5;224m:m KubeProxyConfiguration
 1m96mmodem38;5;224m:m 95m"iptables"m
 
-23;2t23;1t>4;m"kubeadm-config.yaml"H27L,?646B0written4;19H50;68H   5;19H50;78H55;19H?25h?25l50;68H~@k5;19H50;68H   5;20H50;80H205;20H?25h?25l50;68H~@k5;20H50;68H   5;21H50;81H15;21H?25h?25l50;68H~@k5;21H50;68H   5;22H50;81H25;22H?25h?25l50;68H~@k5;22H50;68H   5;23H50;81H35;23H?25h?25l50;68H~@k5;23H50;68H   5;24H50;81H45;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m07.244.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;93HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m7.244.237.219:6443"m 96m # change to your chosen control-plane IP or;DNSm5;92HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m.244.237.219:6443"m 96m;#Hchange to your chosen control-plane IP or DNSm5;91HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m244.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;90HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m44.237.219:6443"m 96m # change to yourHchosen control-plane IP or DNSm5;89HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H1C95m.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;88HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H	5;24H95m.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;87HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m237.219:6443"mH96m # change to your chosen control-plane IP or DNSm5;86HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m37.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;85HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H	 5;24H95m7.219:6443"m 96m # change to your4chosen control-plane IP or DNSm5;84HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;83HK5;24H?25h?25l50;68Hx5;24H50;68H~5;24H50;68Hdl5;24H50;68H  5;24H95m219:6443"m 96m # change to your chosen control-plane IP or DNSm5;82HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H	 5;24H95m19:6443"m 96m # change to4your~chosen control-plane IP or DNSm5;81HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H m5;24H95m9:6443"m 96m # change to your chosen control-plane IP or DNSm5;80HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m:6443"m 96m # change to your chosen control-plane IP or DNSm5;79HK5;24H?25h?25l50;68Hi5;24H50;68H 5;24H50;1H1m-- INSERT --m50;13HK50;78H5,2410CAll5;24H?25h?25l95m144.126.131.105:6443"m 96m # change to your chosen control-plane IP or DNSm50;80H395;39H?25h50;1HK5;38H?25l50;68H^[5;38H50;68H  5;39H50;78H5,3810CAll5;38H?25h?25l50;68H~@k5;38H50;68H   6;11H50;78H6,116;11H?25h?25l50;68H~@k6;11H50;68H	  5;38H50;78H5,385;38H?25h?25l50;68H~@k5;38H50;68H   5;39H50;81H95;39H?25h?25l50;68H~@k5;39H50;68H   5;40H50;80H405;40H?25h?25l50;68H~@k5;40H50;68H   5;41H50;81H15;41H?25h?25l50;68H~@k5;41H50;68H   5;42H50;81H25;42H?25h?25l50;68H~@k5;42H50;68H   5;43H50;81H35;43H?25h?25l50;68H~@k5;43H50;68H   5;44H50;81H45;44H?25h?25l50;68H~@k5;44H50;68H   5;45H50;81H55;45H?25h?25l50;68H~@k5;45H50;68H   5;46H50;81H65;46H?25h?25l50;68H~@k5;46H50;68H   5;47H50;81H75;47H?25h?25l50;68H~@k5;47H50;68H   5;48H50;81H85;48H?25h?25l50;68H~@k5;48H50;68H   5;49H50;81H95;49H?25h?25l50;68Hc5;49H?25h?25l50;69H$5;49H50;68H  5;49H50;1H1m-- INSERT --m50;78HK50;78H5,4910CAll5;49HK5;49H?25h?25l96mKm50;80H505;50H?25h?25l96m8m50;81H15;51H?25h?25l96m-m50;81H25;52H?25h?25l96m0m50;81H35;53H?25h?25l96m.m50;81H45;54H?25h?25l96mvm50;81H55;55H?25h?25l96m-m50;81H65;56H?25h?25l96msm50;81H75;57H?25h?25l96mim50;81H85;58H?25h?25l96mtm50;81H95;59H?25h?25l96mem50;80H605;60H?25h?25l96m.m50;81H15;61H?25h?25l96mnm50;81H25;62H?25h?25l96mem50;81H35;63H?25h?25l96mtm50;81H45;64H?25h50;1HK5;63H?25l50;68H^[5;63H50;68H  5;64H50;78H5,6310CAll5;63H?25h?25l50;68H^[5;63H50;68H  5;63H50;68H^[5;63H50;68H  5;63H?25h?25l50;68H:5;63H50;68HK50;1H:?25hwq
+23;2t23;1t>4;m"kubeadm-config.yaml"H27L,?646B0written4;19H50;68H   5;19H50;78H55;19H?25h?25l50;68H~@k5;19H50;68H   5;20H50;80H205;20H?25h?25l50;68H~@k5;20H50;68H   5;21H50;81H15;21H?25h?25l50;68H~@k5;21H50;68H   5;22H50;81H25;22H?25h?25l50;68H~@k5;22H50;68H   5;23H50;81H35;23H?25h?25l50;68H~@k5;23H50;68H   5;24H50;81H45;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m203.0.113.12:6443"m 96m # change to your chosen control-plane IP or DNSm5;93HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m203.0.113.12:6443"m 96m # change to your chosen control-plane IP or;DNSm5;92HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m.244.237.219:6443"m 96m;#Hchange to your chosen control-plane IP or DNSm5;91HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m244.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;90HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m44.237.219:6443"m 96m # change to yourHchosen control-plane IP or DNSm5;89HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H1C95m.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;88HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H	5;24H95m.237.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;87HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m237.219:6443"mH96m # change to your chosen control-plane IP or DNSm5;86HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m37.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;85HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H	 5;24H95m7.219:6443"m 96m # change to your4chosen control-plane IP or DNSm5;84HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m.219:6443"m 96m # change to your chosen control-plane IP or DNSm5;83HK5;24H?25h?25l50;68Hx5;24H50;68H~5;24H50;68Hdl5;24H50;68H  5;24H95m219:6443"m 96m # change to your chosen control-plane IP or DNSm5;82HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H	 5;24H95m19:6443"m 96m # change to4your~chosen control-plane IP or DNSm5;81HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H m5;24H95m9:6443"m 96m # change to your chosen control-plane IP or DNSm5;80HK5;24H?25h?25l50;68Hx5;24H50;68H 5;24H50;68Hdl5;24H50;68H  5;24H95m:6443"m 96m # change to your chosen control-plane IP or DNSm5;79HK5;24H?25h?25l50;68Hi5;24H50;68H 5;24H50;1H1m-- INSERT --m50;13HK50;78H5,2410CAll5;24H?25h?25l95m203.0.113.10:6443"m 96m # change to your chosen control-plane IP or DNSm50;80H395;39H?25h50;1HK5;38H?25l50;68H^[5;38H50;68H  5;39H50;78H5,3810CAll5;38H?25h?25l50;68H~@k5;38H50;68H   6;11H50;78H6,116;11H?25h?25l50;68H~@k6;11H50;68H	  5;38H50;78H5,385;38H?25h?25l50;68H~@k5;38H50;68H   5;39H50;81H95;39H?25h?25l50;68H~@k5;39H50;68H   5;40H50;80H405;40H?25h?25l50;68H~@k5;40H50;68H   5;41H50;81H15;41H?25h?25l50;68H~@k5;41H50;68H   5;42H50;81H25;42H?25h?25l50;68H~@k5;42H50;68H   5;43H50;81H35;43H?25h?25l50;68H~@k5;43H50;68H   5;44H50;81H45;44H?25h?25l50;68H~@k5;44H50;68H   5;45H50;81H55;45H?25h?25l50;68H~@k5;45H50;68H   5;46H50;81H65;46H?25h?25l50;68H~@k5;46H50;68H   5;47H50;81H75;47H?25h?25l50;68H~@k5;47H50;68H   5;48H50;81H85;48H?25h?25l50;68H~@k5;48H50;68H   5;49H50;81H95;49H?25h?25l50;68Hc5;49H?25h?25l50;69H$5;49H50;68H  5;49H50;1H1m-- INSERT --m50;78HK50;78H5,4910CAll5;49HK5;49H?25h?25l96mKm50;80H505;50H?25h?25l96m8m50;81H15;51H?25h?25l96m-m50;81H25;52H?25h?25l96m0m50;81H35;53H?25h?25l96m.m50;81H45;54H?25h?25l96mvm50;81H55;55H?25h?25l96m-m50;81H65;56H?25h?25l96msm50;81H75;57H?25h?25l96mim50;81H85;58H?25h?25l96mtm50;81H95;59H?25h?25l96mem50;80H605;60H?25h?25l96m.m50;81H15;61H?25h?25l96mnm50;81H25;62H?25h?25l96mem50;81H35;63H?25h?25l96mtm50;81H45;64H?25h50;1HK5;63H?25l50;68H^[5;63H50;68H  5;64H50;78H5,6310CAll5;63H?25h?25l50;68H^[5;63H50;68H  5;63H50;68H^[5;63H50;68H  5;63H?25h?25l50;68H:5;63H50;68HK50;1H:?25hwq
 ?1004l?2004l?1l?1049l23;0;0t?25h>4;m?2004h0;root@k8-0: ~root@k8-0:~# exit
 logout
 Connection to k8-0.v-site.net closed.
@@ -3979,7 +3979,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 127
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
 
@@ -3999,10 +3999,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 09:12:29 2026 from 73.222.150.26
+Last login: Fri Feb 13 09:12:29 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# ufw status verbose
 Status: active
 Logging: on (low)
@@ -4043,15 +4043,15 @@ W0214 04:27:44.700021  106729 checks.go:906] detected that the sandbox image "re
 [certs] Using certificateDir folder "/etc/kubernetes/pki"
 [certs] Generating "ca" certificate and key
 [certs] Generating "apiserver" certificate and key
-[certs] apiserver serving cert is signed for DNS names [k8-0 kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local] and IPs [10.96.0.1 144.126.131.105]
+[certs] apiserver serving cert is signed for DNS names [k8-0 kubernetes kubernetes.default kubernetes.default.svc kubernetes.default.svc.cluster.local] and IPs [10.96.0.1 203.0.113.10]
 [certs] Generating "apiserver-kubelet-client" certificate and key
 [certs] Generating "front-proxy-ca" certificate and key
 [certs] Generating "front-proxy-client" certificate and key
 [certs] Generating "etcd/ca" certificate and key
 [certs] Generating "etcd/server" certificate and key
-[certs] etcd/server serving cert is signed for DNS names [k8-0 localhost] and IPs [144.126.131.105 127.0.0.1 ::1]
+[certs] etcd/server serving cert is signed for DNS names [k8-0 localhost] and IPs [203.0.113.10 127.0.0.1 ::1]
 [certs] Generating "etcd/peer" certificate and key
-[certs] etcd/peer serving cert is signed for DNS names [k8-0 localhost] and IPs [144.126.131.105 127.0.0.1 ::1]
+[certs] etcd/peer serving cert is signed for DNS names [k8-0 localhost] and IPs [203.0.113.10 127.0.0.1 ::1]
 [certs] Generating "etcd/healthcheck-client" certificate and key
 [certs] Generating "apiserver-etcd-client" certificate and key
 [certs] Generating "sa" key and public key
@@ -4075,7 +4075,7 @@ W0214 04:27:44.700021  106729 checks.go:906] detected that the sandbox image "re
 [kubelet-check] Waiting for a healthy kubelet at http://127.0.0.1:10248/healthz. This can take up to 4m0s
 [kubelet-check] The kubelet is healthy after 505.729132ms
 [control-plane-check] Waiting for healthy control plane components. This can take up to 4m0s
-[control-plane-check] Checking kube-apiserver at https://144.126.131.105:6443/livez
+[control-plane-check] Checking kube-apiserver at https://203.0.113.10:6443/livez
 [control-plane-check] Checking kube-controller-manager at https://127.0.0.1:10257/healthz
 [control-plane-check] Checking kube-scheduler at https://127.0.0.1:10259/livez
 [control-plane-check] kube-controller-manager is healthy after 4.024779673s
@@ -4088,7 +4088,7 @@ W0214 04:27:44.700021  106729 checks.go:906] detected that the sandbox image "re
 535b845eeac239d7a0bb58179c99d08c498175482c3c21735811f357c67b7f85
 [mark-control-plane] Marking the node k8-0 as control-plane by adding the labels: [node-role.kubernetes.io/control-plane node.kubernetes.io/exclude-from-external-load-balancers]
 [mark-control-plane] Marking the node k8-0 as control-plane by adding the taints [node-role.kubernetes.io/control-plane:NoSchedule]
-[bootstrap-token] Using token: r0bcv1.qjy4zyg7mq3q6nq2
+[bootstrap-token] Using token: <REDACTED_KUBEADM_TOKEN>
 [bootstrap-token] Configuring bootstrap tokens, cluster-info ConfigMap, RBAC Roles
 [bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to get nodes
 [bootstrap-token] Configured RBAC rules to allow Node Bootstrap tokens to post CSRs in order for nodes to get long term certificate credentials
@@ -4117,8 +4117,8 @@ Run "kubectl apply -f [podnetwork].yaml" with one of the options listed at:
 
 You can now join any number of control-plane nodes running the following command on each as root:
 
-  kubeadm join 144.126.131.105:6443 --token r0bcv1.qjy4zyg7mq3q6nq2 \
-	--discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf438f23be20f06be7 \
+  kubeadm join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> \
+	--discovery-token-ca-cert-hash sha256:<REDACTED_CA_CERT_HASH> \
 	--control-plane --certificate-key 535b845eeac239d7a0bb58179c99d08c498175482c3c21735811f357c67b7f85
 
 Please note that the certificate-key gives access to cluster sensitive data, keep it secret!
@@ -4127,8 +4127,8 @@ As a safeguard, uploaded-certs will be deleted in two hours; If necessary, you c
 
 Then you can join any number of worker nodes by running the following on each as root:
 
-kubeadm join 144.126.131.105:6443 --token r0bcv1.qjy4zyg7mq3q6nq2 \
-	--discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf438f23be20f06be7
+kubeadm join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> \
+	--discovery-token-ca-cert-hash sha256:<REDACTED_CA_CERT_HASH>
 0;root@k8-0:@~root@k8-0:~#8which containerd
 /usr/bin/containerd
 ?2004h0;root@k8-0: ~root@k8-0:~# kgn -o wide
@@ -4437,7 +4437,7 @@ apiVersion: v1
 clusters:
 - cluster:
     certificate-authority-data: DATA+OMITTED
-    server: https://144.126.131.105:6443
+    server: https://203.0.113.10:6443
   name: v-site-cluster
 contexts:
 - context:
@@ -4453,7 +4453,7 @@ users:
     client-key-data: DATA+OMITTED
 CCCCCCCCCCCCC17Pkubectlbgetenodesd-onwidefo.kube/config
 NAME4l STATUS	  ROLES		  AGE	VERSION	  INTERNAL-IP	    EXTERNAL-IP	  OS-IMAGE	       KERNEL-VERSION	   CONTAINER-RUNTIME
-k8-0   NotReady	  control-plane	  15m	v1.35.1	  144.126.131.105   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
+k8-0   NotReady	  control-plane	  15m	v1.35.1	  203.0.113.10   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
 ?2004h0;root@k8-0: ~root@k8-0:~# export KUBECONFIG=/root/.kube/c
 cache/	config
 0;root@k8-0: ~root@k8-0:~# export KUBECONFIG=/root/.kube/config
@@ -4587,7 +4587,7 @@ Update Complete. ⎈Happy Helming!⎈
 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
     link/ether 00:50:56:49:71:ab brd ff:ff:ff:ff:ff:ff
     altname enp0s18
-    inet 144.126.131.105/20 brd 144.126.143.255 scope global eth0
+    inet 203.0.113.10/20 brd 203.0.113.255 scope global eth0
        valid_lft forever preferred_lft forever
     inet6 2605:a140:2114:6820::1/64 scope global
        valid_lft forever preferred_lft forever
@@ -4605,15 +4605,15 @@ Update Complete. ⎈Happy Helming!⎈
 7m  --create-namespace \27m
 7m  --set ipam.mode=kubernetes \27m
 7m  --set ipam.operator.clusterPoolIPv4PodCIDRList[0]=10.200.0.0/16 \27m
-7m  --set k8sServiceHost=207.244.237.219 \27m
+7m  --set k8sServiceHost=203.0.113.12 \27m
 7m  --set k8sServicePort=644327m
 AAAAAAACCCCCCCCCCCCChelm upgrade --install cilium cilium/cilium \
   --namespace kube-system \
   --create-namespace \
   --set ipam.mode=kubernetes \
   --set ipam.operator.clusterPoolIPv4PodCIDRList[0]=10.200.0.0/16 \
-  --set k8sServiceHost=207.244.237.219 \
-ACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC111111111111111P144.126.131.105CC
+  --set k8sServiceHost=203.0.113.12 \
+ACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC111111111111111P203.0.113.10CC
 CCCCCCCCCCCCCCCCCCCCCCCCCCC
 A
 Release "cilium" does not exist. Installing it now.
@@ -4651,13 +4651,13 @@ kube-proxy-4b45f		   1/1	   Running   0		25m
 kube-scheduler-k8-0		   1/1	   Running   0		25m
 
 ^CNAME	 STATUS	  ROLES		  AGE	VERSION	  INTERNAL-IP	    EXTERNAL-IP	  OS-IMAGE	       KERNEL-VERSION	   CONTAINER-RUNTIME
-k8-0   Ready	control-plane	26m   v1.35.1	144.126.131.105	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-0   Ready	control-plane	26m   v1.35.1	203.0.113.10	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
 ?2004h0;root@k8-0: ~root@k8-0:~# kubectl get nodes -o wide
 NAME4l STATUS	ROLES		AGE   VERSION	INTERNAL-IP	  EXTERNAL-IP	OS-IMAGE	     KERNEL-VERSION	 CONTAINER-RUNTIME
-k8-0   Ready	control-plane	26m   v1.35.1	144.126.131.105	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-0   Ready	control-plane	26m   v1.35.1	203.0.113.10	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
 ?2004h0;root@k8-0: ~root@k8-0:~# kubectl get nodes -o wide
 NAME4l STATUS	ROLES		AGE   VERSION	INTERNAL-IP	  EXTERNAL-IP	OS-IMAGE	     KERNEL-VERSION	 CONTAINER-RUNTIME
-k8-0   Ready	control-plane	27m   v1.35.1	144.126.131.105	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-0   Ready	control-plane	27m   v1.35.1	203.0.113.10	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
 CCCCCCCCCCCCC23Pkubectlhgetepods -nbkube-systemm-wheotemplatetgiven...
 NAME4l				   READY   STATUS    RESTARTS	AGE
 cilium-envoy-5xwt5		   1/1	   Running   0		5m47s
@@ -4770,7 +4770,7 @@ Namespace:	      kube-system
 Priority:	      2000001000
 Priority Class Name:  system-node-critical
 Service Account:      cilium
-Node:		      k8-0/144.126.131.105
+Node:		      k8-0/203.0.113.10
 Start Time:	      Sat, 14 Feb 2026 04:49:36 +0100
 Labels:		      app.kubernetes.io/name=cilium-agent
 		      app.kubernetes.io/part-of=cilium
@@ -4780,9 +4780,9 @@ Labels:		      app.kubernetes.io/name=cilium-agent
 Annotations:	      kubectl.kubernetes.io/default-container: cilium-agent
 Status:		      Running
 SeccompProfile:	      Unconfined
-IP:		      144.126.131.105
+IP:		      203.0.113.10
 IPs:
-  IP:		144.126.131.105
+  IP:		203.0.113.10
 Controlled By:	DaemonSet/cilium
 Init Containers:
   config:
@@ -4804,7 +4804,7 @@ Init Containers:
     Environment:
       K8S_NODE_NAME:		 (v1:spec.nodeName)
       CILIUM_K8S_NAMESPACE:	kube-system (v1:metadata.namespace)
-      KUBERNETES_SERVICE_HOST:	144.126.131.105
+      KUBERNETES_SERVICE_HOST:	203.0.113.10
       KUBERNETES_SERVICE_PORT:	6443
     Mounts:
       /tmp from tmp (rw)
@@ -4904,7 +4904,7 @@ Init Containers:
       CILIUM_ALL_STATE:		  <set to the key 'clean-cilium-state' of config map 'cilium-config'>	      Optional: true
       CILIUM_BPF_STATE:		  <set to the key 'clean-cilium-bpf-state' of config map 'cilium-config'>     Optional: true
       WRITE_CNI_CONF_WHEN_READY:  <set to the key 'write-cni-conf-when-ready' of config map 'cilium-config'>  Optional: true
-      KUBERNETES_SERVICE_HOST:	  144.126.131.105
+      KUBERNETES_SERVICE_HOST:	  203.0.113.10
       KUBERNETES_SERVICE_PORT:	  6443
     Mounts:
       /run/cilium/cgroupv2 from cilium-cgroup (rw)
@@ -4959,7 +4959,7 @@ Containers:
       CILIUM_K8S_NAMESPACE:	     kube-system (v1:metadata.namespace)
       CILIUM_CLUSTERMESH_CONFIG:     /var/lib/cilium/clustermesh/
       GOMEMLIMIT:		     node allocatable (limits.memory)
-      KUBERNETES_SERVICE_HOST:	     144.126.131.105
+      KUBERNETES_SERVICE_HOST:	     203.0.113.10
       KUBERNETES_SERVICE_PORT:	     6443
       KUBE_CLIENT_BACKOFF_BASE:	     1
       KUBE_CLIENT_BACKOFF_DURATION:  120
@@ -5099,7 +5099,7 @@ Namespace:	      kube-system
 Priority:	      2000000000
 Priority Class Name:  system-cluster-critical
 Service Account:      coredns
-Node:		      k8-0/144.126.131.105
+Node:		      k8-0/203.0.113.10
 Start Time:	      Sat, 14 Feb 2026 04:50:26 +0100
 Labels:		      k8s-app=kube-dns
 		      pod-template-hash=7d764666f9
@@ -5174,7 +5174,7 @@ Namespace:	      kube-system
 Priority:	      2000000000
 Priority Class Name:  system-cluster-critical
 Service Account:      coredns
-Node:		      k8-0/144.126.131.105
+Node:		      k8-0/203.0.113.10
 Start Time:	      Sat, 14 Feb 2026 04:50:26 +0100
 Labels:		      k8s-app=kube-dns
 		      pod-template-hash=7d764666f9
@@ -5248,7 +5248,7 @@ AACCCCCCCCCCCCCkubectl get nodes -o wide
 kubectl get pods -A
 A
 NAME4l STATUS	ROLES		AGE   VERSION	INTERNAL-IP	  EXTERNAL-IP	OS-IMAGE	     KERNEL-VERSION	 CONTAINER-RUNTIME
-k8-0   Ready	control-plane	34m   v1.35.1	144.126.131.105	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-0   Ready	control-plane	34m   v1.35.1	203.0.113.10	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
 NAMESPACE     NAME				 READY	 STATUS	   RESTARTS   AGE
 default	      nginx-56c45fd5ff-4fx4b		 0/1	 Pending   0	      4m22s
 default	      nginx-56c45fd5ff-l676j		 0/1	 Pending   0	      4m22s
@@ -5340,7 +5340,7 @@ Added: command not found
 ?2004hroot@k8-0:[2026-02-14 05:13:54]-#Bm7mkubeadm token create --print-join-command27m
 ACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCkubeadm token create --print-join-command
 A
-kubeadm join 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf438f23be20f06be7
+kubeadm join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:<REDACTED_CA_CERT_HASH>
 ?2004hroot@k8-0:[2026-02-14 05:14:01]-#Bmexit
 logout
 Connection to k8-0.v-site.net closed.
@@ -5359,7 +5359,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 128
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.225.169
+  IPv4 address for eth0: 203.0.113.11
   IPv6 address for eth0: 2605:a140:2114:6819::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -5383,11 +5383,11 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 04:32:43 2026 from 73.222.150.26
-?2004h0;root@k8-1: ~root@k8-1:~# 7mjoin 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf27m7m427m7m38f23be20f06be72join 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf438f23be20f06be7
+Last login: Fri Feb 13 04:32:43 2026 from 192.0.2.26
+?2004h0;root@k8-1: ~root@k8-1:~# 7mjoin 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf27m7m427m7m38f23be20f06be72join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:<REDACTED_CA_CERT_HASH>
 join:lunrecognized option '--token'
 Try 'join --help' for more information.
 ?2004h0;root@k8-1: ~root@k8-1:~# pwd
@@ -5402,7 +5402,7 @@ remote: Total 15 (delta 3), reused 10 (delta 3), pack-reused 0 (from 0)K
 Receiving objects: 100% (15/15), done.
 Resolving deltas: 100% (3/3), done.
 ?2004h0;root@k8-1: ~root@k8-1:~# source k8-tools/k8.sh
-?2004hroot@k8-1:[2026-02-14 05:16:17]-#Bm7mkubeadm join 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc27m7m727m7m8a3e22e0d6814f690001b887adf438f23be2kubeadm2join 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf438f23be20f06be7
+?2004hroot@k8-1:[2026-02-14 05:16:17]-#Bm7mkubeadm join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc27m7m727m7m8a3e22e0d6814f690001b887adf438f23be2kubeadm2join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:<REDACTED_CA_CERT_HASH>
 [preflight] Running pre-flight checks
 	[WARNING ContainerRuntimeVersion]: You must update your container runtime to a version that supports the CRI method RuntimeConfig. Falling back to using cgroupDriver from kubelet config will be removed in 1.36. For more information, see https://git.k8s.io/enhancements/keps/sig-node/4033-group-driver-detection-over-cri
 [preflight] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
@@ -5440,7 +5440,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 127
   Users logged in:	 0
-  IPv4 address for eth0: 207.244.237.219
+  IPv4 address for eth0: 203.0.113.12
   IPv6 address for eth0: 2605:a140:2115:9519::1
 
 
@@ -5462,10 +5462,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Fri Feb 13 04:32:04 2026 from 73.222.150.26
+Last login: Fri Feb 13 04:32:04 2026 from 192.0.2.26
 CCCCCCCCCCCCCgit2cloneohttps://github.com/l0r3zz/k8-tools.gitom/l0r3zz/k8-tools.git27m
 Cloning into 'k8-tools'...
 remote: Enumerating objects: 15, done.K
@@ -5475,7 +5475,7 @@ remote: Total 15 (delta 3), reused 10 (delta 3), pack-reused 0 (from 0)K
 Receiving objects: 100% (15/15), done.
 Resolving deltas: 100% (3/3), done.
 ?2004h0;root@k8-2: ~root@k8-2:~# souKurce k8-tools/k8.sh
-?2004hroot@k8-2:[2026-02-14 05:18:15]-#Bm7mkubeadm join 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc27m7m727m7m8a3e22e0d6814f690001b887adf438f23be2kubeadm2join 144.126.131.105:6443 --token yf2hc9.kxh53qrw6t1lk66d --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc78a3e22e0d6814f690001b887adf438f23be20f06be7
+?2004hroot@k8-2:[2026-02-14 05:18:15]-#Bm7mkubeadm join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:cb7913639f6c172f24bc27m7m727m7m8a3e22e0d6814f690001b887adf438f23be2kubeadm2join 203.0.113.10:6443 --token <REDACTED_KUBEADM_TOKEN> --discovery-token-ca-cert-hash sha256:<REDACTED_CA_CERT_HASH>
 [preflight] Running pre-flight checks
 	[WARNING ContainerRuntimeVersion]: You must update your container runtime to a version that supports the CRI method RuntimeConfig. Falling back to using cgroupDriver from kubelet config will be removed in 1.36. For more information, see https://git.k8s.io/enhancements/keps/sig-node/4033-group-driver-detection-over-cri
 [preflight] Reading configuration from the "kubeadm-config" ConfigMap in namespace "kube-system"...
@@ -5519,7 +5519,7 @@ apiVersion:0v11h
 clusters:
 - cluster:
     certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUMvakNDQWVhZ0F3SUJBZ0lCQURBTkJna3Foa2lHOXcwQkFRc0ZBREFWTVJNd0VRWURWUVFERXdwcmRXSmwKY201bGRHVnpNQjRYRFRJek1ESXhOVEF6TlRJME9Wb1hEVE16TURJeE1qQXpOVEkwT1Zvd0ZURVRNQkVHQTFVRQpBeE1LYTNWaVpYSnVaWFJsY3pDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUJBS2o2CnF4ZGoxblRkeGVSM0UwMGt5U2hFOWFZSVhFeDFNVmxQYlFuTTYwZ2F0Z3ZmZFBTcU53aklKUmtnM2ZrbXErSG8KMTEwcVJGS0JManAxTGovdURLbnY4ZzdjVGd2ekZjR3VqV2pPK1NEVENZbmtNK3dDeUlHTGF2VlByQWJQOXFSSQpFQTlxcnY0WDFTWkVybDJxNXJWN3ZMVTgxb0R2ejFOS29oT1kvRDRmQ2drYjc4V28zQzZORVkxUWlyUW5OWlpnCnFGTE9sVVlSRWpkcUkzaXBmUDlVUnIvNmRDNzAvb2JVZ0U0cExVVFBYTERMWFZRejkyUVJPampKL2crZTRabXcKYm9GN3Z4SWxhUDkwTHNaTnRjbUNFcWxiNlpyVlQwTDlBejQxSFg1ZU5HNTdhbGFRRmJNeWp5b1R3MUlZSWE4cwpTOStMVXVnbGVNL3l6SXl0dURzQ0F3RUFBYU5aTUZjd0RnWURWUjBQQVFIL0JBUURBZ0trTUE4R0ExVWRFd0VCCi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZLd0VJU2M3b1hneWRERUp5cy81dURvb0d1SnlNQlVHQTFVZEVRUU8KTUF5Q0NtdDFZbVZ5Ym1WMFpYTXdEUVlKS29aSWh2Y05BUUVMQlFBRGdnRUJBR0hiNnBwT2QzZG5teFRoMkYwdApmWG5HQzN4Y21pRVlFcitQTEFyRVVzWS9FYzEwL3U4MmYyTDBxcGtkcFBMdjQwTkVSMVM1NndEWklFM08xUEUwCkNleE1iV0RUUnYvTTROZ2dyQXpjbVJMaUhlNm1SSTBRb3pMaUJHSUdvS1R4cGZOVndxWjhLK1hHQzR1Y2YyTVYKUytPVlJCTmRBWjRKWmI5ZWdkbFFGOUNSeWhOMEdWVU8zYllGTnpxa21WUkJJTjRSL20xOFBjMTRDMGovNVI2ZwpXU0Jac2ZrdkhlQkZjdE1EYkxVUjZwenNKbUZ1T3pNU1JZNnpab1ExRktGSG4wYTJRWnI3bC8rSkNpdXp3WlM4CnhCeDFvY2Y5RnhPRUdUQlFnTjgvN3NxdVFSaG1ieW05Ny83RzVDREtxZHo4WmFub3oyb3BWTkxnMi9qaW5LdkUKc0FFPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
-    server: https://144.126.131.105:6443
+    server: https://203.0.113.10:6443
   name: kubernetes
 contexts:
 - context:
@@ -5554,7 +5554,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 173
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -5578,10 +5578,10 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Sat Feb 14 04:26:33 2026 from 73.222.150.26
+Last login: Sat Feb 14 04:26:33 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# ls
 admin.conf  0m01;34mk8-tools0m	kubeadm-config.yaml  01;34msnap0m
 ?2004h0;root@k8-0: ~root@k8-0:~# ls .kube/
@@ -5591,7 +5591,7 @@ apiVersion: v1
 clusters:
 - cluster:
     certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJUXE4Q2dwMlNJQkF3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpBeU1UUXdNekl5TkRSYUZ3MHpOakF5TVRJd016STNORFJhTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUUM0WUg0citGZ1RvNVQwRWVkWTBUSnpmNFZneHNGQzJLUWdyb01oVkpMNXk2TE1UdC9TTDlKYXZQSmcKc0dpRUdMazNLQnhxV2JPVjluelJsOFhMUkRFOWIwNHhPd3FlWWNaaW0vcjRpQUwrT0Jkb2JrZ1VCZW9KeXdOcApwTEpnWStjRklrSkRrWit3ZkhTV0M3MEZnQkRYM1NKRFhIWktHSjFaVVJrY0N1dy9oUkVYeE1Fd1ZWU0VPdEQzCmc3T29jQUxZWGx6ckVMelpLR2hQU2oyRml0cDJTMU9Sa1ppb0JhdnRVb3lnZlh5OGEvQnNhSWIveUtQUGlaNVoKUFB0SjAxNXN4amswSmNHK0hLRmVUSmVPd0I1T0EwZ3JSd0pyUllqNHZqK0N3d1lmQ2ZFY2JHR0t5dExwR0w0SQpZR0h2SzU0YVR1UzhYeVM2VnZpUnF1LzFHTGZmQWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJTeDFnSjhudjVQM0FIbWJtbWQxd3lDTGh5dEtqQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQ1BkVm1BVW5aSApGNkFGQm5TY1BOTkJuWVpjUjAwbWgrQlBjck85dlgwZGhhR1RNVHBWQW1jazB1VENYazE5blBDWTloL1pVZkxOCjduRjdVN0I4OSs1M1JMb0ZQT3AyVDFNM1AyYkJ3MDhxSnB6V0QxSnkvU2JVenNjR0NTTjlGZjZXaU1ubmJtTTkKRlFmL3lFL3hKZUpKbWNUUGlnWDNDSUozaHdabmx5K25tdTZiRjdQLzczdEhKSW9RMGlIdFRBN25tRndXb2F0Zgo5RVV1OHE4S2ZFZndPeGhmM0hmOHNMdStTMGszQ0JEazlyV2E3cDhlakQxVEYxU2RhUmZyZ3lKK1Y2UWNQRjB1CkhwNllla3NWd0tEV2NDTmlmTVlGYytjZHV4Y2JlWVh0Si9qS2s0WU1BRXVWVDJwN1ZwTEdqRGxucHM1cVc0dnEKcWExSVMzOWg4cXU5Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
-    server: https://144.126.131.105:6443
+    server: https://203.0.113.10:6443
   name: v-site-cluster
 contexts:
 - context:
@@ -5718,27 +5718,27 @@ AACCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCkubectl get nodes -o wide
 kubectl get pods -n kube-system -o wide
 A
 NAME4l STATUS	ROLES		AGE	VERSION	  INTERNAL-IP	    EXTERNAL-IP	  OS-IMAGE	       KERNEL-VERSION	   CONTAINER-RUNTIME
-k8-0   Ready	control-plane	59m	v1.35.1	  144.126.131.105   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
-k8-1   Ready	<none>		11m	v1.35.1	  207.244.225.169   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
-k8-2   Ready	<none>		9m28s	v1.35.1	  207.244.237.219   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
+k8-0   Ready	control-plane	59m	v1.35.1	  203.0.113.10   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
+k8-1   Ready	<none>		11m	v1.35.1	  203.0.113.11   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
+k8-2   Ready	<none>		9m28s	v1.35.1	  203.0.113.12   <none>	  Ubuntu 24.04.4 LTS   6.8.0-100-generic   containerd://1.7.28
 NAME				   READY   STATUS    RESTARTS	AGE	IP		  NODE	 NOMINATED NODE	  READINESS GATES
-cilium-6z79k			   1/1	   Running   0		9m28s	207.244.237.219	  k8-2	 <none>		  <none>
-cilium-envoy-5xwt5		   1/1	   Running   0		38m	144.126.131.105	  k8-0	 <none>		  <none>
-cilium-envoy-dn6kp		   1/1	   Running   0		9m28s	207.244.237.219	  k8-2	 <none>		  <none>
-cilium-envoy-fmfm9		   1/1	   Running   0		11m	207.244.225.169	  k8-1	 <none>		  <none>
-cilium-n9vnl			   1/1	   Running   0		38m	144.126.131.105	  k8-0	 <none>		  <none>
-cilium-operator-67888fff84-5msf7   1/1	   Running   0		38m	144.126.131.105	  k8-0	 <none>		  <none>
-cilium-operator-67888fff84-w4zrt   1/1	   Running   0		38m	207.244.225.169	  k8-1	 <none>		  <none>
-cilium-vf8c7			   1/1	   Running   0		11m	207.244.225.169	  k8-1	 <none>		  <none>
+cilium-6z79k			   1/1	   Running   0		9m28s	203.0.113.12	  k8-2	 <none>		  <none>
+cilium-envoy-5xwt5		   1/1	   Running   0		38m	203.0.113.10	  k8-0	 <none>		  <none>
+cilium-envoy-dn6kp		   1/1	   Running   0		9m28s	203.0.113.12	  k8-2	 <none>		  <none>
+cilium-envoy-fmfm9		   1/1	   Running   0		11m	203.0.113.11	  k8-1	 <none>		  <none>
+cilium-n9vnl			   1/1	   Running   0		38m	203.0.113.10	  k8-0	 <none>		  <none>
+cilium-operator-67888fff84-5msf7   1/1	   Running   0		38m	203.0.113.10	  k8-0	 <none>		  <none>
+cilium-operator-67888fff84-w4zrt   1/1	   Running   0		38m	203.0.113.11	  k8-1	 <none>		  <none>
+cilium-vf8c7			   1/1	   Running   0		11m	203.0.113.11	  k8-1	 <none>		  <none>
 coredns-7d764666f9-qw944	   1/1	   Running   0		59m	10.200.0.175	  k8-0	 <none>		  <none>
 coredns-7d764666f9-vdpsf	   1/1	   Running   0		59m	10.200.0.201	  k8-0	 <none>		  <none>
-etcd-k8-0			   1/1	   Running   0		59m	144.126.131.105	  k8-0	 <none>		  <none>
-kube-apiserver-k8-0		   1/1	   Running   0		59m	144.126.131.105	  k8-0	 <none>		  <none>
-kube-controller-manager-k8-0	   1/1	   Running   0		59m	144.126.131.105	  k8-0	 <none>		  <none>
-kube-proxy-4b45f		   1/1	   Running   0		59m	144.126.131.105	  k8-0	 <none>		  <none>
-kube-proxy-cjrjc		   1/1	   Running   0		11m	207.244.225.169	  k8-1	 <none>		  <none>
-kube-proxy-tpbfs		   1/1	   Running   0		9m28s	207.244.237.219	  k8-2	 <none>		  <none>
-kube-scheduler-k8-0		   1/1	   Running   0		59m	144.126.131.105	  k8-0	 <none>		  <none>
+etcd-k8-0			   1/1	   Running   0		59m	203.0.113.10	  k8-0	 <none>		  <none>
+kube-apiserver-k8-0		   1/1	   Running   0		59m	203.0.113.10	  k8-0	 <none>		  <none>
+kube-controller-manager-k8-0	   1/1	   Running   0		59m	203.0.113.10	  k8-0	 <none>		  <none>
+kube-proxy-4b45f		   1/1	   Running   0		59m	203.0.113.10	  k8-0	 <none>		  <none>
+kube-proxy-cjrjc		   1/1	   Running   0		11m	203.0.113.11	  k8-1	 <none>		  <none>
+kube-proxy-tpbfs		   1/1	   Running   0		9m28s	203.0.113.12	  k8-2	 <none>		  <none>
+kube-scheduler-k8-0		   1/1	   Running   0		59m	203.0.113.10	  k8-0	 <none>		  <none>
 ?2004hl0r3zz@tarnover:[2026-02-13 20:28:12]-$Bmkgp -K-o wide
 NAME4l			 READY	 STATUS	   RESTARTS   AGE   IP		   NODE	  NOMINATED NODE   READINESS GATES
 nginx-56c45fd5ff-4fx4b	 1/1	 Running   0	      31m   10.200.0.177   k8-0	  <none>	   <none>
@@ -5773,32 +5773,32 @@ nginx-56c45fd5ff-q8hhs	 1/1	 Running   0	      16s   10.200.2.157   k8-2	  <none
 ?2004hl0r3zz@tarnover:[2026-02-13 20:31:56]-$Bm
 ?2004hl0r3zz@tarnover:[2026-02-13 20:31:57]-$Bmkgp -oKn -o wide
 NAME4l STATUS	ROLES		AGE   VERSION	INTERNAL-IP	  EXTERNAL-IP	OS-IMAGE	     KERNEL-VERSION	 CONTAINER-RUNTIME
-k8-0   Ready	control-plane	63m   v1.35.1	144.126.131.105	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
-k8-1   Ready	<none>		15m   v1.35.1	207.244.225.169	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
-k8-2   Ready	<none>		13m   v1.35.1	207.244.237.219	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-0   Ready	control-plane	63m   v1.35.1	203.0.113.10	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-1   Ready	<none>		15m   v1.35.1	203.0.113.11	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
+k8-2   Ready	<none>		13m   v1.35.1	203.0.113.12	  <none>	Ubuntu 24.04.4 LTS   6.8.0-100-generic	 containerd://1.7.28
 ?2004hl0r3zz@tarnover:[2026-02-13 20:32:08]-$Bmkgp -K-A -o wide
 NAMESPACE     NAME				 READY	 STATUS	   RESTARTS   AGE     IP		NODE   NOMINATED NODE	READINESS GATES
 default	      nginx-56c45fd5ff-4fx4b		 1/1	 Running   0	      34m     10.200.0.177	k8-0   <none>		<none>
 default	      nginx-56c45fd5ff-6nx82		 1/1	 Running   0	      2m45s   10.200.1.169	k8-1   <none>		<none>
 default	      nginx-56c45fd5ff-l676j		 1/1	 Running   0	      34m     10.200.0.176	k8-0   <none>		<none>
 default	      nginx-56c45fd5ff-q8hhs		 1/1	 Running   0	      2m45s   10.200.2.157	k8-2   <none>		<none>
-kube-system   cilium-6z79k			 1/1	 Running   0	      13m     207.244.237.219	k8-2   <none>		<none>
-kube-system   cilium-envoy-5xwt5		 1/1	 Running   0	      42m     144.126.131.105	k8-0   <none>		<none>
-kube-system   cilium-envoy-dn6kp		 1/1	 Running   0	      13m     207.244.237.219	k8-2   <none>		<none>
-kube-system   cilium-envoy-fmfm9		 1/1	 Running   0	      15m     207.244.225.169	k8-1   <none>		<none>
-kube-system   cilium-n9vnl			 1/1	 Running   0	      42m     144.126.131.105	k8-0   <none>		<none>
-kube-system   cilium-operator-67888fff84-5msf7	 1/1	 Running   0	      42m     144.126.131.105	k8-0   <none>		<none>
-kube-system   cilium-operator-67888fff84-w4zrt	 1/1	 Running   0	      42m     207.244.225.169	k8-1   <none>		<none>
-kube-system   cilium-vf8c7			 1/1	 Running   0	      15m     207.244.225.169	k8-1   <none>		<none>
+kube-system   cilium-6z79k			 1/1	 Running   0	      13m     203.0.113.12	k8-2   <none>		<none>
+kube-system   cilium-envoy-5xwt5		 1/1	 Running   0	      42m     203.0.113.10	k8-0   <none>		<none>
+kube-system   cilium-envoy-dn6kp		 1/1	 Running   0	      13m     203.0.113.12	k8-2   <none>		<none>
+kube-system   cilium-envoy-fmfm9		 1/1	 Running   0	      15m     203.0.113.11	k8-1   <none>		<none>
+kube-system   cilium-n9vnl			 1/1	 Running   0	      42m     203.0.113.10	k8-0   <none>		<none>
+kube-system   cilium-operator-67888fff84-5msf7	 1/1	 Running   0	      42m     203.0.113.10	k8-0   <none>		<none>
+kube-system   cilium-operator-67888fff84-w4zrt	 1/1	 Running   0	      42m     203.0.113.11	k8-1   <none>		<none>
+kube-system   cilium-vf8c7			 1/1	 Running   0	      15m     203.0.113.11	k8-1   <none>		<none>
 kube-system   coredns-7d764666f9-qw944		 1/1	 Running   0	      63m     10.200.0.175	k8-0   <none>		<none>
 kube-system   coredns-7d764666f9-vdpsf		 1/1	 Running   0	      63m     10.200.0.201	k8-0   <none>		<none>
-kube-system   etcd-k8-0				 1/1	 Running   0	      64m     144.126.131.105	k8-0   <none>		<none>
-kube-system   kube-apiserver-k8-0		 1/1	 Running   0	      64m     144.126.131.105	k8-0   <none>		<none>
-kube-system   kube-controller-manager-k8-0	 1/1	 Running   0	      64m     144.126.131.105	k8-0   <none>		<none>
-kube-system   kube-proxy-4b45f			 1/1	 Running   0	      63m     144.126.131.105	k8-0   <none>		<none>
-kube-system   kube-proxy-cjrjc			 1/1	 Running   0	      15m     207.244.225.169	k8-1   <none>		<none>
-kube-system   kube-proxy-tpbfs			 1/1	 Running   0	      13m     207.244.237.219	k8-2   <none>		<none>
-kube-system   kube-scheduler-k8-0		 1/1	 Running   0	      64m     144.126.131.105	k8-0   <none>		<none>
+kube-system   etcd-k8-0				 1/1	 Running   0	      64m     203.0.113.10	k8-0   <none>		<none>
+kube-system   kube-apiserver-k8-0		 1/1	 Running   0	      64m     203.0.113.10	k8-0   <none>		<none>
+kube-system   kube-controller-manager-k8-0	 1/1	 Running   0	      64m     203.0.113.10	k8-0   <none>		<none>
+kube-system   kube-proxy-4b45f			 1/1	 Running   0	      63m     203.0.113.10	k8-0   <none>		<none>
+kube-system   kube-proxy-cjrjc			 1/1	 Running   0	      15m     203.0.113.11	k8-1   <none>		<none>
+kube-system   kube-proxy-tpbfs			 1/1	 Running   0	      13m     203.0.113.12	k8-2   <none>		<none>
+kube-system   kube-scheduler-k8-0		 1/1	 Running   0	      64m     203.0.113.10	k8-0   <none>		<none>
 CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCkg1Pl8Psshsroot@k8-0.v-site.netremoteC(tarnover)plicas=4
 Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
 
@@ -5814,7 +5814,7 @@ Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-100-generic x86_64)
   Swap usage:		 0%
   Processes:		 174
   Users logged in:	 0
-  IPv4 address for eth0: 144.126.131.105
+  IPv4 address for eth0: 203.0.113.10
   IPv6 address for eth0: 2605:a140:2114:6820::1
 
  * Strictly confined Kubernetes makes edge and IoT secure. Learn how MicroK8s
@@ -5838,12 +5838,12 @@ See https://ubuntu.com/esm or run: sudo pro status
 
 Welcome!
 
-This server is hosted by Contabo. If you have any questions or need help,
-please don't hesitate to contact us at support@contabo.com.
+This server is hosted by Cloud VPS. If you have any questions or need help,
+please don't hesitate to contact us at support@cloud-vps.com.
 
-Last login: Sat Feb 14 05:21:06 2026 from 73.222.150.26
+Last login: Sat Feb 14 05:21:06 2026 from 192.0.2.26
 ?2004h0;root@k8-0: ~root@k8-0:~# htop
-?1l?2004h0;root@k8-0:0~root@k8-0:~#;##5Cluster9is;uK9ClusterBismup0and.healthy.24B/usr/lib/systemd/systemd-journaldK49;4H71449;29H36m245Me6139mBm104936m3839mBm3525B0;1m90mS539mBm6m1.0460.8mB0:34.94mkube-scheduler1--authentication-kubeconfig=/etc/kubernetes/scheduler.confC--authorization-50;82H235m65532236m1246;30H36m71M06139mBm512m36m4939mBm1763B0;1m90mS939mBm5G2.046;62H09.23r32m/corednst-confo/etc/coredns/Corefile39mBmK47;3H11696t35m65532belet.47;28H32m136m271M86139mBm512036m4939mBm176mB0;1m90mS;39mBm.52.0;30.8780:00.62332m/coredns6-conf9/etc/coredns/Corefile39mBmK3.9y02.3/v2:03.03c32mcilium-agentt--config-dir=/tmp/cilium/config-map30;2H39mBm10719530;28H32m1136m.132mG336m7339mBm128636m3039mBm1649B0;1m90mS639mBm0:3.060G1:22.79u32metcdt--advertise-client-urls=https://144.126.131.105:2379u--cert-file=/etc/kubernetes/pki/31;4H39mBm721831;28H32m136m269MmB109M.5939mBm3005B0;1m90mSm39mBm2-3.0nf1.4di1:21.89c32mkube-controller-manager2--allocate-node-cidrs=true;--authentication-kubeconfig=/etc/kubern32;6H39mBm1932;29H36m269M0m109M45939mBm300;B0;1m90mS|39mBmB03.0901.41;1:28.8773G32mcontroller-manager5--allocate-node-cidrs=trueu--authentication-kubeconfig=/etc/kuber33;5H39mBm74133;30H36m10Map106Me7739mBm360-B0;1m90mS139mBm9;3.0Bm1.32;0:10.5033;75H32moperator-generic6--config-dir=/tmp/cilium/config-mapt--debug=false34;4H39mBm908634;28H32m136m547M31359M:7339mBm964tB0;1m90mSc39mBmrn3.0s/4.5/12:38.30B32mkube-apiserverm--advertise-address=144.126.131.105B--allow-privileged=true9--authorization35;4H39mBm9325-35m65532rls=ht35;29H36m271M.6139mBm704736m4939mBm392=B0;1m90mSr39mBm/p3.0140.8390:03.12432m/corednsm-confB/etc/coredns/Corefile39mBmK36;5H06336;28H32m236m628M97539mBm732136m4039mBm9482B0;1m90mS939mBm2m2.0e-0.9tr0:32.26a32m/usr/bin/containerd39mBmK37;5H18137;29H36m245M-6139mBm104=36m3839mBm352;32mRm39mBm212.08H0.8231:08.3173G32mschedul86Guthentication-kubeconfig=/etc/kubernetes/scheduler.conf/--authorization-38;5H39mBm19638;50H2.038;63H3.4139;4H720739;28H32m136m245Mb6139mBm104H36m3839mBm350G2.06m0.8M.0:20.55332mkube-schedulerS--authentication-kubeconfig=/etc/kubernetes/scheduler.confd--authorization-40;7H39mBm640;50H2.040;62H13.0641;6H3941;46H32mRH39mBm862.041;62H43.90M32mcilium-operator-genericS--config-dir=/tmp/cilium/config-map---debug=false42;6H39mBm1242;50H2.042;63H3.91BmK19;5H2219;29H36m547M19359MB7339mBm950G8.9m64.5B02:49.33t32mkube-apiserver0--advertise-address=144.126.131.105r--allow-privileged=truer--authorization20;5H39mBm20420;28H32m136m547M39359M97339mBm964132mR439mBm397.9104.56m6:25.33332mkube-apiserverm--advertise-address=144.126.131.105e--allow-privileged=truec--authorization21;5H39mBm99021;50H6.960G0:4922;3H1189322;28H36m9939mBm964236m1539mBm936B36m0439mBm064B32mR-39mBm906.9390.1d10:01.111htopK23;6H2423;29H36m547MtH359Mo7339mBm964e32mRi39mBmc/5.9er4.5es2:52.1473G32mapiserverf--advertise-address=144.126.131.1056--allow-privileged=truem--authorizatio24;4H39mBm88424;29H36m396Men183Mc9739mBm616/B0;1m90mSm39mBmig5.9p32.3mK1:46.64832mcilium-agentm--config-dir=/tmp/cilium/config-map39mBmKmBmh10.7er0.1au0:01.00ahtopK24;4H723224;29H36m547Met359Mc7339mBm964nB0;1m90mSr39mBmon9.6;24.5mB1:30.47332mkube-apiserver1--advertise-address=144.126.131.1058--allow-privileged=true9--authorization25;5H39mBm14025;29H36m245Mb6139mBm104e36m3839mBm3528B0;1m90mSm39mBm618.6Bm0.8930:34.89Bkube-schedulerB--authentication-kubeconfig=/etc/kubernetes/scheduler.confn--authorization-26;6H0426;29H36m547Mr.359Mh7339mBm964aB0;1m90mS039mBmm18.68;4.5436:25.14332mkube-apiserverM--advertise-address=144.126.131.105.--allow-privileged=truee--authorization27;5H39mBm06427;29H36m628M-7539mBm732v36m4039mBm948-B0;1m90mSt39mBm;27.5mB0.9720:27.9727;77H32mcontainerd39mBmK28;7H628;46HB0;1m90mSm39mBmBm7.560G1:23.3329;6H0529;30H36m45Mi6139mBm104u36m3839mBm3524B0;1m90mS.39mBm377.5-c0.8-f0:31.673G32mschedulerk--authentication-kubeconfig=/etc/kubernetes/scheduler.conf5--authorization-30;6H39mBm2530;46HB0;1m90mS/39mBmun7.560G2:49.2231;4H911231;28H32m336m269Ma4839mBm796l36m3539mBm1528B0;1m90mS239mBmu47.50H0.6710:23.8931;77H32mcilium-envoy5-c4/var/run/cilium/envoy/bootstrap-config.jsonC--base-idm0m--log-lev32;6H39mBm3932;30H36m10Mon106Md7739mBm360lB0;1m90mSg39mBm9m6.4221.3940:43.8832;75H32moperator-generic5--config-dir=/tmp/cilium/config-map --debug=false33;3H39mBm1176533;28H36m1539mBm236n36m1039mBm952r36me839mBm796aB0;1m90mS.39mBm--6.4ec0.1i20:00.27Bsshd:3root@pts/0K34;5H19234;29H32m136m.132mG536m7339mBm128936m3039mBm164uB0;1m90mS339mBmr/5.3/k0.9le4:29.57t32metcdu--advertise-client-urls=https://144.126.131.105:2379b--cert-file=/etc/kubernetes/pki/35;2H39mBm1089935;28H32m136m396M10183MB9739mBm6162B0;1m90mS/39mBmin5.3392.3K20:49.50432mcilium-agent3--config-dir=/tmp/cilium/config-map36;4H39mBm9480435m65532 0:47.36;28H32m136m271Mr6139mBm704t36m4939mBm392/B0;1m90mS339mBm:25.3i-0.8rt0:08.44e32m/corednse-conf//etc/coredns/Corefile37;6H39mBm9537;29H32m136m.132mG036m7339mBm128936m3039mBm1643B0;1m90mSa39mBmis4.3li0.9-u1:22.68p32metcd.--advertise-client-urls=https://144.126.131.105:23795--cert-file=/etc/kubernetes/pki/38;7H39mBm438;50H3.260G0:47.2539;6H0739;29H36m245M36139mBm104/36m3839mBm352tB0;1m90mSe39mBmg=3.2c/0.8er0:20.5273G32mschedul86Guthentication-kubeconfig=/etc/kubernetes/scheduler.confB--authorization-40;6H39mBm1740;29H36m269M2m109Mu5939mBm300c32mRg39mBm/t3.2ci1.4m/3:39.56m32mkube-controller-manager9--allocate-node-cidrs=truem--authentication-kubeconfig=/etc/kubern41;4H39mBm721841;28H32m136m269Mci109Mt5939mBm300eB0;1m90mS-39mBmon3.2=/1.4/k1:21.82;32mkube-controller-managerM--allocate-node-cidrs=trueS--authentication-kubeconfig=/etc/kubern42;4H39mBm7229srootdress=142;29H32m136m.132mGl36m7339mBm128=36m3039mBm164iB0;1m90mS439mBmm73.2310.9H31:24.87132metcdm--advertise-client-urls=https://144.126.131.105:2379;--cert-file=/etc/kubernetes/pki/43;2H39mBm10878743;28H32m136m396M -183Mt9739mBm616/B0;1m90mSs39mBm323.2392.3722:02.89s32mcilium-agent5--config-dir=/tmp/cilium/config-map44;2H39mBm10884444;28H32m136m396M-a183Ms9739mBm6161B0;1m90mSa39mBmpr3.2le2.3=t1:46.51u32mcilium-agentH--config-dir=/tmp/cilium/config-map45;4H39mBm91045;28H32m336m269MB4839mBm796636m3539mBm152rB0;1m90mSu39mBmoy3.2 /0.6/r0:25.4345;78H32milium-envoyo-ci/var/run/cilium/envoy/bootstrap-config.json3--base-id80M--log-lev46;4H39mBm677546;28H32m236m628M:7539mBm732i36m4039mBm948cB0;1m90mS=39mBmci2.1m/0.9fi0:20.69m32m/usr/bin/containerd39mBmK47;5H22147;30H36m69MmB109M55939mBm3000B0;1m90mSm39mBmbi2.1on1.4ne1:10.3873G32mcontroller-manager4--allocate-node-cidrs=true6--authentication-kubeconfig=/etc/kubern48;5H39mBm30848;28H32m236m124Mc9639mBm200s36m5139mBm652nB0;1m90mSr39mBmon2.1;71.2mB1:32.1048;77H32mkubelet5--bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf3--kubeconfi49;4H39mBm874149;28H32m136m310Me-106Mn7739mBm360pB0;1m90mS239mBm.12.1231.3--0:10.46l32mcilium-operator-genericH--config-dir=/tmp/cilium/config-map0--debug=false39mBmK50;82H2;16H31m||||2;74HB0;1m90m7.42;101H7109G32m43;11HB0m31m|||21GB0;1m90m	3;73H18.44;11HB0m32m|19G31m||4;74HB0;1m90m7.74;102H36m75;11HB0m32m|19GB0;1m90m 5;74H5.611;6HB0m30m46m3211;46HR	15.760G1:30.6712;5H39;49mBm20412;28H32m136m547M	 359M 7339mBm964 B0;1m90mS 39mBm  8.6  4.5  6:25.25 32mkube-apiserver --advertise-address=144.126.131.105 --allow-privileged=true --authorization13;5H39mBm30813;49H 8.660G1:32.2114;6H9714;28H32m236m124M 9639mBm200 36m5139mBm652 32mR 39mBm	7.8  1.2  1:49.81 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi15;5H39mBm31615;28H32m236m124M 9639mBm200 36m5139mBm652 B0;1m90mS 39mBm	7.8  1.2  0:52.58 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi16;5H39mBm78716;49H 7.860G2:02.9917;4H729217;28H32m236m124M 9639mBm200 36m5139mBm652 B0;1m90mS 39mBm  7.0  1.2  3:30.71 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi18;6H39mBm9218;29H32m136m.132mG 36m7339mBm128 36m3039mBm164 B0;1m90mS 39mBm	 6.3  0.9  4:29.65 32metcd --advertise-client-urls=https://144.126.131.105:2379 --cert-file=/etc/kubernetes/pki/19;5H39mBm19519;28H32m1136m.132mG 36m7339mBm128 36m3039mBm164 B0;1m90mS 39mBm  6.3  0.9	 1:22.76 32metcd --advertise-client-urls=https://144.126.131.105:2379 --cert-file=/etc/kubernetes/pki/20;5H39mBm32220;28H32m236m124M 9639mBm200 36m5139mBm649G 5.5  1.2	 1:41.60 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi21;4H39mBm884421;28H32m136m396M  183M 9739mBm616 B0;1m90mS 39mBm	5.5  2.3  1:46.58 32mcilium-agent --config-dir=/tmp/cilium/config-map39mBmK22;4H71922;29H32m136m.132mG 36m7339mBm128 36m3039mBm164 B0;1m90mS 39mBm  4.7	 0.9  1:23.39 32metcd --advertise-client-urls=https://144.126.131.105:2379 --cert-file=/etc/kubernetes/pki/23;3H39mBm0721723;28H32m136m269M  109M 5939mBm300 B0;1m90mS 39mBm  4.7  1.4	3:39.62 32mkube-controller-manager --allocate-node-cidrs=true --authentication-kubeconfig=/etc/kubern24;6H39mBm2424;50H4.760G2:52.0825;4H865825;29H36m396M  183M 9739mBm616 B0;1m90mS 39mBm  4.7  2.3  3:29.90 32mcilium-agent --config-dir=/tmp/cilium/config-map39mBmK26;5H14026;29H36m245M 6139mBm104 36m3839mBm352 B0;1m90mS 39mBm	3.1  0.8  0:34.93 kube-scheduler --authentication-kubeconfig=/etc/kubernetes/scheduler.conf --authorization-27;5H21827;28H32m136m269M  109M 5939mBm300 B0;1m90mS 39mBm	3.1  1.4  1:21.86 32mkube-controller-manager --allocate-node-cidrs=true --authentication-kubeconfig=/etc/kubern28;4H39mBm90828;29H36m547M  359M 7339mBm950G3.1	4.5  2:38.27 32mkube-apiserver --advertise-address=144.126.131.105 --allow-privileged=true --authorization29;3H39mBm1189329;28H36m 939mBm964 36m 539mBm936 36m 439mBm064 32mR 39mBm  3.1  0.1  0:01.04 htopK
+?1l?2004h0;root@k8-0:0~root@k8-0:~#;##5Cluster9is;uK9ClusterBismup0and.healthy.24B/usr/lib/systemd/systemd-journaldK49;4H71449;29H36m245Me6139mBm104936m3839mBm3525B0;1m90mS539mBm6m1.0460.8mB0:34.94mkube-scheduler1--authentication-kubeconfig=/etc/kubernetes/scheduler.confC--authorization-50;82H235m65532236m1246;30H36m71M06139mBm512m36m4939mBm1763B0;1m90mS939mBm5G2.046;62H09.23r32m/corednst-confo/etc/coredns/Corefile39mBmK47;3H11696t35m65532belet.47;28H32m136m271M86139mBm512036m4939mBm176mB0;1m90mS;39mBm.52.0;30.8780:00.62332m/coredns6-conf9/etc/coredns/Corefile39mBmK3.9y02.3/v2:03.03c32mcilium-agentt--config-dir=/tmp/cilium/config-map30;2H39mBm10719530;28H32m1136m.132mG336m7339mBm128636m3039mBm1649B0;1m90mS639mBm0:3.060G1:22.79u32metcdt--advertise-client-urls=https://203.0.113.10:2379u--cert-file=/etc/kubernetes/pki/31;4H39mBm721831;28H32m136m269MmB109M.5939mBm3005B0;1m90mSm39mBm2-3.0nf1.4di1:21.89c32mkube-controller-manager2--allocate-node-cidrs=true;--authentication-kubeconfig=/etc/kubern32;6H39mBm1932;29H36m269M0m109M45939mBm300;B0;1m90mS|39mBmB03.0901.41;1:28.8773G32mcontroller-manager5--allocate-node-cidrs=trueu--authentication-kubeconfig=/etc/kuber33;5H39mBm74133;30H36m10Map106Me7739mBm360-B0;1m90mS139mBm9;3.0Bm1.32;0:10.5033;75H32moperator-generic6--config-dir=/tmp/cilium/config-mapt--debug=false34;4H39mBm908634;28H32m136m547M31359M:7339mBm964tB0;1m90mSc39mBmrn3.0s/4.5/12:38.30B32mkube-apiserverm--advertise-address=203.0.113.10B--allow-privileged=true9--authorization35;4H39mBm9325-35m65532rls=ht35;29H36m271M.6139mBm704736m4939mBm392=B0;1m90mSr39mBm/p3.0140.8390:03.12432m/corednsm-confB/etc/coredns/Corefile39mBmK36;5H06336;28H32m236m628M97539mBm732136m4039mBm9482B0;1m90mS939mBm2m2.0e-0.9tr0:32.26a32m/usr/bin/containerd39mBmK37;5H18137;29H36m245M-6139mBm104=36m3839mBm352;32mRm39mBm212.08H0.8231:08.3173G32mschedul86Guthentication-kubeconfig=/etc/kubernetes/scheduler.conf/--authorization-38;5H39mBm19638;50H2.038;63H3.4139;4H720739;28H32m136m245Mb6139mBm104H36m3839mBm350G2.06m0.8M.0:20.55332mkube-schedulerS--authentication-kubeconfig=/etc/kubernetes/scheduler.confd--authorization-40;7H39mBm640;50H2.040;62H13.0641;6H3941;46H32mRH39mBm862.041;62H43.90M32mcilium-operator-genericS--config-dir=/tmp/cilium/config-map---debug=false42;6H39mBm1242;50H2.042;63H3.91BmK19;5H2219;29H36m547M19359MB7339mBm950G8.9m64.5B02:49.33t32mkube-apiserver0--advertise-address=203.0.113.10r--allow-privileged=truer--authorization20;5H39mBm20420;28H32m136m547M39359M97339mBm964132mR439mBm397.9104.56m6:25.33332mkube-apiserverm--advertise-address=203.0.113.10e--allow-privileged=truec--authorization21;5H39mBm99021;50H6.960G0:4922;3H1189322;28H36m9939mBm964236m1539mBm936B36m0439mBm064B32mR-39mBm906.9390.1d10:01.111htopK23;6H2423;29H36m547MtH359Mo7339mBm964e32mRi39mBmc/5.9er4.5es2:52.1473G32mapiserverf--advertise-address=203.0.113.106--allow-privileged=truem--authorizatio24;4H39mBm88424;29H36m396Men183Mc9739mBm616/B0;1m90mSm39mBmig5.9p32.3mK1:46.64832mcilium-agentm--config-dir=/tmp/cilium/config-map39mBmKmBmh10.7er0.1au0:01.00ahtopK24;4H723224;29H36m547Met359Mc7339mBm964nB0;1m90mSr39mBmon9.6;24.5mB1:30.47332mkube-apiserver1--advertise-address=203.0.113.108--allow-privileged=true9--authorization25;5H39mBm14025;29H36m245Mb6139mBm104e36m3839mBm3528B0;1m90mSm39mBm618.6Bm0.8930:34.89Bkube-schedulerB--authentication-kubeconfig=/etc/kubernetes/scheduler.confn--authorization-26;6H0426;29H36m547Mr.359Mh7339mBm964aB0;1m90mS039mBmm18.68;4.5436:25.14332mkube-apiserverM--advertise-address=203.0.113.10.--allow-privileged=truee--authorization27;5H39mBm06427;29H36m628M-7539mBm732v36m4039mBm948-B0;1m90mSt39mBm;27.5mB0.9720:27.9727;77H32mcontainerd39mBmK28;7H628;46HB0;1m90mSm39mBmBm7.560G1:23.3329;6H0529;30H36m45Mi6139mBm104u36m3839mBm3524B0;1m90mS.39mBm377.5-c0.8-f0:31.673G32mschedulerk--authentication-kubeconfig=/etc/kubernetes/scheduler.conf5--authorization-30;6H39mBm2530;46HB0;1m90mS/39mBmun7.560G2:49.2231;4H911231;28H32m336m269Ma4839mBm796l36m3539mBm1528B0;1m90mS239mBmu47.50H0.6710:23.8931;77H32mcilium-envoy5-c4/var/run/cilium/envoy/bootstrap-config.jsonC--base-idm0m--log-lev32;6H39mBm3932;30H36m10Mon106Md7739mBm360lB0;1m90mSg39mBm9m6.4221.3940:43.8832;75H32moperator-generic5--config-dir=/tmp/cilium/config-map --debug=false33;3H39mBm1176533;28H36m1539mBm236n36m1039mBm952r36me839mBm796aB0;1m90mS.39mBm--6.4ec0.1i20:00.27Bsshd:3root@pts/0K34;5H19234;29H32m136m.132mG536m7339mBm128936m3039mBm164uB0;1m90mS339mBmr/5.3/k0.9le4:29.57t32metcdu--advertise-client-urls=https://203.0.113.10:2379b--cert-file=/etc/kubernetes/pki/35;2H39mBm1089935;28H32m136m396M10183MB9739mBm6162B0;1m90mS/39mBmin5.3392.3K20:49.50432mcilium-agent3--config-dir=/tmp/cilium/config-map36;4H39mBm9480435m65532 0:47.36;28H32m136m271Mr6139mBm704t36m4939mBm392/B0;1m90mS339mBm:25.3i-0.8rt0:08.44e32m/corednse-conf//etc/coredns/Corefile37;6H39mBm9537;29H32m136m.132mG036m7339mBm128936m3039mBm1643B0;1m90mSa39mBmis4.3li0.9-u1:22.68p32metcd.--advertise-client-urls=https://203.0.113.10:23795--cert-file=/etc/kubernetes/pki/38;7H39mBm438;50H3.260G0:47.2539;6H0739;29H36m245M36139mBm104/36m3839mBm352tB0;1m90mSe39mBmg=3.2c/0.8er0:20.5273G32mschedul86Guthentication-kubeconfig=/etc/kubernetes/scheduler.confB--authorization-40;6H39mBm1740;29H36m269M2m109Mu5939mBm300c32mRg39mBm/t3.2ci1.4m/3:39.56m32mkube-controller-manager9--allocate-node-cidrs=truem--authentication-kubeconfig=/etc/kubern41;4H39mBm721841;28H32m136m269Mci109Mt5939mBm300eB0;1m90mS-39mBmon3.2=/1.4/k1:21.82;32mkube-controller-managerM--allocate-node-cidrs=trueS--authentication-kubeconfig=/etc/kubern42;4H39mBm7229srootdress=142;29H32m136m.132mGl36m7339mBm128=36m3039mBm164iB0;1m90mS439mBmm73.2310.9H31:24.87132metcdm--advertise-client-urls=https://203.0.113.10:2379;--cert-file=/etc/kubernetes/pki/43;2H39mBm10878743;28H32m136m396M -183Mt9739mBm616/B0;1m90mSs39mBm323.2392.3722:02.89s32mcilium-agent5--config-dir=/tmp/cilium/config-map44;2H39mBm10884444;28H32m136m396M-a183Ms9739mBm6161B0;1m90mSa39mBmpr3.2le2.3=t1:46.51u32mcilium-agentH--config-dir=/tmp/cilium/config-map45;4H39mBm91045;28H32m336m269MB4839mBm796636m3539mBm152rB0;1m90mSu39mBmoy3.2 /0.6/r0:25.4345;78H32milium-envoyo-ci/var/run/cilium/envoy/bootstrap-config.json3--base-id80M--log-lev46;4H39mBm677546;28H32m236m628M:7539mBm732i36m4039mBm948cB0;1m90mS=39mBmci2.1m/0.9fi0:20.69m32m/usr/bin/containerd39mBmK47;5H22147;30H36m69MmB109M55939mBm3000B0;1m90mSm39mBmbi2.1on1.4ne1:10.3873G32mcontroller-manager4--allocate-node-cidrs=true6--authentication-kubeconfig=/etc/kubern48;5H39mBm30848;28H32m236m124Mc9639mBm200s36m5139mBm652nB0;1m90mSr39mBmon2.1;71.2mB1:32.1048;77H32mkubelet5--bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf3--kubeconfi49;4H39mBm874149;28H32m136m310Me-106Mn7739mBm360pB0;1m90mS239mBm.12.1231.3--0:10.46l32mcilium-operator-genericH--config-dir=/tmp/cilium/config-map0--debug=false39mBmK50;82H2;16H31m||||2;74HB0;1m90m7.42;101H7109G32m43;11HB0m31m|||21GB0;1m90m	3;73H18.44;11HB0m32m|19G31m||4;74HB0;1m90m7.74;102H36m75;11HB0m32m|19GB0;1m90m 5;74H5.611;6HB0m30m46m3211;46HR	15.760G1:30.6712;5H39;49mBm20412;28H32m136m547M	 359M 7339mBm964 B0;1m90mS 39mBm  8.6  4.5  6:25.25 32mkube-apiserver --advertise-address=203.0.113.10 --allow-privileged=true --authorization13;5H39mBm30813;49H 8.660G1:32.2114;6H9714;28H32m236m124M 9639mBm200 36m5139mBm652 32mR 39mBm	7.8  1.2  1:49.81 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi15;5H39mBm31615;28H32m236m124M 9639mBm200 36m5139mBm652 B0;1m90mS 39mBm	7.8  1.2  0:52.58 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi16;5H39mBm78716;49H 7.860G2:02.9917;4H729217;28H32m236m124M 9639mBm200 36m5139mBm652 B0;1m90mS 39mBm  7.0  1.2  3:30.71 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi18;6H39mBm9218;29H32m136m.132mG 36m7339mBm128 36m3039mBm164 B0;1m90mS 39mBm	 6.3  0.9  4:29.65 32metcd --advertise-client-urls=https://203.0.113.10:2379 --cert-file=/etc/kubernetes/pki/19;5H39mBm19519;28H32m1136m.132mG 36m7339mBm128 36m3039mBm164 B0;1m90mS 39mBm  6.3  0.9	 1:22.76 32metcd --advertise-client-urls=https://203.0.113.10:2379 --cert-file=/etc/kubernetes/pki/20;5H39mBm32220;28H32m236m124M 9639mBm200 36m5139mBm649G 5.5  1.2	 1:41.60 32m/usr/bin/kubelet --bootstrap-kubeconfig=/etc/kubernetes/bootstrap-kubelet.conf --kubeconfi21;4H39mBm884421;28H32m136m396M  183M 9739mBm616 B0;1m90mS 39mBm	5.5  2.3  1:46.58 32mcilium-agent --config-dir=/tmp/cilium/config-map39mBmK22;4H71922;29H32m136m.132mG 36m7339mBm128 36m3039mBm164 B0;1m90mS 39mBm  4.7	 0.9  1:23.39 32metcd --advertise-client-urls=https://203.0.113.10:2379 --cert-file=/etc/kubernetes/pki/23;3H39mBm0721723;28H32m136m269M  109M 5939mBm300 B0;1m90mS 39mBm  4.7  1.4	3:39.62 32mkube-controller-manager --allocate-node-cidrs=true --authentication-kubeconfig=/etc/kubern24;6H39mBm2424;50H4.760G2:52.0825;4H865825;29H36m396M  183M 9739mBm616 B0;1m90mS 39mBm  4.7  2.3  3:29.90 32mcilium-agent --config-dir=/tmp/cilium/config-map39mBmK26;5H14026;29H36m245M 6139mBm104 36m3839mBm352 B0;1m90mS 39mBm	3.1  0.8  0:34.93 kube-scheduler --authentication-kubeconfig=/etc/kubernetes/scheduler.conf --authorization-27;5H21827;28H32m136m269M  109M 5939mBm300 B0;1m90mS 39mBm	3.1  1.4  1:21.86 32mkube-controller-manager --allocate-node-cidrs=true --authentication-kubeconfig=/etc/kubern28;4H39mBm90828;29H36m547M  359M 7339mBm950G3.1	4.5  2:38.27 32mkube-apiserver --advertise-address=203.0.113.10 --allow-privileged=true --authorization29;3H39mBm1189329;28H36m 939mBm964 36m 539mBm936 36m 439mBm064 32mR 39mBm  3.1  0.1  0:01.04 htopK
 ?2004h0;root@k8-0: ~root@k8-0:~# exit
 logout
 Connection to k8-0.v-site.net closed.

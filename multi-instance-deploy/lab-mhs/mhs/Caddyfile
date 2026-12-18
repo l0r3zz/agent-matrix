@@ -1,0 +1,30 @@
+# Client API — HTTP on port 8008
+:8008 {
+  reverse_proxy lab-mhs-continuwuity:6167
+}
+
+# Client API + Well-Known + Self-Hosted Cinny Web Client — HTTPS on port 443
+:443 {
+  tls /etc/caddy/server.crt /etc/caddy/server.key
+  handle /.well-known/matrix/client {
+    header Content-Type application/json
+    header Access-Control-Allow-Origin *
+    respond `{"m.homeserver":{"base_url":"https://lab-mhs.cybertribe.com"}}` 200
+  }
+  handle /.well-known/matrix/server {
+    header Content-Type application/json
+    respond `{"m.server":"lab-mhs.cybertribe.com:8448"}` 200
+  }
+  handle /_matrix/* {
+    reverse_proxy lab-mhs-continuwuity:6167
+  }
+  handle {
+    reverse_proxy lab-mhs-cinny:80
+  }
+}
+
+# Federation API — HTTPS on port 8448 using step-ca certs
+:8448 {
+  tls /etc/caddy/server.crt /etc/caddy/server.key
+  reverse_proxy lab-mhs-continuwuity:6167
+}

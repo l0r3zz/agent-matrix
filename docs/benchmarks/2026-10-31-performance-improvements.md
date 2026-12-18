@@ -64,7 +64,7 @@ to **32–303 ms** (warm connections).
 
 | # | Proposal | Why |
 | --- | --- | --- |
-| P4a | **NTP/chrony audit** (g2s + Contabo) | cross-host legs still uncertified; sub-100 ms claims need it |
+| P4a | **NTP/chrony audit** (g2s + Cloud VPS) | cross-host legs still uncertified; sub-100 ms claims need it |
 | P4b | Fix `fed_send` matcher artifact in `trace_report.py` (stale txn in busy windows) | clean automated reports under load |
 | P4c | **Fleet lifecycle repair**: rust-aware watchdog + `sync-fleet.sh` update (current script is stale, launches the Python bot; supervisord/watchdog disagree; duplicate bot procs on 2–5) | every future benchmark depends on a known fleet state |
 | P4d | Add `@room:` as broadcast trigger | natural Matrix convention; avoids silent drops |

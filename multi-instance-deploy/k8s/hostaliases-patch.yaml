@@ -47,3 +47,6 @@ spec:
       - hostnames:
         - agent0-15-mhs.cybertribe.com
         ip: 172.23.89.15
+      - hostnames:
+        - lab-mhs.cybertribe.com
+        ip: 172.23.101.1

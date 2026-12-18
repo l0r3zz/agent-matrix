@@ -89,6 +89,7 @@ data:
     - agent0-13-mhs.cybertribe.com
     - agent0-14-mhs.cybertribe.com
     - agent0-15-mhs.cybertribe.com
+    - lab-mhs.cybertribe.com
     federation_verify_certificates: true
     ip_range_whitelist:
     - 172.23.0.0/16

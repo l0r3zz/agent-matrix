@@ -87,6 +87,10 @@ def test_health_requires_the_gateway_tag_and_bot():
         {"version": "0.4.0", "e2ee": True, "botEnabled": True, "crossSigned": True},
         "0.4.0.3",
     )
+    assert health_is_plugged(
+        {"version": "0.4.1", "e2ee": True, "botEnabled": True, "crossSigned": True},
+        "0.4.1",
+    )
     assert not health_is_plugged(
         {"version": "0.3.1", "e2ee": True, "botEnabled": True, "crossSigned": True},
         "0.4.0",
@@ -199,13 +203,13 @@ class FakeHost:
             text = self.mcp_env.read_text()
             assert "syt_test_token" in text
             assert "PENDING_REGISTRATION" not in text
-            assert env["MMS_R2_TAG"] == "0.4.0.3"
+            assert env["MMS_R2_TAG"] == "0.4.1"
             return CmdResult(0, "", "")
         if "--version" in args:
-            return CmdResult(0, "matrix-mcp-server-r2 0.4.0\n", "")
+            return CmdResult(0, "matrix-mcp-server-r2 0.4.1\n", "")
         if "urlopen" in joined:
             body = json.dumps(
-                {"version": "0.4.0", "e2ee": True, "botEnabled": True, "crossSigned": True}
+                {"version": "0.4.1", "e2ee": True, "botEnabled": True, "crossSigned": True}
             )
             return CmdResult(0, body + "\n", "")
         if args[-2:] == ["status", "run_bot"]:

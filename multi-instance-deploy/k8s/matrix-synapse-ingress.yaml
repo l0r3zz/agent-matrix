@@ -1,0 +1,74 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: matrix-synapse
+  namespace: matrix
+  labels:
+    app.kubernetes.io/instance: matrix-synapse
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: matrix
+    app.kubernetes.io/version: 1.147.1
+    helm.sh/chart: matrix-2.9.14
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    meta.helm.sh/release-name: matrix-synapse
+    meta.helm.sh/release-namespace: matrix
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: matrix.v-site.net
+    http:
+      paths:
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /_matrix/client
+        pathType: Prefix
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /_synapse/client
+        pathType: Prefix
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /.well-known/matrix
+        pathType: Prefix
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /health
+        pathType: Exact
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /_matrix/federation
+        pathType: Prefix
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /_matrix/key
+        pathType: Prefix
+      - backend:
+          service:
+            name: matrix-synapse
+            port:
+              number: 80
+        path: /_matrix/media
+        pathType: Prefix
+  tls:
+  - hosts:
+    - matrix.v-site.net
+    secretName: matrix-synapse-tls

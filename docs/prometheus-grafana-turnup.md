@@ -12,7 +12,7 @@ The 2026-11-30 draft was executed by Geoff on 2026-12-01/02. It came up, after t
 
 ## 0. Decision
 
-Run the stack on the Agent-Matrix Docker host, not in the Contabo Kubernetes cluster. The targets that matter — am-ctl, agent containers, Continuwuity, Caddy, open-brain-db — are on that host or its macvlan. The cluster is a remote Synapse gateway over OpenVPN. Putting the TSDB there makes home telemetry die when the tunnel dies.
+Run the stack on the Agent-Matrix Docker host, not in the external Kubernetes cluster. The targets that matter — am-ctl, agent containers, Continuwuity, Caddy, open-brain-db — are on that host or its macvlan. The cluster is a remote Synapse gateway over OpenVPN. Putting the TSDB there makes home telemetry die when the tunnel dies.
 
 Placement record: https://openbrain.local/thoughts/3c5a1f2b-9e12-4665-a347-389996fce309
 
@@ -529,7 +529,7 @@ If `prom_data` grows faster than about 0.5 GB/day, lower retention before adding
 
 - **am-ctl `/metrics`.** FastAPI change in `/opt/agent-zero/multi-instance-deploy/am-ctl/`. Not a compose change. Until it exists, the job stays down and `TargetDown` excludes it.
 - **Kubernetes / Synapse scrape.** After v1 has been quiet for a week. Home plane must not depend on the VPN.
-- **Loki.** After metrics are boring. Co-locate it. Do not ship logs to Contabo.
+- **Loki.** After metrics are boring. Co-locate it. Do not ship logs to Cloud VPS.
 - **Uptime Kuma.** Leave it. Blackbox plus am-ctl already answer "is it up" from inside the failure domain.
 - **Alert delivery.** Null receiver until a human has seen one real alert and decided it was worth waking up for. Private unencrypted room, dedicated bot, not Fleet HQ, not E2EE.
 - **Homeserver probes.** Continuwuity is container-local on 8008. Do not invent those URLs.

@@ -29,7 +29,7 @@ from pathlib import Path
 
 import httpx
 
-DEFAULT_TAG = "0.4.0.3"
+DEFAULT_TAG = "0.4.1"
 DEFAULT_IMAGE = "ghcr.io/l0r3zz/matrix-mcp-server-r2"
 PROFILES = ("agent0", "hacker", "researcher", "developer")
 PENDING_TOKEN = "PENDING_REGISTRATION"
@@ -439,6 +439,17 @@ def render_instance(
     key = mhs_dir / "server.key"
     if not crt.exists() or not key.exists():
         _self_signed_cert(crt, key, address.homeserver_fqdn)
+    ca_bundle = mhs_dir / "ca-bundle.crt"
+    if not ca_bundle.exists():
+        sys_ca = Path("/etc/ssl/certs/ca-certificates.crt")
+        step_ca = Path.home() / ".step" / "certs" / "root_ca.crt"
+        parts = []
+        if sys_ca.is_file():
+            parts.append(sys_ca.read_text())
+        if step_ca.is_file():
+            parts.append(step_ca.read_text())
+        if parts:
+            ca_bundle.write_text("\n".join(p.rstrip("\n") for p in parts) + "\n")
 
     _write_instance_env(instance_dir / ".env", address, template_dir, mapping, profile, environ)
     _write_mcp_tree(workdir, template_dir, address, environ, amctl_dir)
@@ -1111,7 +1122,7 @@ def provision_agent(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.0.3.",
+        description="Provision a plugged agent0-N with matrix-mcp-server-r2 0.4.1.",
     )
     parser.add_argument("instance_num", type=int, help="Instance number, for example 6")
     parser.add_argument("-p", "--profile", default="agent0", choices=PROFILES)
