@@ -8,7 +8,9 @@ name: agent0-__INSTANCE_NUM__
 services:
   # --- AI AGENT ---
   agent-zero:
-    image: agent0ai/agent-zero
+    # Reproducible v2.16 build with configurable A2A card URLs.
+    build: ../multi-instance-deploy/agent-zero-a2a
+    image: agent-matrix/agent-zero:v2.16-a2a-card.1
     container_name: agent0-__INSTANCE_NUM__
     hostname: agent0-__INSTANCE_NUM__
     restart: unless-stopped
@@ -27,6 +29,8 @@ services:
       - AUTH_PASSWORD=${AUTH_PASSWORD}
       - TZ=${TZ:-America/Los_Angeles}
       - MATRIX_HOMESERVER_URL=http://agent0-__INSTANCE_NUM__-mhs:8008
+      - A0_SET_a2a_server_enabled=${A0_SET_a2a_server_enabled:-true}
+      - A2A_PUBLIC_URL=${A2A_PUBLIC_URL:-http://agent0-__INSTANCE_NUM__.cybertribe.com/a2a}
     volumes:
       - ./usr:/a0/usr
     networks:

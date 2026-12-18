@@ -326,6 +326,24 @@ bash /a0/usr/workdir/startup-services.sh
 
 ---
 
+## 2.4 A2A Configuration and Agent Cards
+
+New instances enable Agent Zero's A2A server by default and advertise
+`http://agent0-N.cybertribe.com/a2a` as the primary agent-card URL. The card also
+retains FastA2A's default `http://localhost:8000` as an additional JSON-RPC
+interface. The localhost address is for compatibility with local/default
+clients; peers should use the instance's public URL and its A2A token.
+
+`multi-instance-deploy/agent-zero-a2a/README.md` documents the reproducible
+v2.16-derived image, canary-first fleet upgrade, backups and health checks.
+Build it before creating or upgrading an instance:
+
+```bash
+cd /opt/agent-zero/multi-instance-deploy/agent-zero-a2a
+./build.sh
+./upgrade-fleet-a2a.sh 6  # canary; verify before the rest of the fleet
+```
+
 ## 3. Post-Creation: Federation Setup
 
 After the agent containers are running, three external systems need to be updated for federation to work.

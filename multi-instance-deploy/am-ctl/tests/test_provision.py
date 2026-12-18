@@ -117,10 +117,17 @@ def test_render_writes_a_plugged_tree(tmp_path: Path):
     assert "50027:22" in compose
     assert "02:42:AC:17:58:06" in compose
     assert "A0_API_KEY" not in compose
+    assert "build: ../multi-instance-deploy/agent-zero-a2a" in compose
+    assert "image: agent-matrix/agent-zero:v2.16-a2a-card.1" in compose
+    assert "A0_SET_a2a_server_enabled=${A0_SET_a2a_server_enabled:-true}" in compose
+    assert "A2A_PUBLIC_URL=${A2A_PUBLIC_URL:-http://agent0-6.cybertribe.com/a2a}" in compose
+    assert "a0-overrides" not in compose
 
     env = parse_env((instance / ".env").read_text())
     assert env["MATRIX_USER_ID"] == "@agent0-6:agent0-6-mhs.cybertribe.com"
     assert env["A0_SET_agent_profile"] == "agent0"
+    assert env["A0_SET_a2a_server_enabled"] == "true"
+    assert env["A2A_PUBLIC_URL"] == "http://agent0-6.cybertribe.com/a2a"
     assert env["API_KEY_OPENROUTER"] == "sk-test"
     assert "A0_API_KEY" not in env
     assert (instance / ".env").stat().st_mode & 0o777 == 0o600
@@ -137,6 +144,7 @@ def test_render_writes_a_plugged_tree(tmp_path: Path):
     assert password_file.stat().st_mode & 0o777 == 0o600
 
     settings = json.loads((instance / "usr/settings.json").read_text())
+    assert settings["a2a_server_enabled"] is True
     servers = json.loads(settings["mcp_servers"])
     assert servers["mcpServers"]["matrix"] == {
         "type": "streamable-http",
