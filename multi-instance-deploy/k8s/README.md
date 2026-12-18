@@ -1,6 +1,6 @@
 # Kubernetes Manifests — `matrix.v-site.net` Synapse Federation Gateway
 
-This directory contains the version-controlled, non-secret Kubernetes manifests for the public Matrix Synapse federation gateway (`server_name: v-site.net`, `public_baseurl: https://matrix.v-site.net/`) running in the **`matrix`** namespace on the Contabo 3-node Kubernetes cluster (`v-site-cluster`).
+This directory contains the version-controlled, non-secret Kubernetes manifests for the public Matrix Synapse federation gateway (`server_name: v-site.net`, `public_baseurl: https://matrix.v-site.net/`) running in the **`matrix`** namespace on the Cloud VPS 3-node Kubernetes cluster (`v-site-cluster`).
 
 ---
 
@@ -22,7 +22,7 @@ The manifests above reference the following Kubernetes `Secret` objects in names
 
 - **`matrix-synapse`** — `v-site.net.signing.key`, `registration_shared_secret`, and `macaroon_secret_key`
 - **`matrix-synapse-postgresql`** — PostgreSQL credentials merged into `/tmp/synapse.yaml` by `/start.py`
-- **`openvpn-client-config`** — OpenVPN client configuration and client certificate (`contabo-synapse.cybertribe.com`) mounted at `/etc/openvpn` in the `openvpn` sidecar
+- **`openvpn-client-config`** — OpenVPN client configuration and client certificate (`external-synapse.cybertribe.com`) mounted at `/etc/openvpn` in the `openvpn` sidecar
 - **`home-lab-ca`** — `home-lab-ca.pem` (`CyberTribe Root CA` + `Intermediate CA` from `step-ca` on `tarnover:9000`) mounted at `/etc/synapse/certs`
 - **`matrix-synapse-tls`** — Let's Encrypt TLS certificate managed automatically by `cert-manager`
 
@@ -53,7 +53,7 @@ kubectl -n matrix exec deploy/matrix-synapse -c matrix -- grep -A20 'federation_
 For architecture, troubleshooting, and historical turnup context on `matrix.v-site.net`, see:
 
 - **[Theory of Operations](../../docs/theory-of-operations.md)**
-  - **§2.4 OpenVPN Tunnel (`kama` ↔ Contabo K8s)** — Split-tunnel `route-nopull` routing for `172.23.0.0/16`
+  - **§2.4 OpenVPN Tunnel (`kama` ↔ external K8s)** — Split-tunnel `route-nopull` routing for `172.23.0.0/16`
   - **§3.2 Synapse Deployment (`matrix` namespace)** — Pod layout, `.well-known` delegation on `v-site.net`, SRV records, and Ingress paths
   - **§3.6 & §7.3 Synapse Federation Configuration** — `federation_domain_whitelist`, `hostAliases`, and why missing `hostAliases` cause `502 Bad Gateway` on room joins
   - **§4.3 CA Bundle for Synapse (`federation_custom_ca_list`)** — Why Python Twisted requires the full Root + Intermediate CA chain
@@ -67,4 +67,4 @@ For architecture, troubleshooting, and historical turnup context on `matrix.v-si
 - **[Agent-Matrix Architecture Design](../../docs/agent-matrix-design.md)**
   - High-level hub-and-spoke + LAN peer-to-peer federation model
 - **[Legacy Synapse Operational & Turnup Guide](../../docs/legacy-docs/legacy/synapse-ops-guide.md)**
-  - Original Feb 2026 Contabo K8s deployment runbook, Traefik Ingress lockdown (`/_synapse/admin` removal), `.well-known` delegation, and OpenVPN sidecar setup
+  - Original Feb 2026 external K8s deployment runbook, Traefik Ingress lockdown (`/_synapse/admin` removal), `.well-known` delegation, and OpenVPN sidecar setup

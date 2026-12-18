@@ -35,8 +35,8 @@
                               └────────────┬─────────────┘
                                            │ HTTPS :443
                               ┌────────────▼──────────────┐
-                              │   Contabo K8s Cluster      │
-                              │   MetalLB: 147.93.135.115  │
+                              │   external K8s Cluster      │
+                              │   MetalLB: 198.51.100.10  │
                               │   Traefik + cert-manager   │
                               │                            │
                               │  matrix namespace:         │
@@ -100,9 +100,9 @@
 | agent0-5-mhs | 172.23.89.5 | Caddy TLS proxy #5 | Docker (caddy:2-alpine) | MAC 02:42:AC:17:59:05 |
 | mac0 (g2s) | 172.23.88.254 | macvlan bridge interface | Virtual | Host-local, not LAN-routable |
 | step-ca | 172.23.0.103:9000 | Certificate authority | step-ca on tarnover | CyberTribe CA |
-| k8-0 | 144.126.131.105 | K8s control-plane | Ubuntu 24.04 | Contabo |
-| k8-1 | 207.244.225.169 | K8s worker | Ubuntu 24.04 | Contabo |
-| k8-2 | 207.244.237.219 | K8s worker | Ubuntu 24.04 | Contabo |
+| k8-0 | 203.0.113.10 | K8s control-plane | Ubuntu 24.04 | Cloud VPS |
+| k8-1 | 203.0.113.11 | K8s worker | Ubuntu 24.04 | Cloud VPS |
+| k8-2 | 203.0.113.12 | K8s worker | Ubuntu 24.04 | Cloud VPS |
 
 ### Network Segments
 
@@ -111,7 +111,7 @@
 | Home LAN | 172.23.0.0/16 | All lab hosts and containers |
 | Agent containers | 172.23.88.0/24 | Agent Zero instances |
 | Homeserver containers | 172.23.89.0/24 | Caddy TLS proxies (MHS endpoints) |
-| VPN tunnel | 172.23.200.0/24 | Contabo <-> home lab |
+| VPN tunnel | 172.23.200.0/24 | Cloud VPS <-> home lab |
 | K8s pod CIDR (k8-0) | 10.200.0.0/24 | Pods on control-plane |
 | K8s pod CIDR (k8-1) | 10.200.1.0/24 | Pods on worker 1 |
 | K8s pod CIDR (k8-2) | 10.200.2.0/24 | Pods on worker 2 |
@@ -206,9 +206,9 @@ dhcp-option=br0,121,0.0.0.0/0,172.23.1.1,172.23.200.0/24,172.23.1.1
 
 When DHCP Option 121 (Classless Static Routes) is present, most clients (especially `systemd-networkd`) **ignore Option 3** (default gateway). The default route `0.0.0.0/0` **must** be included in Option 121 or clients lose internet connectivity.
 
-### 2.4 OpenVPN Tunnel (kama <-> Contabo K8s)
+### 2.4 OpenVPN Tunnel (kama <-> external K8s)
 
-The VPN connects the Contabo K8s cluster to the home lab, allowing Synapse to federate with agent homeservers on the private LAN.
+The VPN connects the external K8s cluster to the home lab, allowing Synapse to federate with agent homeservers on the private LAN.
 
 | Parameter | Value |
 |-----------|-------|
@@ -248,7 +248,7 @@ By default, LAN hosts cannot reach VPN clients (172.23.200.0/24) due to:
 | kube-proxy | Running (alongside Cilium) |
 | Container runtime | containerd 1.7.28 |
 | Node OS | Ubuntu 24.04.4 LTS, kernel 6.8.0 |
-| Load balancer | MetalLB (IP: 147.93.135.115) |
+| Load balancer | MetalLB (IP: 198.51.100.10) |
 | Ingress | Traefik |
 
 ### 3.2 Synapse Deployment (matrix namespace)
@@ -285,7 +285,7 @@ cert-manager v1.19.3 with ClusterIssuer `letsencrypt-prod` (HTTP-01 solver via T
 
 ### 3.4 Federation Delegation
 
-**.well-known (primary):** Caddy on `v-site.net` (92.243.27.73) serves:
+**.well-known (primary):** Caddy on `v-site.net` (198.51.100.20) serves:
 ```
 https://v-site.net/.well-known/matrix/server -> {"m.server":"matrix.v-site.net:443"}
 ```
@@ -370,7 +370,7 @@ Both CoreDNS replicas run on k8-0 (control-plane). Add pod anti-affinity to spre
 CyberTribe CA Root CA (step-ca on tarnover)
   +-- CyberTribe CA Intermediate CA
        +-- router.cybertribe.com (VPN server cert)
-       +-- contabo-synapse.cybertribe.com (VPN client cert, 1-year)
+       +-- external-synapse.cybertribe.com (VPN client cert, 1-year)
        +-- agent0-1-mhs.cybertribe.com (Caddy TLS, 1-year)
        +-- agent0-2-mhs.cybertribe.com (Caddy TLS, 1-year)
        +-- agent0-3-mhs.cybertribe.com (Caddy TLS, 1-year)
@@ -1193,7 +1193,7 @@ ssh root@172.23.1.1 ip route show | grep '172.23.88\|172.23.89'
 
 # VPN tunnel
 ping 172.23.200.1    # VPN gateway from LAN
-ping 172.23.200.2    # Contabo VPN endpoint from LAN
+ping 172.23.200.2    # Cloud VPS VPN endpoint from LAN
 
 # macvlan verification (all 5 agents)
 for N in 1 2 3 4 5; do ping -c 1 -W 1 172.23.88.$N && echo "agent0-$N OK" || echo "agent0-$N FAIL"; done

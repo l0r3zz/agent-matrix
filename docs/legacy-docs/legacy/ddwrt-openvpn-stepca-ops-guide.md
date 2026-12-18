@@ -377,7 +377,7 @@ To verify saved rules: `nvram get rc_firewall`
 
 | Client | VPN IP | Certificate CN |
 |--------|--------|----------------|
-| Contabo Synapse sidecar | 172.23.200.2 | contabo-synapse.cybertribe.com |
+| Cloud VPS Synapse sidecar | 172.23.200.2 | external-synapse.cybertribe.com |
 
 ---
 
@@ -389,4 +389,4 @@ Run after any cert rotation, config change, or firmware update:
 2. `ping 172.23.200.1` (router VPN IP) succeeds.
 3. `ping 172.23.1.x` (LAN host) succeeds.
 4. `nslookup host.cybertribe.com` resolves via `172.23.1.1` and is reachable.
-5. From a LAN host: `ping 172.23.200.2` (Contabo VPN endpoint) succeeds.
+5. From a LAN host: `ping 172.23.200.2` (Cloud VPS VPN endpoint) succeeds.

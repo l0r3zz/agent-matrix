@@ -236,7 +236,7 @@ The addressing scheme supports up to 99 agent pairs per Docker host, with determ
 As of March 2026, the system is fully operational with:
 
 - **3 AI agents** (Agent Zero instances with different profiles) on two Docker hosts (agent0-1 on tarnover, agent0-2 and agent0-3 on g2s, with g2s as the primary deployment target)
-- **1 Synapse gateway** on a 3-node Kubernetes cluster (Contabo, with Cilium CNI)
+- **1 Synapse gateway** on a 3-node Kubernetes cluster (Cloud VPS, with Cilium CNI)
 - **1 DD-WRT edge router** providing DHCP/DNS, VPN, and routing
 - **Human accounts** on the Synapse gateway, accessible via any Matrix client
 - **Bidirectional federation** verified between all three agent homeservers and the gateway

@@ -1,7 +1,7 @@
 # Synapse on matrix.v-site.net:  Operational Testing, Configuration & Networking Guide
 
 **Date:** February 16, 2026  
-**Environment:** Contabo K8s cluster  MetalLB + Traefik Cilium CNI  
+**Environment:** external K8s cluster  MetalLB + Traefik Cilium CNI  
 **Domain:** matrix.v-site.net · User IDs: `@user:matrix.v-site.net`  
 **VPN:** OpenVPN server on DD-WRT at `port.nexsys.net` (DNSexit dynamic DNS)  
 **Home Lab CIDR:** 172.23.0.0/16  
@@ -213,19 +213,19 @@ Certificates auto-renew ~30 days before expiry. No manual intervention needed.
 ### The Problem
 
 Synapse's `server_name` is `v-site.net` (user IDs are `@user:v-site.net`), but Synapse
-runs on `matrix.v-site.net` (the K8s cluster at 147.93.135.115). Federation peers need
+runs on `matrix.v-site.net` (the K8s cluster at 198.51.100.10). Federation peers need
 to discover this delegation.
 
 ### Solution: `.well-known` Delegation via Caddy on v-site.net
 
 The Matrix spec's preferred delegation method is `.well-known`. A minimal Caddy instance
-on `v-site.net` (92.243.27.73) serves the delegation file over HTTPS:
+on `v-site.net` (198.51.100.20) serves the delegation file over HTTPS:
 
 ```
 https://v-site.net/.well-known/matrix/server → {"m.server":"matrix.v-site.net:443"}
 ```
 
-**Setup on 92.243.27.73 (precipice):**
+**Setup on 198.51.100.20 (precipice):**
 
 ```bash
 # /etc/caddy/Caddyfile
@@ -250,7 +250,7 @@ via the Gandi API. `.well-known` delegation only requires a cert for `matrix.v-s
 
 SRV records are also configured as a fallback. The SRV target MUST be an A record
 (not a CNAME — forbidden by RFC 2782). `matrix.v-site.net` was changed from
-`CNAME k-ingress.v-site.net` to `A 147.93.135.115` for this reason.
+`CNAME k-ingress.v-site.net` to `A 198.51.100.10` for this reason.
 
 ```
 _matrix._tcp.v-site.net.      3600  IN  SRV  0 0 443 matrix.v-site.net.
@@ -261,9 +261,9 @@ _matrix-fed._tcp.v-site.net.  3600  IN  SRV  0 0 443 matrix.v-site.net.
 
 | Record                           | Type | Value                      |
 |----------------------------------|------|----------------------------|
-| `v-site.net`                     | A    | 92.243.27.73 (Caddy for .well-known) |
-| `matrix.v-site.net`             | A    | 147.93.135.115 (K8s/MetalLB) |
-| `k-ingress.v-site.net`          | A    | 147.93.135.115 (K8s/MetalLB) |
+| `v-site.net`                     | A    | 198.51.100.20 (Caddy for .well-known) |
+| `matrix.v-site.net`             | A    | 198.51.100.10 (K8s/MetalLB) |
+| `k-ingress.v-site.net`          | A    | 198.51.100.10 (K8s/MetalLB) |
 | `_matrix._tcp.v-site.net`       | SRV  | 0 0 443 matrix.v-site.net  |
 | `_matrix-fed._tcp.v-site.net`   | SRV  | 0 0 443 matrix.v-site.net  |
 
@@ -276,7 +276,7 @@ curl -s https://v-site.net/.well-known/matrix/server
 
 # matrix.v-site.net must be an A record (no CNAME)
 dig matrix.v-site.net +short
-# Expected: 147.93.135.115
+# Expected: 198.51.100.10
 
 # Federation tester
 curl -s https://federationtester.matrix.org/api/report?server_name=v-site.net | jq .
@@ -398,14 +398,14 @@ pod, providing a VPN tunnel to the home lab at `172.23.0.0/16` via the DD-WRT ro
 Client certificate issued by step-ca (CyberTribe CA) with 1-year validity:
 
 ```bash
-step ca certificate contabo-synapse.cybertribe.com contabo-synapse.crt contabo-synapse.key
+step ca certificate external-synapse.cybertribe.com cloud-vps-synapse.crt cloud-vps-synapse.key
 ```
 
 Cert valid: Feb 20, 2026 → Feb 20, 2027. Issued by `CyberTribe CA Intermediate CA`.
 
 ### Client .ovpn Config
 
-Key directives in `contabo-synapse.ovpn`:
+Key directives in `cloud-vps-synapse.ovpn`:
 
 ```conf
 client
@@ -437,7 +437,7 @@ the leaf cert + intermediate CA chain.
 
 ```bash
 kubectl create secret generic openvpn-client-config \
-  --from-file=client.ovpn=contabo-synapse.ovpn \
+  --from-file=client.ovpn=cloud-vps-synapse.ovpn \
   -n matrix
 ```
 
@@ -777,7 +777,7 @@ This ensures that even if someone discovers the federation endpoints, only traff
 
 ### The Core Challenge
 
-Synapse in a K8s pod on Contabo must simultaneously:
+Synapse in a K8s pod on Cloud VPS must simultaneously:
 - **Serve the public internet** via `matrix.v-site.net` (Client-Server API)
 - **Reach and be reached by** private lab homeservers on `172.23.0.0/16` through OpenVPN
 
@@ -786,7 +786,7 @@ Synapse itself doesn't need dual-homing — it binds to `0.0.0.0:8008` inside it
 ### Your VPN Topology
 
 ```
-DD-WRT Router (port.nexsys.net)          Contabo K8s Cluster
+DD-WRT Router (port.nexsys.net)          external K8s Cluster
 ┌─────────────────────────────┐          ┌──────────────────────────────┐
 │  OpenVPN SERVER              │          │  OpenVPN CLIENT              │
 │  172.23.0.1 (LAN gateway)  │◄────────►│  tun0: 10.8.0.x             │
@@ -799,7 +799,7 @@ DD-WRT Router (port.nexsys.net)          Contabo K8s Cluster
 └─────────────────────────────┘          └──────────────────────────────┘
 ```
 
-The OpenVPN **server** is on your DD-WRT. The Contabo side runs an OpenVPN **client** that connects to `port.nexsys.net` and receives routes to `172.23.0.0/16`.
+The OpenVPN **server** is on your DD-WRT. The Cloud VPS side runs an OpenVPN **client** that connects to `port.nexsys.net` and receives routes to `172.23.0.0/16`.
 
 ### Three Architectural Options for the VPN Terminus
 
@@ -880,14 +880,14 @@ spec:
 ```bash
 # Package your OpenVPN client config + certs into a K8s secret
 kubectl create secret generic openvpn-client-config \
-  --from-file=client.ovpn=./contabo-client.ovpn \
+  --from-file=client.ovpn=./cloud-vps-client.ovpn \
   --from-file=ca.crt=./vpn-ca.crt \
-  --from-file=client.crt=./contabo.crt \
-  --from-file=client.key=./contabo.key \
+  --from-file=client.crt=./cloud-vps.crt \
+  --from-file=client.key=./cloud-vps.key \
   -n matrix
 ```
 
-**Your OpenVPN client config (`contabo-client.ovpn`) should include:**
+**Your OpenVPN client config (`cloud-vps-client.ovpn`) should include:**
 
 ```
 client
@@ -1083,7 +1083,7 @@ suppress_key_server_warning: true
 - [x] Federation DNS delegation via `.well-known` + Caddy (Section 1c, Feb 17–18)
 - [x] Apply privacy & federation hardening overlay to homeserver.yaml (Section 1d, Feb 19)
 - [x] Ingress lockdown: client-only public paths, federation/admin blocked (Section 1e, Feb 19)
-- [x] OpenVPN client cert issued from step-ca for Contabo endpoint (1-year validity, Feb 20)
+- [x] OpenVPN client cert issued from step-ca for Cloud VPS endpoint (1-year validity, Feb 20)
 - [x] OpenVPN sidecar deployed in Synapse pod with split-tunnel (Section 1f, Feb 20)
 - [x] VPN connectivity verified: ping 172.23.200.1 + 172.23.1.1, TCP from Synapse container
 

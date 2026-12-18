@@ -145,7 +145,7 @@
 ● Bash(kubectl get nodes -o wide)
   ⎿ NAME   STATUS   ROLES           AGE    VERSION   INTERNAL-IP       EXTE
     RNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
-    k8-0   Ready    control-plane   2d1h   v1.35.1   144.126.131.105   <non
+    k8-0   Ready    control-plane   2d1h   v1.35.1   203.0.113.10   <non
     … +5 lines (ctrl+o to expand)
 
 
@@ -159,7 +159,7 @@
 ● Bash(kubectl get pods -n kube-system -l k8s-app=cilium -o wide)
   ⎿ NAME           READY   STATUS    RESTARTS   AGE    IP                NO
     DE   NOMINATED NODE   READINESS GATES
-    cilium-6z79k   1/1     Running   0          2d1h   207.244.237.219   k8
+    cilium-6z79k   1/1     Running   0          2d1h   203.0.113.12   k8
     … +5 lines (ctrl+o to expand)
 
 
@@ -167,21 +167,21 @@
 ● Phase 2 Summary
   Node: k8-0
   Role: control-plane
-  Internal IP: 144.126.131.105
+  Internal IP: 203.0.113.10
   Pod CIDR: 10.200.0.0/24
   CoreDNS pods?: Both (10.200.0.175, 10.200.0.201)
   Cilium agent: Running
   ────────────────────────────────────────
   Node: k8-1
   Role: worker
-  Internal IP: 207.244.225.169
+  Internal IP: 203.0.113.11
   Pod CIDR: 10.200.1.0/24
   CoreDNS pods?: None
   Cilium agent: Running
   ────────────────────────────────────────
   Node: k8-2
   Role: worker
-  Internal IP: 207.244.237.219
+  Internal IP: 203.0.113.12
   Pod CIDR: 10.200.2.0/24
   CoreDNS pods?: None
   Cilium agent: Running
@@ -458,7 +458,7 @@
 ● Bash(kubectl exec -n kube-system cilium-n9vnl -- cilium node list 2>&1)
   ⎿  Name   IPv4 Address      Endpoint CIDR   IPv6 Address   Endpoint CIDR
       Source
-     k8-0   144.126.131.105   10.200.0.0/24
+     k8-0   203.0.113.10   10.200.0.0/24
      … +5 lines (ctrl+o to expand)
 
 ● Good — Cilium knows about all three nodes and their CIDRs. The tunnel metadata
@@ -529,8 +529,8 @@
 
   3. Test VXLAN port connectivity between nodes (run on k8-0):
   # From k8-0, test UDP 8472 to k8-1 and k8-2:
-  nc -uzv 207.244.225.169 8472 -w 3
-  nc -uzv 207.244.237.219 8472 -w 3
+  nc -uzv 203.0.113.11 8472 -w 3
+  nc -uzv 203.0.113.12 8472 -w 3
 
   4. Check iptables/nftables for DROP rules on UDP 8472:
   iptables -L INPUT -n -v | grep -E '8472|vxlan|DROP'
@@ -567,10 +567,10 @@
   10.200.2.0/24 via 10.200.0.27 dev cilium_host proto kernel src            
   10.200.0.27 mtu 1450                                                      
   root@k8-0:~# # From k8-0, test UDP 8472 to k8-1 and k8-2:                 
-    nc -uzv 207.244.225.169 8472 -w 3                                       
-    nc -uzv 207.244.237.219 8472 -w 3                                       
-  Connection to 207.244.225.169 8472 port [udp/*] succeeded!                
-  Connection to 207.244.237.219 8472 port [udp/*] succeeded!                
+    nc -uzv 203.0.113.11 8472 -w 3                                       
+    nc -uzv 203.0.113.12 8472 -w 3                                       
+  Connection to 203.0.113.11 8472 port [udp/*] succeeded!                
+  Connection to 203.0.113.12 8472 port [udp/*] succeeded!                
   root@k8-0:~# iptables -L INPUT -n -v | grep -E '8472|vxlan|DROP'          
     iptables -L FORWARD -n -v | grep -E '8472|DROP'                         
     # Also check nftables and ufw:                                          
@@ -635,51 +635,51 @@
   protocol decode                                                           
   listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144    
   bytes                                                                     
-  06:39:50.816683 IP 144.126.131.105.45682 > 207.244.237.219.8472: OTV,     
+  06:39:50.816683 IP 203.0.113.10.45682 > 203.0.113.12.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.54198 > 10.200.2.145.4240: Flags [S], seq 1695492234, win  
   64860, options [mss 1410,sackOK,TS val 3917225330 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:39:51.041375 IP 207.244.225.169.58187 > 144.126.131.105.8472: OTV,     
+  06:39:51.041375 IP 203.0.113.11.58187 > 203.0.113.10.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.1.251.59700 > 10.200.0.199.4240: Flags [S], seq 1069050091, win 
    64860, options [mss 1410,sackOK,TS val 3268938481 ecr 0,nop,wscale 7],   
   length 0                                                                  
-  06:39:51.823128 IP 144.126.131.105.39597 > 207.244.237.219.8472: OTV,     
+  06:39:51.823128 IP 203.0.113.10.39597 > 203.0.113.12.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.54198 > 10.200.2.145.4240: Flags [S], seq 1695492234, win  
   64860, options [mss 1410,sackOK,TS val 3917226337 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:39:52.846741 IP 144.126.131.105.42194 > 207.244.237.219.8472: OTV,     
+  06:39:52.846741 IP 203.0.113.10.42194 > 203.0.113.12.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.54198 > 10.200.2.145.4240: Flags [S], seq 1695492234, win  
   64860, options [mss 1410,sackOK,TS val 3917227361 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:39:53.870794 IP 144.126.131.105.47599 > 207.244.237.219.8472: OTV,     
+  06:39:53.870794 IP 203.0.113.10.47599 > 203.0.113.12.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.54198 > 10.200.2.145.4240: Flags [S], seq 1695492234, win  
   64860, options [mss 1410,sackOK,TS val 3917228385 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:39:55.920144 IP 144.126.131.105.41349 > 207.244.237.219.8472: OTV,     
+  06:39:55.920144 IP 203.0.113.10.41349 > 203.0.113.12.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.54198 > 10.200.2.145.4240: Flags [S], seq 1695492234, win  
   64860, options [mss 1410,sackOK,TS val 3917230434 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:39:59.956318 IP 144.126.131.105.39751 > 207.244.237.219.8472: OTV,     
+  06:39:59.956318 IP 203.0.113.10.39751 > 203.0.113.12.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.54198 > 10.200.2.145.4240: Flags [S], seq 1695492234, win  
   64860, options [mss 1410,sackOK,TS val 3917234469 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:40:00.807327 IP 207.244.237.219.41723 > 144.126.131.105.8472: OTV,     
+  06:40:00.807327 IP 203.0.113.12.41723 > 203.0.113.10.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.2.11 > 10.200.0.199: ICMP echo request, id 863, seq 0, length   
   32                                                                        
-  06:40:00.807327 IP 207.244.237.219.54771 > 144.126.131.105.8472: OTV,     
+  06:40:00.807327 IP 203.0.113.12.54771 > 203.0.113.10.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.2.11.35844 > 10.200.0.199.4240: Flags [S], seq 160438698, win   
   64860, options [mss 1410,sackOK,TS val 3402045710 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  06:40:00.920353 IP 207.244.237.219.41723 > 144.126.131.105.8472: OTV,     
+  06:40:00.920353 IP 203.0.113.12.41723 > 203.0.113.10.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.2.11 > 10.200.0.199: ICMP echo request, id 863, seq 1, length   
   32                                                                        
@@ -922,15 +922,15 @@
 
 ● Bash(kubectl exec -n kube-system cilium-n9vnl -- cilium bpf nodeid list 2>&1)
   ⎿  NODE ID   IP ADDRESSES      SPI
-     0xa4f3    207.244.237.219   0
+     0xa4f3    203.0.113.12   0
      0xa4f3    10.200.2.11       0
      … +4 lines (ctrl+o to expand)
 
 ● Bash(kubectl exec -n kube-system cilium-n9vnl -- cilium bpf ipcache list 2>&1
       | grep -E '10\.200\.[012]\.0')
-  ⎿ 10.200.2.0/24        identity=2 encryptkey=0 tunnelendpoint=207.244.237
+  ⎿ 10.200.2.0/24        identity=2 encryptkey=0 tunnelendpoint=203.0.113.12
     .219 flags=hastunnel
-    10.200.1.0/24        identity=2 encryptkey=0 tunnelendpoint=207.244.225
+    10.200.1.0/24        identity=2 encryptkey=0 tunnelendpoint=203.0.113.11
     .169 flags=hastunnel
 
 
@@ -1026,7 +1026,7 @@
 ● Bash(kubectl get pods -n kube-system -l k8s-app=cilium -o wide)
   ⎿ NAME           READY   STATUS    RESTARTS   AGE    IP                NO
     DE   NOMINATED NODE   READINESS GATES
-    cilium-58v9x   1/1     Running   0          102s   207.244.237.219   k8
+    cilium-58v9x   1/1     Running   0          102s   203.0.113.12   k8
     … +5 lines (ctrl+o to expand)
 
 
@@ -1121,10 +1121,10 @@
      time=2026-02-16T06:19:12.82085597Z level=info msg="Initializing dissection 
      cache..."
      -> endpoint 496 flow 0xdd385559 , identity host->28935 state reply ifindex 
-     lxcd119bd38b229 orig-ip 144.126.131.105: 10.96.0.1:443 -> 10.200.0.201:4500
+     lxcd119bd38b229 orig-ip 203.0.113.10: 10.96.0.1:443 -> 10.200.0.201:4500
       tcp ACK
      -> stack flow 0xd14a78be , identity 28935->host state established ifindex 0
-     orig-ip 0.0.0.0: 10.200.0.201:45008 -> 144.126.131.105:6443 tcp ACK
+     orig-ip 0.0.0.0: 10.200.0.201:45008 -> 203.0.113.10:6443 tcp ACK
      ;; connection timed out; no servers could be reached
 
 
@@ -1251,7 +1251,7 @@
   07:32:54.756586 IP 10.200.0.27.37748 > 10.200.1.217.4240: Flags [S], seq  
   2279930844, win 64860, options [mss 1410,sackOK,TS val 1593019771 ecr     
   0,nop,wscale 7], length 0                                                 
-  07:32:54.756615 IP 144.126.131.105.41441 > 207.244.225.169.8472: OTV,     
+  07:32:54.756615 IP 203.0.113.10.41441 > 203.0.113.11.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.37748 > 10.200.1.217.4240: Flags [S], seq 2279930844, win  
   64860, options [mss 1410,sackOK,TS val 1593019771 ecr 0,nop,wscale 7],    
@@ -1259,7 +1259,7 @@
   07:32:58.766765 IP 10.200.0.27.37748 > 10.200.1.217.4240: Flags [S], seq  
   2279930844, win 64860, options [mss 1410,sackOK,TS val 1593023782 ecr     
   0,nop,wscale 7], length 0                                                 
-  07:32:58.766792 IP 144.126.131.105.50184 > 207.244.225.169.8472: OTV,     
+  07:32:58.766792 IP 203.0.113.10.50184 > 203.0.113.11.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.37748 > 10.200.1.217.4240: Flags [S], seq 2279930844, win  
   64860, options [mss 1410,sackOK,TS val 1593023782 ecr 0,nop,wscale 7],    
@@ -1267,17 +1267,17 @@
   07:33:07.214760 IP 10.200.0.27.37748 > 10.200.1.217.4240: Flags [S], seq  
   2279930844, win 64860, options [mss 1410,sackOK,TS val 1593032230 ecr     
   0,nop,wscale 7], length 0                                                 
-  07:33:07.214789 IP 144.126.131.105.49182 > 207.244.225.169.8472: OTV,     
+  07:33:07.214789 IP 203.0.113.10.49182 > 203.0.113.11.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.0.27.37748 > 10.200.1.217.4240: Flags [S], seq 2279930844, win  
   64860, options [mss 1410,sackOK,TS val 1593032230 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  07:33:08.525460 IP 207.244.225.169.60418 > 144.126.131.105.8472: OTV,     
+  07:33:08.525460 IP 203.0.113.11.60418 > 203.0.113.10.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.1.251.39310 > 10.200.0.199.4240: Flags [S], seq 229537356, win  
   64860, options [mss 1410,sackOK,TS val 3272135945 ecr 0,nop,wscale 7],    
   length 0                                                                  
-  07:33:08.525460 IP 207.244.225.169.54617 > 144.126.131.105.8472: OTV,     
+  07:33:08.525460 IP 203.0.113.11.54617 > 203.0.113.10.8472: OTV,     
   flags [I] (0x08), overlay 0, instance 6                                   
   IP 10.200.1.251 > 10.200.0.199: ICMP echo request, id 48304, seq 0,       
   length 32                                                                 
@@ -1630,7 +1630,7 @@
 ● Bash(kubectl get pods -n kube-system -l k8s-app=cilium -o wide)
   ⎿ NAME           READY   STATUS    RESTARTS   AGE   IP                NOD
     E   NOMINATED NODE   READINESS GATES
-    cilium-2ww9p   1/1     Running   0          34s   207.244.237.219   k8-
+    cilium-2ww9p   1/1     Running   0          34s   203.0.113.12   k8-
     … +5 lines (ctrl+o to expand)
 
 
@@ -1828,9 +1828,9 @@
 ● Now I need to handle the stale BPF issue (#44194) again. Let me check and fix.
 
 ● Bash(kubectl get pods -n kube-system -l k8s-app=cilium -o wide --no-headers)
-  ⎿ cilium-hmsnd   1/1   Running   0     36s   144.126.131.105   k8-0   <no
+  ⎿ cilium-hmsnd   1/1   Running   0     36s   203.0.113.10   k8-0   <no
     ne>   <none>
-    cilium-nmh7m   1/1   Running   0     23s   207.244.225.169   k8-1   <no
+    cilium-nmh7m   1/1   Running   0     23s   203.0.113.11   k8-1   <no
     … +3 lines (ctrl+o to expand)
 
 
