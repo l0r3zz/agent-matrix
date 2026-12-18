@@ -232,3 +232,6 @@ set-display-name-rust
 multi-instance-deploy/templates/matrix-bot/rust/target/
 multi-instance-deploy/templates/matrix-bot/rust/crash.log
 multi-instance-deploy/templates/matrix-bot/set-display-name-rust
+
+# Local router backup / configuration
+networking/DD-WRT/
