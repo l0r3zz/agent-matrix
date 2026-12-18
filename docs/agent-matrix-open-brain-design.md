@@ -749,7 +749,7 @@ Complete network segment table for the Cybertribe lab:
 | Agent containers | 172.23.88.0/24 | Agent Zero instances (agent0-1 through agent0-5) |
 | MHS containers | 172.23.89.0/24 | Caddy TLS proxies (federation endpoints) |
 | Services segment | 172.23.90.0/24 | Open Brain DB + MCP server |
-| VPN tunnel | 172.23.200.0/24 | Contabo K8s cluster <-> home lab |
+| VPN tunnel | 172.23.200.0/24 | external K8s cluster <-> home lab |
 
 Key hosts:
 

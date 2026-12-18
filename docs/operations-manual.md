@@ -119,7 +119,7 @@ netfilter-persistent save
 
 - SSH access to the Docker host
 - SSH access to kama (DD-WRT router at 172.23.1.1)
-- `kubectl` configured for the Contabo K8s cluster (for Synapse federation setup)
+- `kubectl` configured for the external K8s cluster (for Synapse federation setup)
 - API keys for at least one LLM provider (exported in your shell environment)
 
 ### 1.4 API Keys
@@ -1112,8 +1112,8 @@ MAC suffix `NN` is the hex representation of the instance number.
 |---------|---------|---------|
 | kama (DD-WRT) | 172.23.1.1 | Gateway, DHCP, DNS, VPN, routing |
 | step-ca | 172.23.0.103:9000 | Certificate authority |
-| Synapse (K8s) | matrix.v-site.net (147.93.135.115) | Public Matrix gateway |
-| VPN tunnel | 172.23.200.0/24 | Contabo ↔ home lab |
+| Synapse (K8s) | matrix.v-site.net (198.51.100.10) | Public Matrix gateway |
+| VPN tunnel | 172.23.200.0/24 | Cloud VPS ↔ home lab |
 
 ### Key File Locations
 

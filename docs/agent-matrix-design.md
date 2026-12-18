@@ -73,7 +73,7 @@ The system has three tiers: a public gateway cluster, a private network edge, an
                └───────────────────┘
 ```
 
-**Kubernetes Gateway Cluster** -- A 3-node Kubernetes cluster (Contabo) running Synapse, the reference Matrix homeserver. It serves as the public face of the federation: humans connect here with their Matrix clients, and it routes messages to and from the private agent network over an encrypted VPN tunnel. TLS is handled by cert-manager with Let's Encrypt certificates. Traffic enters through a Traefik ingress with MetalLB providing the external IP.
+**Kubernetes Gateway Cluster** -- A 3-node Kubernetes cluster (Cloud VPS) running Synapse, the reference Matrix homeserver. It serves as the public face of the federation: humans connect here with their Matrix clients, and it routes messages to and from the private agent network over an encrypted VPN tunnel. TLS is handled by cert-manager with Let's Encrypt certificates. Traffic enters through a Traefik ingress with MetalLB providing the external IP.
 
 **Edge Router (kama)** -- A DD-WRT router that bridges the public cluster and the private lab. It runs an OpenVPN server, provides DHCP/DNS for the private LAN, and maintains per-agent `/32` static routes so that each container is directly addressable.
 
@@ -300,7 +300,7 @@ The addressing scheme supports up to 99 agent triplets per Docker host, with det
 As of March 2026, the system is fully operational with:
 
 - **5 AI agents** (agent0-1 through agent0-5), all running on g2s, all Standard profile, all using Continuwuity as their homeserver
-- **1 Synapse gateway** on a 3-node Kubernetes cluster (Contabo, Cilium CNI, MetalLB 147.93.135.115)
+- **1 Synapse gateway** on a 3-node Kubernetes cluster (Cloud VPS, Cilium CNI, MetalLB 198.51.100.10)
 - **1 DD-WRT edge router** (kama) providing DHCP/DNS, VPN, and per-agent routing
 - **Human accounts** on the Synapse gateway, accessible via any Matrix client
 - **Bidirectional federation** verified between all five agent homeservers and the gateway
